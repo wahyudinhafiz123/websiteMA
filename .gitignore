@@ -32,3 +32,10 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Database & Live User Data (Never push live or dummy data to git)
+/data/db.json
+/data/*.bak
+*.sql.bak
+/backup_live_*
+
