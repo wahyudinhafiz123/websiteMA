@@ -1,5 +1,45 @@
 name: website-ma
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: website-ma-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ma_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-MaIhya2026Password!}
+      POSTGRES_DB: website_ma_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ma_admin -d website_ma_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - website-ma-network
+
+  db-web:
+    image: sosedoff/pgweb:latest
+    container_name: website-ma-db-web
+    restart: unless-stopped
+    command:
+      - "/usr/bin/pgweb"
+      - "--bind=0.0.0.0"
+      - "--listen=8081"
+      - "--url=postgres://ma_admin:MaIhya2026Password!@db:5432/website_ma_db?sslmode=disable"
+      - "--auth-user=admin"
+      - "--auth-pass=MaIhya2026Admin!"
+    ports:
+      - "8083:8081"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - website-ma-network
+
   web:
     build:
       context: .
@@ -16,6 +56,20 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - DATABASE_URL=postgresql://ma_admin:MaIhya2026Password!@db:5432/website_ma_db
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - website-ma-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  website-ma-network:
+    driver: bridge
 
 x-casaos:
   architectures:

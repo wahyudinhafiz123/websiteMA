@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { syncToPostgres } from "./postgres";
 
 export interface HeroSlideItem {
   id: string;
@@ -1421,6 +1422,14 @@ export function saveDatabase(data: DatabaseSchema): boolean {
   try {
     ensureDirectoryExistence(DB_PATH);
     fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), "utf8");
+
+    // Asynchronously synchronize changes into PostgreSQL if available
+    if (process.env.DATABASE_URL) {
+      syncToPostgres(data).catch((err) => {
+        console.warn("[PostgreSQL] Background sync failed:", err?.message || err);
+      });
+    }
+
     return true;
   } catch (err) {
     console.error("Error saving database:", err);
