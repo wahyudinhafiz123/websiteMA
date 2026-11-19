@@ -1,0 +1,664 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import ThemeToggle from "@/components/ThemeToggle";
+import {
+  Calendar,
+  Search,
+  Menu,
+  X,
+  ArrowUpRight,
+  ChevronDown,
+  Award,
+  BookOpen,
+  Users,
+  GraduationCap,
+  Clock,
+  Sparkles,
+  Volume2,
+} from "lucide-react";
+
+export interface RunningTextConfig {
+  enabled: boolean;
+  label: string;
+  content: string;
+  speed?: "normal" | "slow" | "fast";
+}
+
+interface HeaderProps {
+  logoUrl?: string;
+  tickerText?: string;
+  runningText?: RunningTextConfig;
+  activeSection?: string | null;
+  onNavigate?: (sectionId: string) => void;
+}
+
+export default function Header({
+  logoUrl,
+  tickerText = "Pendaftaran Santri Baru TA 2026/2027 Telah Dibuka. Kuota Asrama Terbatas.",
+  runningText,
+  activeSection = null,
+  onNavigate,
+}: HeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [profilDropdownOpen, setProfilDropdownOpen] = useState(false);
+  const [mobileProfilOpen, setMobileProfilOpen] = useState(true);
+  const [mobileSiswaGuruOpen, setMobileSiswaGuruOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const profilDropdownRef = useRef<HTMLDivElement>(null);
+
+  const handleClick = (e: React.MouseEvent, id: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(id);
+      setMobileMenuOpen(false);
+      setDropdownOpen(false);
+      setProfilDropdownOpen(false);
+    }
+  };
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+      if (profilDropdownRef.current && !profilDropdownRef.current.contains(event.target as Node)) {
+        setProfilDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  const profilItems = [
+    { id: "profil", label: "Profil & Kalam Mudir", desc: "Visi, misi, akreditasi B, & sambutan", icon: Award },
+    { id: "akademik", label: "Pilar Pendidikan", desc: "4 pilar kurikulum terpadu pesantren", icon: BookOpen },
+  ];
+
+  const siswaGuruItems = [
+    { id: "prestasi", label: "Prestasi", desc: "Kelulusan alumni & beasiswa", icon: Award },
+    { id: "gtk", label: "Data Guru", desc: "Dewan asatidz & pendidik", icon: Users },
+    { id: "data-siswa", label: "Data Siswa", desc: "Statistik & demografi santri", icon: GraduationCap },
+    { id: "jadwal-santri", label: "Kegiatan 24 Jam", desc: "Rutinitas ibadah & asrama", icon: Clock },
+    { id: "ekstrakurikuler", label: "Ekstrakurikuler", desc: "Panahan, sains, thifan, dll", icon: Sparkles },
+  ];
+
+  const isProfilActive = ["profil", "akademik"].includes(activeSection || "");
+
+  const isSiswaGuruActive = [
+    "prestasi",
+    "gtk",
+    "data-siswa",
+    "jadwal-santri",
+    "ekstrakurikuler",
+  ].includes(activeSection || "");
+
+  const activeRunningText =
+    runningText?.content ||
+    tickerText ||
+    "Pendaftaran Santri Baru TA 2026/2027 Resmi Dibuka. Kuota asrama putra dan putri terbatas. Segera daftarkan putra-putri Anda melalui portal PPDB online madrasah.";
+  const isRunningTextEnabled = runningText?.enabled ?? true;
+
+  return (
+    <header className="w-full sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E2DC] transition-all">
+      {/* Top Utility Bar (Disembunyikan di Mobile & Tablet sesuai permintaan) */}
+      <div className="hidden lg:block bg-[#0F3D2E] text-[#FAF9F6] text-xs py-2 px-4 border-b border-[#C5A059]/30">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-[#C5A059] text-[#0A291E] uppercase">
+              Info Terkini
+            </span>
+            <span className="truncate max-w-xl text-[#F3F1EC] font-medium">
+              {tickerText}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-end gap-4 text-xs font-medium shrink-0">
+            <a
+              href="#ppdb"
+              onClick={(e) => handleClick(e, "ppdb")}
+              className="inline-flex items-center gap-1.5 text-[#C5A059] hover:text-white transition-colors py-1 px-1.5 focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[36px]"
+              aria-label="Cek status pendaftaran santri baru"
+            >
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Cek Status PPDB</span>
+            </a>
+            <span className="text-[#C5A059]/40" aria-hidden="true">|</span>
+            <a
+              href="#kalender"
+              onClick={(e) => handleClick(e, "kalender")}
+              className={`inline-flex items-center gap-1.5 transition-colors py-1 px-1.5 focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[36px] ${
+                activeSection === "kalender"
+                  ? "text-[#C5A059] font-bold"
+                  : "text-[#F3F1EC] hover:text-[#C5A059]"
+              }`}
+              aria-label="Buka Kalender Akademik dan Jadwal Kegiatan Madrasah"
+            >
+              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Kalender Akademik</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navbar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo & Identity */}
+          <Link
+            href="/"
+            onClick={(e) => handleClick(e, "beranda")}
+            className="flex items-center gap-3.5 group focus-visible:ring-2 focus-visible:ring-[#C5A059] p-1 rounded"
+            aria-label="Beranda MA Ihya As-Sunnah Singkut"
+          >
+            <div className="w-12 h-12 rounded-lg bg-white border border-[#C5A059] flex items-center justify-center p-1 shadow-sm transition-transform group-hover:scale-105 overflow-hidden relative">
+              <Image
+                src={logoUrl || "/uploads/logo_ma_full.png"}
+                alt="Logo MA Ihya' As-Sunnah Singkut"
+                fill
+                sizes="48px"
+                className="object-contain p-0.5"
+                priority
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-base sm:text-lg font-bold font-editorial tracking-tight text-[#0F3D2E] leading-tight">
+                MA IHYA&apos; AS-SUNNAH
+              </span>
+              <span className="text-[11px] font-semibold tracking-wider text-[#55606D] uppercase">
+                Singkut, Sarolangun, Jambi
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-xs xl:text-sm font-medium text-[#1E242B]" aria-label="Navigasi Utama">
+            {/* Beranda */}
+            <a
+              href="#beranda"
+              onClick={(e) => handleClick(e, "beranda")}
+              className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                !activeSection
+                  ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                  : "text-[#1E242B] hover:text-[#0F3D2E]"
+              }`}
+            >
+              Beranda
+            </a>
+
+            {/* Berita */}
+            <a
+              href="#berita"
+              onClick={(e) => handleClick(e, "berita")}
+              className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                activeSection === "berita"
+                  ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                  : "text-[#1E242B] hover:text-[#0F3D2E]"
+              }`}
+            >
+              Berita
+            </a>
+
+            {/* DROPDOWN MENU: PROFIL (SUB-MENU: PROFIL & PILAR PENDIDIKAN) */}
+            <div
+              ref={profilDropdownRef}
+              className="relative"
+              onMouseEnter={() => setProfilDropdownOpen(true)}
+              onMouseLeave={() => setProfilDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setProfilDropdownOpen(!profilDropdownOpen)}
+                aria-expanded={profilDropdownOpen}
+                aria-haspopup="true"
+                className={`bg-transparent py-2 px-1.5 flex items-center gap-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
+                  isProfilActive
+                    ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                    : "text-[#1E242B] hover:text-[#0F3D2E]"
+                }`}
+              >
+                <span>Profil</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#C5A059] transition-transform duration-200 ${
+                    profilDropdownOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {/* Sub-menu Profil Popover */}
+              {profilDropdownOpen && (
+                <div
+                  role="menu"
+                  aria-label="Sub-menu Profil"
+                  className="absolute top-full left-0 w-64 bg-white rounded-lg border border-[#E5E2DC] shadow-xl py-2 z-50 animate-fade-down space-y-0.5"
+                >
+                  <div className="px-3 py-1.5 border-b border-[#E5E2DC] text-[10px] font-bold text-[#C5A059] uppercase tracking-wider">
+                    Menu Profil Madrasah
+                  </div>
+
+                  {profilItems.map((item) => {
+                    const IconComp = item.icon;
+                    const isActive = activeSection === item.id;
+                    return (
+                      <a
+                        key={item.id}
+                        role="menuitem"
+                        href={`#${item.id}`}
+                        onClick={(e) => {
+                          handleClick(e, item.id);
+                          setProfilDropdownOpen(false);
+                        }}
+                        className={`flex items-start gap-3 px-3.5 py-2.5 transition-colors min-h-[44px] ${
+                          isActive
+                            ? "bg-[#0F3D2E] text-white"
+                            : "hover:bg-[#FAF9F6] text-[#1E242B]"
+                        }`}
+                      >
+                        <div
+                          className={`w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5 ${
+                            isActive
+                              ? "bg-[#0A291E] text-[#C5A059]"
+                              : "bg-[#F3F1EC] text-[#0F3D2E]"
+                          }`}
+                        >
+                          <IconComp className="w-4 h-4" aria-hidden="true" />
+                        </div>
+                        <div className="flex-1">
+                          <span className="font-bold text-xs block leading-tight">
+                            {item.label}
+                          </span>
+                          <span
+                            className={`text-[11px] block mt-0.5 ${
+                              isActive ? "text-[#E5E2DC]" : "text-[#55606D]"
+                            }`}
+                          >
+                            {item.desc}
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* MENU BARU: SISWA & GURU (DENGAN DROPDOWN SUB-MENU) */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                aria-expanded={dropdownOpen}
+                aria-haspopup="true"
+                className={`bg-transparent py-2 px-1.5 flex items-center gap-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
+                  isSiswaGuruActive
+                    ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                    : "text-[#1E242B] hover:text-[#0F3D2E]"
+                }`}
+              >
+                <span>Siswa &amp; Guru</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-[#C5A059] transition-transform duration-200 ${
+                    dropdownOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {/* Sub-menu Dropdown Popover */}
+              {dropdownOpen && (
+                <div
+                  role="menu"
+                  aria-label="Sub-menu Siswa dan Guru"
+                  className="absolute top-full left-0 w-64 bg-white rounded-lg border border-[#E5E2DC] shadow-xl py-2 z-50 animate-fade-down space-y-0.5"
+                >
+                  <div className="px-3 py-1.5 border-b border-[#E5E2DC] text-[10px] font-bold text-[#C5A059] uppercase tracking-wider">
+                    Menu Siswa &amp; Guru
+                  </div>
+
+                  {siswaGuruItems.map((item) => {
+                    const IconComp = item.icon;
+                    const isActive = activeSection === item.id;
+                    return (
+                      <a
+                        key={item.id}
+                        role="menuitem"
+                        href={`#${item.id}`}
+                        onClick={(e) => handleClick(e, item.id)}
+                        className={`flex items-start gap-3 px-3.5 py-2.5 transition-colors min-h-[44px] ${
+                          isActive
+                            ? "bg-[#0F3D2E] text-white"
+                            : "hover:bg-[#FAF9F6] text-[#1E242B]"
+                        }`}
+                      >
+                        <div
+                          className={`w-7 h-7 rounded flex items-center justify-center shrink-0 mt-0.5 ${
+                            isActive
+                              ? "bg-[#0A291E] text-[#C5A059]"
+                              : "bg-[#F3F1EC] text-[#0F3D2E]"
+                          }`}
+                        >
+                          <IconComp className="w-4 h-4" aria-hidden="true" />
+                        </div>
+                        <div className="flex-1">
+                          <span className="font-bold text-xs block leading-tight">
+                            {item.label}
+                          </span>
+                          <span
+                            className={`text-[11px] block mt-0.5 ${
+                              isActive ? "text-[#E5E2DC]" : "text-[#55606D]"
+                            }`}
+                          >
+                            {item.desc}
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Fasilitas */}
+            <a
+              href="#fasilitas"
+              onClick={(e) => handleClick(e, "fasilitas")}
+              className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                activeSection === "fasilitas"
+                  ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                  : "text-[#1E242B] hover:text-[#0F3D2E]"
+              }`}
+            >
+              Fasilitas
+            </a>
+
+            {/* Galeri */}
+            <a
+              href="#galeri"
+              onClick={(e) => handleClick(e, "galeri")}
+              className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                activeSection === "galeri"
+                  ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                  : "text-[#1E242B] hover:text-[#0F3D2E]"
+              }`}
+            >
+              Galeri
+            </a>
+
+            {/* Kontak */}
+            <a
+              href="#kontak"
+              onClick={(e) => handleClick(e, "kontak")}
+              className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                activeSection === "kontak"
+                  ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
+                  : "text-[#1E242B] hover:text-[#0F3D2E]"
+              }`}
+            >
+              Kontak
+            </a>
+          </nav>
+
+          {/* Action Button & Theme Toggle */}
+          <div className="hidden sm:flex items-center gap-3">
+            <ThemeToggle />
+            <a
+              href="#ppdb"
+              onClick={(e) => handleClick(e, "ppdb")}
+              className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
+                activeSection === "ppdb"
+                  ? "bg-[#C5A059] text-[#0A291E] border border-[#C5A059]"
+                  : "text-white bg-[#0F3D2E] hover:bg-[#0A291E] border border-[#0F3D2E]"
+              }`}
+            >
+              <span>Daftar PPDB Online</span>
+              <ArrowUpRight className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+            </a>
+          </div>
+
+          {/* Mobile Menu & Theme Toggle */}
+          <div className="lg:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              type="button"
+              className="p-2.5 rounded text-[#0F3D2E] hover:bg-[#F3F1EC] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+              aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu navigasi"}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* RUNNING TEXT (TEKS PENGUMUMAN BERJALAN DI BAWAH NAVBAR) */}
+      {isRunningTextEnabled && (
+        <div
+          className="bg-[#0A291E] text-white border-t border-[#C5A059]/40 border-b border-[#0F3D2E] py-2 overflow-hidden shadow-xs select-none"
+          role="region"
+          aria-label="Pengumuman Berjalan Madrasah"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+            {/* Badge Label Kiri */}
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#0F3D2E] border border-[#C5A059]/60 text-[#C5A059] text-[10px] sm:text-xs font-bold tracking-wider uppercase shrink-0 z-10 shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A059] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C5A059]"></span>
+              </span>
+              <Volume2 className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+              <span>{runningText?.label || "Info Terkini"}</span>
+            </div>
+
+            {/* Marquee Text Scroller dengan Hover Pause */}
+            <div className="relative flex-1 overflow-hidden py-0.5">
+              <div
+                className="animate-marquee whitespace-nowrap text-xs sm:text-sm font-medium text-[#FAF9F6] tracking-wide"
+                style={{
+                  animationDuration:
+                    runningText?.speed === "slow"
+                      ? "45s"
+                      : runningText?.speed === "fast"
+                      ? "18s"
+                      : "28s",
+                }}
+              >
+                <span className="inline-block mr-12">{activeRunningText}</span>
+                <span className="inline-block mr-12 text-[#C5A059] font-bold">•</span>
+                <span className="inline-block mr-12">{activeRunningText}</span>
+                <span className="inline-block mr-12 text-[#C5A059] font-bold">•</span>
+                <span className="inline-block mr-12">{activeRunningText}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-[#FAF9F6] border-b border-[#E5E2DC] px-4 pt-3 pb-6 space-y-3 animate-fade-down max-h-[85vh] overflow-y-auto">
+          <nav className="flex flex-col space-y-1 text-sm font-medium text-[#1E242B]" aria-label="Navigasi Mobile">
+            <a
+              href="#beranda"
+              onClick={(e) => handleClick(e, "beranda")}
+              className={`block px-3 py-2.5 rounded transition-colors ${
+                !activeSection ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+              }`}
+            >
+              Beranda
+            </a>
+
+            <a
+              href="#berita"
+              onClick={(e) => handleClick(e, "berita")}
+              className={`block px-3 py-2.5 rounded transition-colors ${
+                activeSection === "berita" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+              }`}
+            >
+              Berita &amp; Warta
+            </a>
+
+            <a
+              href="#kalender"
+              onClick={(e) => handleClick(e, "kalender")}
+              className={`flex items-center justify-between px-3 py-2.5 rounded transition-colors min-h-[44px] ${
+                activeSection === "kalender" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+              }`}
+            >
+              <span>Kalender Akademik</span>
+              <Calendar className="w-4 h-4 text-[#C5A059]" />
+            </a>
+
+            {/* Mobile Accordion Profil (Termasuk Sub-menu Pilar) */}
+            <div className="border border-[#E5E2DC] rounded-lg bg-white overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobileProfilOpen(!mobileProfilOpen)}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 font-bold text-[#0F3D2E] text-left min-h-[44px]"
+              >
+                <span>Profil Madrasah</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#C5A059] transition-transform ${
+                    mobileProfilOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileProfilOpen && (
+                <div className="px-2 pb-2 space-y-1 bg-[#FAF9F6] border-t border-[#E5E2DC]">
+                  {profilItems.map((sub) => {
+                    const SubIcon = sub.icon;
+                    const isSubActive = activeSection === sub.id;
+                    return (
+                      <a
+                        key={sub.id}
+                        href={`#${sub.id}`}
+                        onClick={(e) => {
+                          handleClick(e, sub.id);
+                          setMobileMenuOpen(false);
+                        }}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors min-h-[44px] ${
+                          isSubActive
+                            ? "bg-[#0F3D2E] text-white font-bold"
+                            : "hover:bg-white text-[#1E242B]"
+                        }`}
+                      >
+                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#0F3D2E]"}`} />
+                        <span>{sub.label}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Accordion Siswa & Guru */}
+            <div className="border border-[#E5E2DC] rounded-lg bg-white overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobileSiswaGuruOpen(!mobileSiswaGuruOpen)}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 font-bold text-[#0F3D2E] text-left min-h-[44px]"
+              >
+                <span>Siswa &amp; Guru</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#C5A059] transition-transform ${
+                    mobileSiswaGuruOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileSiswaGuruOpen && (
+                <div className="px-2 pb-2 space-y-1 bg-[#FAF9F6] border-t border-[#E5E2DC]">
+                  {siswaGuruItems.map((sub) => {
+                    const SubIcon = sub.icon;
+                    const isSubActive = activeSection === sub.id;
+                    return (
+                      <a
+                        key={sub.id}
+                        href={`#${sub.id}`}
+                        onClick={(e) => handleClick(e, sub.id)}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors min-h-[44px] ${
+                          isSubActive
+                            ? "bg-[#0F3D2E] text-white font-bold"
+                            : "hover:bg-white text-[#1E242B]"
+                        }`}
+                      >
+                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#0F3D2E]"}`} />
+                        <span>{sub.label}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <a
+              href="#fasilitas"
+              onClick={(e) => handleClick(e, "fasilitas")}
+              className={`block px-3 py-2.5 rounded transition-colors ${
+                activeSection === "fasilitas" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+              }`}
+            >
+              Fasilitas Kampus
+            </a>
+
+            <a
+              href="#galeri"
+              onClick={(e) => handleClick(e, "galeri")}
+              className={`block px-3 py-2.5 rounded transition-colors ${
+                activeSection === "galeri" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+              }`}
+            >
+              Galeri Dokumentasi
+            </a>
+
+            <a
+              href="#kontak"
+              onClick={(e) => handleClick(e, "kontak")}
+              className={`block px-3 py-2.5 rounded transition-colors ${
+                activeSection === "kontak" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+              }`}
+            >
+              Kontak &amp; Lokasi
+            </a>
+
+            <a
+              href="#ppdb"
+              onClick={(e) => handleClick(e, "ppdb")}
+              className="w-full text-left px-3 py-2.5 rounded text-[#C5A059] font-semibold hover:bg-[#F3F1EC] flex items-center justify-between min-h-[44px]"
+            >
+              <span>Cek Status Pendaftaran</span>
+              <Search className="w-4 h-4" />
+            </a>
+          </nav>
+
+          {/* Pengaturan Tema Cepat Mobile */}
+          <div className="pt-3 border-t border-[#E5E2DC] flex items-center justify-between px-1">
+            <span className="text-xs font-semibold text-[#55606D]">Mode Tampilan:</span>
+            <ThemeToggle showLabel={true} />
+          </div>
+
+          <div className="pt-2">
+            <a
+              href="#ppdb"
+              onClick={(e) => handleClick(e, "ppdb")}
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded font-semibold text-white bg-[#0F3D2E] hover:bg-[#0A291E] min-h-[44px]"
+            >
+              <span>Daftar PPDB Online</span>
+              <ArrowUpRight className="w-4 h-4 text-[#C5A059]" />
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

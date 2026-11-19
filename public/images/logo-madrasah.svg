@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C87A" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#9E7830" />
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#144C39" />
+      <stop offset="100%" stop-color="#0A291E" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ring -->
+  <circle cx="256" cy="256" r="240" fill="url(#greenGrad)" stroke="url(#goldGrad)" stroke-width="8" filter="url(#shadow)" />
+  <circle cx="256" cy="256" r="224" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="6,4" />
+
+  <!-- Radiance Rays Motif -->
+  <g opacity="0.15" stroke="url(#goldGrad)" stroke-width="2">
+    <line x1="256" y1="50" x2="256" y2="90" />
+    <line x1="256" y1="422" x2="256" y2="462" />
+    <line x1="50" y1="256" x2="90" y2="256" />
+    <line x1="422" y1="256" x2="462" y2="256" />
+    <line x1="110" y1="110" x2="138" y2="138" />
+    <line x1="374" y1="374" x2="402" y2="402" />
+    <line x1="110" y1="402" x2="138" y2="374" />
+    <line x1="374" y1="138" x2="402" y2="110" />
+  </g>
+
+  <!-- Dome & Minaret Silhouette Center Background -->
+  <path d="M216 230 C216 195, 234 165, 256 150 C278 165, 296 195, 296 230 Z" fill="url(#goldGrad)" opacity="0.4" />
+  <circle cx="256" cy="142" r="5" fill="#E8C87A" />
+
+  <!-- Open Quran Symbol -->
+  <g transform="translate(0, 15)">
+    <!-- Book Base / Rehal -->
+    <path d="M196 320 L256 355 L316 320 L256 285 Z" fill="#9E7830" opacity="0.6" />
+    <!-- Left Page -->
+    <path d="M256 282 C220 262 170 268 140 286 C140 240 185 220 256 242 Z" fill="#FAF9F6" />
+    <!-- Right Page -->
+    <path d="M256 282 C292 262 342 268 372 286 C372 240 327 220 256 242 Z" fill="#F3F1EC" />
+    <!-- Book Spine -->
+    <line x1="256" y1="242" x2="256" y2="284" stroke="url(#goldGrad)" stroke-width="3" />
+    <!-- Page text lines simulation -->
+    <path d="M165 258 C195 248 225 252 245 264" fill="none" stroke="#C5A059" stroke-width="2" />
+    <path d="M165 268 C195 258 225 262 245 274" fill="none" stroke="#C5A059" stroke-width="2" />
+    <path d="M347 258 C317 248 287 252 267 264" fill="none" stroke="#C5A059" stroke-width="2" />
+    <path d="M347 268 C317 258 287 262 267 274" fill="none" stroke="#C5A059" stroke-width="2" />
+  </g>
+
+  <!-- Islamic Star (Rub El Hizb) -->
+  <g transform="translate(256, 110) scale(0.7)">
+    <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+    <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="url(#goldGrad)" stroke-width="3" transform="rotate(45)" />
+    <circle cx="0" cy="0" r="8" fill="url(#goldGrad)" />
+  </g>
+
+  <!-- Typography Arc Top / Bottom -->
+  <path id="textArcTop" d="M 85 256 A 171 171 0 0 1 427 256" fill="none" />
+  <text font-family="'Cinzel', 'Trajan Pro', 'Georgia', serif" font-size="28" font-weight="bold" fill="url(#goldGrad)" letter-spacing="4">
+    <textPath href="#textArcTop" startOffset="50%" text-anchor="middle">
+      MA IHYA' AS-SUNNAH
+    </textPath>
+  </text>
+
+  <!-- Subtitle Bottom -->
+  <path id="textArcBottom" d="M 410 256 A 154 154 0 0 1 102 256" fill="none" />
+  <text font-family="'Cinzel', 'Trajan Pro', 'Georgia', serif" font-size="20" font-weight="600" fill="#E8C87A" letter-spacing="3">
+    <textPath href="#textArcBottom" startOffset="50%" text-anchor="middle">
+      SINGKUT • SAROLANGUN
+    </textPath>
+  </text>
+
+  <!-- Foundation year / Motto -->
+  <text x="256" y="392" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="bold" fill="#FAF9F6" text-anchor="middle" letter-spacing="2">
+    FAKIH FIDDIN • UNGGUL SAINS
+  </text>
+</svg>
