@@ -214,8 +214,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
             </p>
           </div>
 
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori warta">
+          {/* Filter Buttons (Desktop Only) */}
+          <div className="hidden lg:flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori warta">
             {categories.map((cat) => (
               <button
                 key={cat}

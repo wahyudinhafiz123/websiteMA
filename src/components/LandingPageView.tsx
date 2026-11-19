@@ -275,7 +275,8 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
               onNavigate={handleNavigate}
             />
 
-            <section className="py-14 bg-[#FAF9F6] border-b border-[#E5E2DC]">
+            {/* Bagian Jelajahi Topik / Mode Panjang (Desktop Only) */}
+            <section className="hidden lg:block py-14 bg-[#FAF9F6] border-b border-[#E5E2DC]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center">
                 <div className="max-w-3xl mx-auto space-y-2">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-bold text-[#0F3D2E] tracking-wider uppercase border border-[#E5E2DC]">

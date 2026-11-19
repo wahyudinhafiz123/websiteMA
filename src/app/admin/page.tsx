@@ -78,6 +78,7 @@ import PostManager from "@/components/admin/PostManager";
 import PPDBFormManager from "@/components/admin/PPDBFormManager";
 import FeedbackManager from "@/components/admin/FeedbackManager";
 import DashboardAnalytics from "@/components/admin/DashboardAnalytics";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type AdminTab =
   | "dashboard"
@@ -507,7 +508,12 @@ export default function AdminPage() {
   // ----------------------------------------------------
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-[#FAF9F6] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-[#D4AF37] selection:text-white">
+      <div className="relative min-h-screen bg-[#FAF9F6] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-[#D4AF37] selection:text-white">
+        {/* Theme Mode Switcher in Login Screen */}
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
+          <ThemeToggle variant="login" />
+        </div>
+
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-3">
           <div className="w-20 h-20 rounded-2xl bg-white border-2 border-[#D4AF37] flex items-center justify-center p-2 mx-auto shadow-md relative overflow-hidden">
             <Image
@@ -687,24 +693,30 @@ export default function AdminPage() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setAdminMobileMenuOpen(!adminMobileMenuOpen)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#153E75] hover:bg-[#0D274C] border border-[#D4AF37]/40 text-[#FAF9F6] text-xs font-bold transition-all min-h-[44px] min-w-[44px] shrink-0"
-          aria-label={adminMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-        >
-          {adminMobileMenuOpen ? (
-            <>
-              <X className="w-4 h-4 text-[#D4AF37]" />
-              <span>Tutup</span>
-            </>
-          ) : (
-            <>
-              <Menu className="w-4 h-4 text-[#D4AF37]" />
-              <span>Menu</span>
-            </>
-          )}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <ThemeToggle
+            variant="admin-header"
+            className="!px-2.5 !py-1.5 !bg-[#153E75] !border-[#D4AF37]/40 !text-[#FAF9F6] hover:!bg-[#153E75]/80"
+          />
+          <button
+            type="button"
+            onClick={() => setAdminMobileMenuOpen(!adminMobileMenuOpen)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#153E75] hover:bg-[#0D274C] border border-[#D4AF37]/40 text-[#FAF9F6] text-xs font-bold transition-all min-h-[44px] min-w-[44px] shrink-0 cursor-pointer"
+            aria-label={adminMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          >
+            {adminMobileMenuOpen ? (
+              <>
+                <X className="w-4 h-4 text-[#D4AF37]" />
+                <span>Tutup</span>
+              </>
+            ) : (
+              <>
+                <Menu className="w-4 h-4 text-[#D4AF37]" />
+                <span>Menu</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* SIDEBAR NAVIGATION (PRD 4.1) */}
@@ -996,9 +1008,17 @@ export default function AdminPage() {
           </nav>
         </div>
 
-        {/* User Card & Logout */}
+        {/* User Card, Theme Toggle & Logout */}
         <div className="p-4 border-t border-[#D4AF37]/20 space-y-3">
-          <div className="flex items-center gap-3 px-2">
+          {/* Mode Tampilan Gelap & Terang */}
+          <div className="space-y-1">
+            <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider block px-1">
+              Mode Tampilan Panel
+            </span>
+            <ThemeToggle variant="admin-sidebar" />
+          </div>
+
+          <div className="flex items-center gap-3 px-2 pt-1 border-t border-[#D4AF37]/15">
             <div className="w-9 h-9 rounded-full bg-[#153E75] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-bold text-xs">
               {currentUser.name.charAt(0)}
             </div>
@@ -1016,7 +1036,7 @@ export default function AdminPage() {
             <Link
               href="/"
               target="_blank"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2 rounded bg-[#153E75] text-white text-[11px] font-semibold hover:bg-[#153E75]/80"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded bg-[#153E75] text-white text-[11px] font-semibold hover:bg-[#153E75]/80 min-h-[44px]"
             >
               <span>Website</span>
               <ExternalLink className="w-3 h-3 text-[#D4AF37]" />
@@ -1024,7 +1044,7 @@ export default function AdminPage() {
 
             <button
               onClick={handleLogout}
-              className="p-1.5 rounded bg-rose-900/60 text-rose-200 hover:bg-rose-900 text-xs min-h-[34px] min-w-[34px] flex items-center justify-center"
+              className="p-2 rounded bg-rose-900/60 text-rose-200 hover:bg-rose-900 text-xs min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
               aria-label="Keluar dari sistem"
               title="Keluar"
             >
@@ -1063,10 +1083,12 @@ export default function AdminPage() {
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle variant="admin-header" />
+
             {activeTab === "ppdb" && isSuper && (
               <button
                 onClick={handleExportCSV}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-white text-[#153E75] border border-[#E5E2DC] text-xs font-semibold hover:bg-[#FAF9F6]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-white text-[#153E75] border border-[#E5E2DC] text-xs font-semibold hover:bg-[#FAF9F6] min-h-[44px] cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[#D4AF37]" />
                 <span>Ekspor CSV</span>

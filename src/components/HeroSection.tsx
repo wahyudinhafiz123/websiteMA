@@ -195,7 +195,7 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
               </a>
             </div>
 
-            <div className="pt-1">
+            <div className="pt-1 hidden lg:block">
               <a
                 href="#ppdb"
                 onClick={(e) => handleClick(e, "ppdb")}
@@ -329,8 +329,8 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                 </div>
               </div>
 
-              {/* Dynamic Photo Caption Note with Slide Info */}
-              <div className="mt-3 flex items-start gap-2 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded border border-[#E5E2DC] transition-all duration-300">
+              {/* Dynamic Photo Caption Note with Slide Info (Desktop Only) */}
+              <div className="mt-3 hidden lg:flex items-start gap-2 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded border border-[#E5E2DC] transition-all duration-300">
                 <span className="font-semibold text-[#0F3D2E] shrink-0 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
                   <span>Dokumentasi:</span>
