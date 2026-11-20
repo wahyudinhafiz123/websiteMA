@@ -2,11 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import {
-  Pause,
-  Play,
-  ShieldCheck,
-} from "lucide-react";
 import { PartnerItem } from "@/lib/db";
 
 const defaultPartners: PartnerItem[] = [
@@ -274,49 +269,21 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
   const duplicatedPartners = [...effectivePartners, ...effectivePartners];
 
   return (
-    <div className="w-full pt-8 pb-4 border-t border-blue-100 dark:border-blue-900/40 space-y-5">
-      {/* Header Informasi: Rata Tengah Penuh di Desktop & Mobile */}
-      <div className="text-center max-w-3xl mx-auto px-4 space-y-2.5">
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold font-editorial text-[#153E75] dark:text-white leading-tight text-center">
+    <div className="w-full pt-3 pb-2 sm:pt-4 border-t border-[#E5E2DC] space-y-1.5 sm:space-y-2">
+      {/* Header Informasi: Jarak Atas Bawah Rapat & Font Sesuai */}
+      <div className="text-center max-w-3xl mx-auto px-4 space-y-0.5 sm:space-y-1">
+        <h3 className="text-base sm:text-xl md:text-2xl font-bold font-editorial text-[#0F3D2E] dark:text-white leading-tight text-center">
           Mitra Kerjasama Perguruan Tinggi &amp; Lembaga
         </h3>
 
-        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed text-center max-w-2xl mx-auto font-normal">
-          MA Ihya&apos; As-Sunnah Singkut membangun afiliasi dan bimbingan tembus perguruan tinggi Islam Timur Tengah, PTN favorit dalam negeri, serta jejaring sanad tahfidz nasional untuk masa depan santri.
+        <p className="text-[11px] sm:text-xs text-[#55606D] dark:text-slate-300 leading-snug text-center max-w-xl mx-auto font-normal">
+          Afiliasi dan bimbingan tembus perguruan tinggi Islam Timur Tengah, PTN favorit, dan jejaring sanad tahfidz nasional.
         </p>
-
-        {/* Status Kontrol Running Bar: Rata Tengah dengan Warna Tema Putih Biru Berkontras Tinggi */}
-        <div className="flex items-center justify-center gap-3 pt-1">
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-label={isPaused ? "Lanjutkan putaran logo mitra" : "Jeda putaran logo mitra"}
-            title={isPaused ? "Klik untuk memutar animasi" : "Klik untuk menjeda animasi"}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0D274C] hover:bg-blue-50/80 dark:hover:bg-[#153E75] border border-blue-200 dark:border-blue-700/60 text-[#153E75] dark:text-white text-xs font-semibold transition-all shadow-xs focus-visible:ring-2 focus-visible:ring-[#153E75] min-h-[36px]"
-          >
-            {isPaused ? (
-              <>
-                <Play className="w-3 h-3 text-[#153E75] dark:text-blue-300 fill-current" />
-                <span className="text-[11px] text-slate-700 dark:text-slate-200 font-semibold">Jeda (Klik Lanjut)</span>
-              </>
-            ) : (
-              <>
-                <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-sky-400 animate-pulse" />
-                <Pause className="w-3 h-3 text-[#153E75] dark:text-blue-300" />
-                <span className="text-[11px] text-[#153E75] dark:text-white font-bold">Running Halus Aktif</span>
-              </>
-            )}
-          </button>
-
-          <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium hidden sm:inline">
-            Arahkan kursor atau sentuh logo untuk melihat rincian jalur kerjasama
-          </span>
-        </div>
       </div>
 
-      {/* Running Marquee Container dengan Efek Fade Gradient Putih Biru */}
+      {/* Running Marquee Container (Otomatis Berjalan Halus Tanpa Tombol Berlebihan) */}
       <div
-        className="relative w-full overflow-hidden py-4 select-none"
+        className="relative w-full overflow-hidden py-2 select-none"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
@@ -326,13 +293,13 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
         role="region"
         aria-label="Daftar logo mitra pendidikan bergulir"
       >
-        {/* Soft Left & Right Masking Overlays (Menyatu Sempurna di Mode Terang & Gelap) */}
-        <div className="marquee-mask-left absolute left-0 top-0 bottom-0 w-12 sm:w-28 z-10 pointer-events-none" />
-        <div className="marquee-mask-right absolute right-0 top-0 bottom-0 w-12 sm:w-28 z-10 pointer-events-none" />
+        {/* Soft Left & Right Masking Overlays */}
+        <div className="marquee-mask-left absolute left-0 top-0 bottom-0 w-8 sm:w-20 z-10 pointer-events-none" />
+        <div className="marquee-mask-right absolute right-0 top-0 bottom-0 w-8 sm:w-20 z-10 pointer-events-none" />
 
         {/* Marquee Track: Berjalan Pelan dan Lembut */}
         <div
-          className={`flex gap-4 sm:gap-6 w-max ${isPaused ? "animate-none" : "animate-marquee-slow"}`}
+          className={`flex gap-2.5 sm:gap-3.5 w-max ${isPaused ? "animate-none" : "animate-marquee-slow"}`}
           style={{
             willChange: "transform",
           }}
@@ -348,17 +315,17 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
                   setSelectedPartner(partner);
                 }
               }}
-              className="group relative flex items-center gap-3.5 px-4 py-3.5 sm:px-5 sm:py-4 rounded-xl bg-white dark:bg-[#0D274C] border border-blue-200/90 dark:border-blue-800/60 hover:border-[#153E75] dark:hover:border-blue-400 shadow-sm hover:shadow-xl hover:shadow-blue-900/10 dark:hover:shadow-blue-950/40 transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-105 cursor-pointer shrink-0 w-[265px] sm:w-[295px]"
+              className="group relative flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-lg bg-white dark:bg-[#0D274C] border border-[#E5E2DC] hover:border-[#C5A059] shadow-2xs hover:shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer shrink-0 w-[180px] sm:w-[210px]"
             >
-              {/* Emblem Logo dengan Frame Putih Biru Bersih */}
-              <div className="p-2 rounded-xl bg-blue-50/80 dark:bg-[#153E75]/40 border border-blue-100 dark:border-blue-700/60 group-hover:border-[#153E75] group-hover:bg-white dark:group-hover:bg-[#153E75] transition-all duration-300 group-hover:rotate-3 group-hover:scale-105 shadow-xs shrink-0 flex items-center justify-center">
+              {/* Emblem Logo Ringkas & Proporsional */}
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-[#FAF9F6] border border-[#E5E2DC] group-hover:border-[#C5A059] transition-all shrink-0 flex items-center justify-center p-0.5 overflow-hidden [&>svg]:w-full [&>svg]:h-full">
                 {partner.logoUrl ? (
-                  <div className="w-11 h-11 relative rounded-lg overflow-hidden bg-white shrink-0 flex items-center justify-center">
+                  <div className="w-full h-full relative rounded overflow-hidden bg-white shrink-0 flex items-center justify-center">
                     <Image
                       src={partner.logoUrl}
                       alt={partner.name}
                       fill
-                      sizes="44px"
+                      sizes="36px"
                       className="object-contain p-0.5"
                     />
                   </div>
@@ -367,36 +334,15 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
                 )}
               </div>
 
-              {/* Teks Identitas Logo */}
-              <div className="min-w-0 flex-1 space-y-1 text-left">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#153E75] dark:text-sky-300 truncate">
-                    {partner.category}
-                  </span>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/80 border border-blue-200/70 dark:border-blue-700/60 text-[#153E75] dark:text-sky-200 group-hover:border-blue-400 transition-colors shrink-0">
-                    {partner.emblemText}
-                  </span>
-                </div>
-
-                <h4 className="text-sm font-bold font-editorial text-[#153E75] dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-300 transition-colors leading-snug truncate">
+              {/* Teks Identitas Logo Simpel & Rapi */}
+              <div className="min-w-0 flex-1 text-left">
+                <h4 className="text-xs sm:text-sm font-bold font-editorial text-[#0F3D2E] dark:text-white group-hover:text-[#B38E46] transition-colors leading-snug truncate">
                   {partner.name}
                 </h4>
-
-                <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate leading-tight font-medium">
-                  {partner.location}
+                <p className="text-[10px] text-[#55606D] truncate leading-tight mt-0.5 font-medium">
+                  {partner.badge || partner.location}
                 </p>
-
-                {/* Badge Tag Jalur Masuk */}
-                <div className="pt-0.5">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#153E75] dark:text-sky-200 bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-md border border-blue-200/80 dark:border-blue-700/60 group-hover:bg-[#153E75] group-hover:text-white dark:group-hover:bg-blue-600 transition-all duration-300">
-                    <ShieldCheck className="w-2.5 h-2.5 text-blue-600 dark:text-blue-300 group-hover:text-white" />
-                    <span>{partner.badge}</span>
-                  </span>
-                </div>
               </div>
-
-              {/* Hover Glow Highlight Bar Biru */}
-              <div className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-[#153E75] dark:via-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-b-xl" />
             </div>
           ))}
         </div>

@@ -74,7 +74,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
             {/* Quick Campus Tour CTA */}
             <div className="shrink-0">
               <a
-                href={facilityMetrics?.surveyWhatsappUrl || "https://wa.me/6282281938883?text=Bismillah,%20saya%20ingin%20jadwalkan%20kunjungan%20dan%20survei%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut."}
+                href={facilityMetrics?.surveyWhatsappUrl || "https://wa.me/6285384780910?text=Bismillah,%20saya%20ingin%20jadwalkan%20kunjungan%20dan%20survei%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut."}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-sm min-h-[44px]"
@@ -305,7 +305,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/6282281938883?text=Bismillah,%20saya%20ingin%20jadwalkan%20survei%20dan%20kunjungan%20ke%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut."
+              href="https://wa.me/6285384780910?text=Bismillah,%20saya%20ingin%20jadwalkan%20survei%20dan%20kunjungan%20ke%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-[#C5A059] hover:bg-[#B38E46] text-[#0A291E] text-xs font-bold transition-all shadow-sm min-h-[44px]"
@@ -399,7 +399,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
 
                 <div className="pt-4 border-t border-[#E5E2DC] flex flex-col sm:flex-row items-center justify-between gap-3">
                   <a
-                    href="https://wa.me/6282281938883?text=Bismillah,%20saya%20ingin%20bertanya%20mengenai%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut."
+                    href="https://wa.me/6285384780910?text=Bismillah,%20saya%20ingin%20bertanya%20mengenai%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-[#FAF9F6] hover:bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] text-xs font-bold transition-all min-h-[44px]"

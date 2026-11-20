@@ -16,6 +16,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  Eye,
 } from "lucide-react";
 import { Post, Agenda } from "@/lib/db";
 
@@ -39,6 +40,7 @@ function getEmbedUrl(url?: string): string {
 export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
   const [activePost, setActivePost] = useState<Post | null>(null);
+  const [selectedAgenda, setSelectedAgenda] = useState<Agenda | null>(null);
 
   const categories = ["Semua", "Berita", "Prestasi Santri", "Pengumuman Resmi", "Kajian & Artikel"];
 
@@ -197,19 +199,19 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
   }, [isHovered, supportingPosts.length]);
 
   return (
-    <section id="berita" className="py-20 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
-      <div id="warta" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section id="berita" className="py-6 sm:py-12 lg:py-20 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
+      <div id="warta" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
         
-        {/* Section Heading & Category Filter */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E5E2DC]">
+        {/* Section Heading & Category Filter: Jarak Rapat di Mobile */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 pb-3 sm:pb-6 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block mb-1">
               Publikasi dan Informasi Terkini
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-editorial text-[#0F3D2E]">
               Warta &amp; Berita Terkini Madrasah
             </h2>
-            <p className="mt-2 text-sm text-[#55606D]">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#55606D]">
               Kabar prestasi santri, pengumuman resmi kepesantrenan, video dokumentasi, dan khazanah kajian ilmiah.
             </p>
           </div>
@@ -233,7 +235,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
         </div>
 
         {/* Content Layout: 8 Cols Warta + 4 Cols Agenda */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
           
           {/* Main Warta Column (8 Cols) */}
           <div className="lg:col-span-8 space-y-6">
@@ -326,7 +328,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
           </div>
 
           {/* Agenda Column (4 Cols) */}
-          <aside id="agenda" className="lg:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-6 space-y-6 shadow-sm">
+          <aside id="agenda" className="lg:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-6 space-y-4 sm:space-y-6 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#C5A059]" aria-hidden="true" />
@@ -340,7 +342,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
             </div>
 
             {/* Hanya Tampilkan 3 Agenda Terdekat */}
-            <div className="space-y-3.5">
+            <div className="space-y-2 sm:space-y-3.5">
               {agendas.slice(0, 3).map((agenda) => {
                 const parts = agenda.startDate.split(" ");
                 const day = parts[0] || "10";
@@ -349,28 +351,46 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                 return (
                   <div
                     key={agenda.id}
-                    className="p-3.5 rounded border border-[#E5E2DC] bg-[#FAF9F6] flex gap-3.5 items-start hover:border-[#C5A059] transition-all card-lift"
+                    className="p-2.5 sm:p-3.5 rounded border border-[#E5E2DC] bg-[#FAF9F6] flex gap-2.5 sm:gap-3.5 items-start hover:border-[#C5A059] transition-all card-lift"
                   >
                     {/* Date Block */}
-                    <div className="w-12 h-12 rounded bg-[#0F3D2E] text-white flex flex-col items-center justify-center shrink-0 border border-[#C5A059]/40 shadow-xs">
-                      <span className="text-base font-bold font-editorial leading-none">{day}</span>
-                      <span className="text-[10px] text-[#C5A059] font-semibold tracking-wider">{month}</span>
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded bg-[#0F3D2E] text-white flex flex-col items-center justify-center shrink-0 border border-[#C5A059]/40 shadow-xs">
+                      <span className="text-sm sm:text-base font-bold font-editorial leading-none">{day}</span>
+                      <span className="text-[9px] sm:text-[10px] text-[#C5A059] font-semibold tracking-wider">{month}</span>
                     </div>
 
                     <div className="space-y-1 min-w-0 flex-1">
                       <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
                         {agenda.category}
                       </span>
-                      <h4 className="text-sm font-bold font-editorial text-[#0F3D2E] leading-snug line-clamp-2">
+                      <h4
+                        onClick={() => {
+                          if (typeof window !== "undefined" && window.innerWidth < 640) {
+                            setSelectedAgenda(agenda);
+                          }
+                        }}
+                        className="text-sm font-normal text-black leading-snug line-clamp-2 cursor-pointer sm:cursor-default"
+                      >
                         {agenda.title}
                       </h4>
-                      <p className="text-xs text-[#55606D] line-clamp-2">
+                      <p className="text-xs text-[#55606D] line-clamp-2 hidden sm:block">
                         {agenda.description}
                       </p>
-                      <p className="text-[11px] text-[#55606D] italic pt-0.5 truncate">
+                      <p className="text-[11px] text-[#55606D] italic pt-0.5 truncate hidden sm:block">
                         Lokasi: {agenda.location}
                       </p>
                     </div>
+
+                    {/* Ikon Mata di Sebelah Kanan untuk Mode Mobile */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedAgenda(agenda)}
+                      className="sm:hidden self-center p-1.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] text-[#0F3D2E] hover:text-[#C5A059] transition-all shrink-0 shadow-2xs min-w-[32px] min-h-[32px] flex items-center justify-center"
+                      title="Lihat selengkapnya"
+                      aria-label={`Lihat selengkapnya: ${agenda.title}`}
+                    >
+                      <Eye className="w-4 h-4 text-black hover:text-[#C5A059]" />
+                    </button>
                   </div>
                 );
               })}
@@ -397,9 +417,9 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
 
         </div>
 
-        {/* Row 2: Supporting News Carousel / Slide Bergulir 3 Kolom Menghubungkan Bawah Agenda */}
+        {/* Row 2: Supporting News Carousel / Slide Bergulir (Jarak Rapat di Mobile) */}
         {supportingPosts.length > 0 && (
-          <div className="space-y-4 pt-8 border-t border-[#E5E2DC]">
+          <div className="space-y-2 sm:space-y-4 pt-3 sm:pt-6 lg:pt-8 border-t border-[#E5E2DC]">
             {/* Header: Rata Tengah Penuh di Mode Desktop dan Mobile */}
             <div className="text-center max-w-xl mx-auto space-y-1.5 px-4">
               <div className="inline-flex items-center justify-center gap-2 mx-auto">
@@ -516,7 +536,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
 
             {/* Pagination Dots */}
             {supportingPosts.length > 1 && (
-              <div className="flex items-center justify-center gap-2 pt-2">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-1 sm:pt-2">
                 {supportingPosts.map((_, dotIdx) => (
                   <button
                     key={dotIdx}
@@ -527,7 +547,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                       setTimeout(() => setIsHovered(false), 3000);
                     }}
                     aria-label={`Buka slide warta ${dotIdx + 1}`}
-                    className="min-h-[44px] min-w-[24px] flex items-center justify-center group focus:outline-none"
+                    className="min-h-[32px] sm:min-h-[44px] min-w-[20px] sm:min-w-[24px] flex items-center justify-center group focus:outline-none"
                   >
                     <span
                       className={`h-2 rounded-full transition-all duration-300 ${
@@ -627,6 +647,99 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
               >
                 Tutup Warta
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Detail Agenda */}
+      {selectedAgenda && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-agenda-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setSelectedAgenda(null);
+          }}
+          onClick={() => setSelectedAgenda(null)}
+        >
+          <div
+            className="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-lg border border-[#E5E2DC] shadow-xl p-5 sm:p-6 space-y-4 animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-[#E5E2DC] pb-3">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded bg-[#0F3D2E] text-white flex flex-col items-center justify-center shrink-0 border border-[#C5A059]/40 shadow-xs">
+                  <span className="text-base font-bold font-editorial leading-none">
+                    {selectedAgenda.startDate.split(" ")[0] || "10"}
+                  </span>
+                  <span className="text-[10px] text-[#C5A059] font-semibold tracking-wider">
+                    {selectedAgenda.startDate.split(" ")[1]?.substring(0, 3).toUpperCase() || "AGD"}
+                  </span>
+                </div>
+                <div>
+                  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[#F3F1EC] text-[#C5A059] uppercase tracking-wider">
+                    {selectedAgenda.category}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-xs text-[#55606D] mt-0.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
+                    <span>
+                      {selectedAgenda.startDate} {selectedAgenda.endDate ? `- ${selectedAgenda.endDate}` : ""}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedAgenda(null)}
+                className="p-1.5 text-[#55606D] hover:text-[#1E242B] rounded-full hover:bg-[#F3F1EC] transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
+                aria-label="Tutup jendela detail agenda"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <h3 id="modal-agenda-title" className="text-lg sm:text-xl font-bold font-editorial text-[#0F3D2E] leading-snug">
+                {selectedAgenda.title}
+              </h3>
+
+              {selectedAgenda.location && (
+                <div className="flex items-center gap-2 text-xs text-[#0F3D2E] bg-[#FAF9F6] p-2.5 rounded border border-[#E5E2DC]">
+                  <span className="font-bold text-[#C5A059]">Lokasi:</span>
+                  <span>{selectedAgenda.location}</span>
+                </div>
+              )}
+
+              <div className="text-sm text-[#55606D] leading-relaxed pt-1">
+                <p>{selectedAgenda.description}</p>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#E5E2DC] flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedAgenda(null)}
+                className="px-4 py-2 rounded text-xs font-semibold text-[#55606D] hover:bg-[#F3F1EC] transition-colors min-h-[38px]"
+              >
+                Tutup
+              </button>
+              <Link
+                href="/kalender"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate("kalender");
+                  }
+                  setSelectedAgenda(null);
+                }}
+                className="px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] flex items-center gap-1.5 min-h-[38px]"
+              >
+                <span>Lihat Semua Agenda</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#C5A059]" />
+              </Link>
             </div>
           </div>
         </div>

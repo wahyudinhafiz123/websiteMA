@@ -67,7 +67,7 @@ export default function KalenderPage() {
       {/* Tombol Melayang & Aksesibilitas */}
       <BackToTop />
       <FloatingWhatsApp
-        phoneNumber="6282281934988"
+        phoneNumber="6285384780910"
         academicYear={db.settings.ppdb.academicYear}
       />
 

@@ -376,7 +376,7 @@ const defaultData: DatabaseSchema = {
     contact: {
       address: "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
       phone: "+62 743 21980",
-      whatsapp: "+62 822 8941 7733",
+      whatsapp: "+62 853 8478 0910",
       email: "info@maihyaassunnah.sch.id",
       mapsEmbedUrl: "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
       operationalHours: "Senin - Sabtu: 07.30 - 15.30 WIB",
@@ -480,7 +480,7 @@ const defaultData: DatabaseSchema = {
       labLabel: "Laboratorium & CBT",
       labValue: "100% Siap",
       labDesc: "Lab sains dan komputer terstandar",
-      surveyWhatsappUrl: "https://wa.me/6282281938883?text=Bismillah,%20saya%20ingin%20jadwalkan%20kunjungan%20dan%20survei%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut.",
+      surveyWhatsappUrl: "https://wa.me/6285384780910?text=Bismillah,%20saya%20ingin%20jadwalkan%20kunjungan%20dan%20survei%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut.",
       surveyButtonText: "Jadwalkan Kunjungan Kampus",
     },
   },

@@ -45,18 +45,18 @@ export default function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [profilDropdownOpen, setProfilDropdownOpen] = useState(false);
-  const [mobileProfilOpen, setMobileProfilOpen] = useState(true);
+  const [mobileProfilOpen, setMobileProfilOpen] = useState(false);
   const [mobileSiswaGuruOpen, setMobileSiswaGuruOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const profilDropdownRef = useRef<HTMLDivElement>(null);
 
-  const handleClick = (e: React.MouseEvent, id: string) => {
-    if (onNavigate) {
+  const handleClick = (e: React.MouseEvent, id: string, href?: string) => {
+    setMobileMenuOpen(false);
+    setDropdownOpen(false);
+    setProfilDropdownOpen(false);
+    if (onNavigate && (!href || href.startsWith("#"))) {
       e.preventDefault();
       onNavigate(id);
-      setMobileMenuOpen(false);
-      setDropdownOpen(false);
-      setProfilDropdownOpen(false);
     }
   };
 
@@ -75,16 +75,16 @@ export default function Header({
   }, []);
 
   const profilItems = [
-    { id: "profil", label: "Profil & Kalam Mudir", desc: "Visi, misi, akreditasi B, & sambutan", icon: Award },
-    { id: "akademik", label: "Pilar Pendidikan", desc: "4 pilar kurikulum terpadu pesantren", icon: BookOpen },
+    { id: "profil", href: "/profil", label: "Profil & Kalam Mudir", desc: "Visi, misi, akreditasi B, & sambutan", icon: Award },
+    { id: "akademik", href: "/profil#akademik", label: "Pilar Pendidikan", desc: "4 pilar kurikulum terpadu pesantren", icon: BookOpen },
   ];
 
   const siswaGuruItems = [
-    { id: "prestasi", label: "Prestasi", desc: "Kelulusan alumni & beasiswa", icon: Award },
-    { id: "gtk", label: "Data Guru", desc: "Dewan asatidz & pendidik", icon: Users },
-    { id: "data-siswa", label: "Data Siswa", desc: "Statistik & demografi santri", icon: GraduationCap },
-    { id: "jadwal-santri", label: "Kegiatan 24 Jam", desc: "Rutinitas ibadah & asrama", icon: Clock },
-    { id: "ekstrakurikuler", label: "Ekstrakurikuler", desc: "Panahan, sains, thifan, dll", icon: Sparkles },
+    { id: "gtk", href: "/siswa-guru#gtk", label: "Data Guru", desc: "Dewan asatidz & pendidik", icon: Users },
+    { id: "prestasi", href: "/siswa-guru#prestasi", label: "Prestasi", desc: "Kelulusan alumni & beasiswa", icon: Award },
+    { id: "data-siswa", href: "/siswa-guru#data-siswa", label: "Data Siswa", desc: "Statistik & demografi santri", icon: GraduationCap },
+    { id: "jadwal-santri", href: "/siswa-guru#jadwal-santri", label: "Kegiatan 24 Jam", desc: "Rutinitas ibadah & asrama", icon: Clock },
+    { id: "ekstrakurikuler", href: "/siswa-guru#ekstrakurikuler", label: "Ekstrakurikuler", desc: "Panahan, sains, thifan, dll", icon: Sparkles },
   ];
 
   const isProfilActive = ["profil", "akademik"].includes(activeSection || "");
@@ -118,19 +118,23 @@ export default function Header({
           </div>
 
           <div className="flex items-center justify-end gap-4 text-xs font-medium shrink-0">
-            <a
-              href="#ppdb"
-              onClick={(e) => handleClick(e, "ppdb")}
+            <Link
+              href="/ppdb"
+              onClick={() => {
+                setMobileMenuOpen(false);
+              }}
               className="inline-flex items-center gap-1.5 text-[#C5A059] hover:text-white transition-colors py-1 px-1.5 focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[36px]"
               aria-label="Cek status pendaftaran santri baru"
             >
               <Search className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Cek Status PPDB</span>
-            </a>
+            </Link>
             <span className="text-[#C5A059]/40" aria-hidden="true">|</span>
-            <a
-              href="#kalender"
-              onClick={(e) => handleClick(e, "kalender")}
+            <Link
+              href="/kalender"
+              onClick={() => {
+                setMobileMenuOpen(false);
+              }}
               className={`inline-flex items-center gap-1.5 transition-colors py-1 px-1.5 focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[36px] ${
                 activeSection === "kalender"
                   ? "text-[#C5A059] font-bold"
@@ -140,36 +144,36 @@ export default function Header({
             >
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Kalender Akademik</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
 
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo & Identity */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20">
+          {/* Logo & Identity (Dua Baris Saja di Mode Mobile: Nama & Lokasi) */}
           <Link
             href="/"
             onClick={(e) => handleClick(e, "beranda")}
-            className="flex items-center gap-3.5 group focus-visible:ring-2 focus-visible:ring-[#C5A059] p-1 rounded"
+            className="flex items-center gap-2 sm:gap-3.5 group focus-visible:ring-2 focus-visible:ring-[#C5A059] p-0.5 sm:p-1 rounded min-w-0"
             aria-label="Beranda MA Ihya As-Sunnah Singkut"
           >
-            <div className="w-12 h-12 rounded-lg bg-white border border-[#C5A059] flex items-center justify-center p-1 shadow-sm transition-transform group-hover:scale-105 overflow-hidden relative">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-white border border-[#C5A059] flex items-center justify-center p-0.5 sm:p-1 shadow-2xs transition-transform group-hover:scale-105 overflow-hidden relative shrink-0">
               <Image
                 src={logoUrl || "/uploads/logo_ma_full.png"}
                 alt="Logo MA Ihya' As-Sunnah Singkut"
                 fill
-                sizes="48px"
+                sizes="(max-width: 640px) 40px, 48px"
                 className="object-contain p-0.5"
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span className="text-base sm:text-lg font-bold font-editorial tracking-tight text-[#0F3D2E] leading-tight">
+            <div className="flex flex-col min-w-0">
+              <span className="text-sm sm:text-base lg:text-lg font-bold font-editorial tracking-tight text-[#0F3D2E] leading-tight whitespace-nowrap truncate">
                 MA IHYA&apos; AS-SUNNAH
               </span>
-              <span className="text-[11px] font-semibold tracking-wider text-[#55606D] uppercase">
+              <span className="text-[9.5px] sm:text-[11px] font-semibold tracking-normal sm:tracking-wider text-[#55606D] uppercase whitespace-nowrap truncate">
                 Singkut, Sarolangun, Jambi
               </span>
             </div>
@@ -178,22 +182,22 @@ export default function Header({
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-xs xl:text-sm font-medium text-[#1E242B]" aria-label="Navigasi Utama">
             {/* Beranda */}
-            <a
-              href="#beranda"
-              onClick={(e) => handleClick(e, "beranda")}
+            <Link
+              href="/"
+              onClick={(e) => handleClick(e, "beranda", "/")}
               className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
-                !activeSection
+                !activeSection || activeSection === "beranda"
                   ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
                   : "text-[#1E242B] hover:text-[#0F3D2E]"
               }`}
             >
               Beranda
-            </a>
+            </Link>
 
             {/* Berita */}
-            <a
-              href="#berita"
-              onClick={(e) => handleClick(e, "berita")}
+            <Link
+              href="/berita"
+              onClick={(e) => handleClick(e, "berita", "/berita")}
               className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
                 activeSection === "berita"
                   ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
@@ -201,22 +205,20 @@ export default function Header({
               }`}
             >
               Berita
-            </a>
+            </Link>
 
-            {/* DROPDOWN MENU: PROFIL (SUB-MENU: PROFIL & PILAR PENDIDIKAN) */}
+            {/* DROPDOWN MENU: PROFIL */}
             <div
               ref={profilDropdownRef}
               className="relative"
               onMouseEnter={() => setProfilDropdownOpen(true)}
               onMouseLeave={() => setProfilDropdownOpen(false)}
             >
-              <button
-                type="button"
-                onClick={() => setProfilDropdownOpen(!profilDropdownOpen)}
-                aria-expanded={profilDropdownOpen}
-                aria-haspopup="true"
+              <Link
+                href="/profil"
+                onClick={() => setProfilDropdownOpen(false)}
                 className={`bg-transparent py-2 px-1.5 flex items-center gap-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
-                  isProfilActive
+                  isProfilActive || activeSection === "profil"
                     ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
                     : "text-[#1E242B] hover:text-[#0F3D2E]"
                 }`}
@@ -228,7 +230,7 @@ export default function Header({
                   }`}
                   aria-hidden="true"
                 />
-              </button>
+              </Link>
 
               {/* Sub-menu Profil Popover */}
               {profilDropdownOpen && (
@@ -245,14 +247,11 @@ export default function Header({
                     const IconComp = item.icon;
                     const isActive = activeSection === item.id;
                     return (
-                      <a
+                      <Link
                         key={item.id}
                         role="menuitem"
-                        href={`#${item.id}`}
-                        onClick={(e) => {
-                          handleClick(e, item.id);
-                          setProfilDropdownOpen(false);
-                        }}
+                        href={item.href}
+                        onClick={() => setProfilDropdownOpen(false)}
                         className={`flex items-start gap-3 px-3.5 py-2.5 transition-colors min-h-[44px] ${
                           isActive
                             ? "bg-[#0F3D2E] text-white"
@@ -280,27 +279,25 @@ export default function Header({
                             {item.desc}
                           </span>
                         </div>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
               )}
             </div>
 
-            {/* MENU BARU: SISWA & GURU (DENGAN DROPDOWN SUB-MENU) */}
+            {/* MENU: SISWA & GURU (DENGAN DROPDOWN SUB-MENU) */}
             <div
               ref={dropdownRef}
               className="relative"
               onMouseEnter={() => setDropdownOpen(true)}
               onMouseLeave={() => setDropdownOpen(false)}
             >
-              <button
-                type="button"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-expanded={dropdownOpen}
-                aria-haspopup="true"
+              <Link
+                href="/siswa-guru"
+                onClick={() => setDropdownOpen(false)}
                 className={`bg-transparent py-2 px-1.5 flex items-center gap-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
-                  isSiswaGuruActive
+                  isSiswaGuruActive || activeSection === "siswa-guru"
                     ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
                     : "text-[#1E242B] hover:text-[#0F3D2E]"
                 }`}
@@ -312,7 +309,7 @@ export default function Header({
                   }`}
                   aria-hidden="true"
                 />
-              </button>
+              </Link>
 
               {/* Sub-menu Dropdown Popover */}
               {dropdownOpen && (
@@ -329,11 +326,11 @@ export default function Header({
                     const IconComp = item.icon;
                     const isActive = activeSection === item.id;
                     return (
-                      <a
+                      <Link
                         key={item.id}
                         role="menuitem"
-                        href={`#${item.id}`}
-                        onClick={(e) => handleClick(e, item.id)}
+                        href={item.href}
+                        onClick={() => setDropdownOpen(false)}
                         className={`flex items-start gap-3 px-3.5 py-2.5 transition-colors min-h-[44px] ${
                           isActive
                             ? "bg-[#0F3D2E] text-white"
@@ -361,7 +358,7 @@ export default function Header({
                             {item.desc}
                           </span>
                         </div>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
@@ -369,9 +366,9 @@ export default function Header({
             </div>
 
             {/* Fasilitas */}
-            <a
-              href="#fasilitas"
-              onClick={(e) => handleClick(e, "fasilitas")}
+            <Link
+              href="/fasilitas"
+              onClick={(e) => handleClick(e, "fasilitas", "/fasilitas")}
               className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
                 activeSection === "fasilitas"
                   ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
@@ -379,12 +376,12 @@ export default function Header({
               }`}
             >
               Fasilitas
-            </a>
+            </Link>
 
             {/* Galeri */}
-            <a
-              href="#galeri"
-              onClick={(e) => handleClick(e, "galeri")}
+            <Link
+              href="/galeri"
+              onClick={(e) => handleClick(e, "galeri", "/galeri")}
               className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
                 activeSection === "galeri"
                   ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
@@ -392,12 +389,12 @@ export default function Header({
               }`}
             >
               Galeri
-            </a>
+            </Link>
 
             {/* Kontak */}
-            <a
-              href="#kontak"
-              onClick={(e) => handleClick(e, "kontak")}
+            <Link
+              href="/kontak"
+              onClick={(e) => handleClick(e, "kontak", "/kontak")}
               className={`py-2 px-1 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
                 activeSection === "kontak"
                   ? "text-[#0F3D2E] font-bold border-b-2 border-[#C5A059]"
@@ -405,15 +402,13 @@ export default function Header({
               }`}
             >
               Kontak
-            </a>
+            </Link>
           </nav>
 
-          {/* Action Button & Theme Toggle */}
-          <div className="hidden sm:flex items-center gap-3">
-            <ThemeToggle />
-            <a
-              href="#ppdb"
-              onClick={(e) => handleClick(e, "ppdb")}
+          {/* Action Button & Theme Toggle (Desktop Saja, Tanpa Ikon Double di Kiri PPDB) */}
+          <div className="hidden lg:flex items-center gap-3">
+            <Link
+              href="/ppdb"
               className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
                 activeSection === "ppdb"
                   ? "bg-[#C5A059] text-[#0A291E] border border-[#C5A059]"
@@ -422,7 +417,8 @@ export default function Header({
             >
               <span>Daftar PPDB Online</span>
               <ArrowUpRight className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
-            </a>
+            </Link>
+            <ThemeToggle />
           </div>
 
           {/* Mobile Menu & Theme Toggle */}
@@ -487,158 +483,183 @@ export default function Header({
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#FAF9F6] border-b border-[#E5E2DC] px-4 pt-3 pb-6 space-y-3 animate-fade-down max-h-[85vh] overflow-y-auto">
           <nav className="flex flex-col space-y-1 text-sm font-medium text-[#1E242B]" aria-label="Navigasi Mobile">
-            <a
-              href="#beranda"
-              onClick={(e) => handleClick(e, "beranda")}
+            <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2.5 rounded transition-colors ${
-                !activeSection ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
+                !activeSection || activeSection === "beranda" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
               }`}
             >
               Beranda
-            </a>
+            </Link>
 
-            <a
-              href="#berita"
-              onClick={(e) => handleClick(e, "berita")}
+            <Link
+              href="/berita"
+              onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2.5 rounded transition-colors ${
                 activeSection === "berita" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
               }`}
             >
               Berita &amp; Warta
-            </a>
+            </Link>
 
-            <a
-              href="#kalender"
-              onClick={(e) => handleClick(e, "kalender")}
+            <Link
+              href="/kalender"
+              onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center justify-between px-3 py-2.5 rounded transition-colors min-h-[44px] ${
                 activeSection === "kalender" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
               }`}
             >
               <span>Kalender Akademik</span>
               <Calendar className="w-4 h-4 text-[#C5A059]" />
-            </a>
+            </Link>
 
-            {/* Mobile Accordion Profil (Termasuk Sub-menu Pilar) */}
-            <div className="border border-[#E5E2DC] rounded-lg bg-white overflow-hidden">
+            {/* Mobile Menu: Profil Madrasah (Warna Seragam, Klik untuk Membuka Sub-menu) */}
+            <div>
               <button
                 type="button"
-                onClick={() => setMobileProfilOpen(!mobileProfilOpen)}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 font-bold text-[#0F3D2E] text-left min-h-[44px]"
+                onClick={() => setMobileProfilOpen((prev) => !prev)}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded transition-colors text-left min-h-[44px] ${
+                  isProfilActive || activeSection === "profil"
+                    ? "bg-[#0F3D2E] text-white font-bold"
+                    : "text-[#1E242B] hover:bg-[#F3F1EC]"
+                }`}
               >
                 <span>Profil Madrasah</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#C5A059] transition-transform ${
+                  className={`w-4 h-4 text-[#C5A059] transition-transform duration-200 ${
                     mobileProfilOpen ? "rotate-180" : ""
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
+              {/* Sub-menu Profil Baru Muncul Ketika Diklik */}
               {mobileProfilOpen && (
-                <div className="px-2 pb-2 space-y-1 bg-[#FAF9F6] border-t border-[#E5E2DC]">
+                <div className="pl-3 pr-1 py-1 space-y-1 mt-1 border-l-2 border-[#C5A059]/40 ml-3 animate-fade-down">
+                  <Link
+                    href="/profil"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 px-3 py-2 rounded text-xs text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC] font-semibold transition-colors min-h-[38px]"
+                  >
+                    <Award className="w-3.5 h-3.5 text-[#C5A059]" />
+                    <span>Semua Profil &amp; Kalam Mudir</span>
+                  </Link>
                   {profilItems.map((sub) => {
                     const SubIcon = sub.icon;
                     const isSubActive = activeSection === sub.id;
                     return (
-                      <a
+                      <Link
                         key={sub.id}
-                        href={`#${sub.id}`}
-                        onClick={(e) => {
-                          handleClick(e, sub.id);
-                          setMobileMenuOpen(false);
-                        }}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors min-h-[44px] ${
+                        href={sub.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors min-h-[38px] ${
                           isSubActive
                             ? "bg-[#0F3D2E] text-white font-bold"
-                            : "hover:bg-white text-[#1E242B]"
+                            : "text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC]"
                         }`}
                       >
-                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#0F3D2E]"}`} />
+                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#55606D]"}`} />
                         <span>{sub.label}</span>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
               )}
             </div>
 
-            {/* Mobile Accordion Siswa & Guru */}
-            <div className="border border-[#E5E2DC] rounded-lg bg-white overflow-hidden">
+            {/* Mobile Menu: Siswa & Guru (Warna Seragam, Klik untuk Membuka Sub-menu) */}
+            <div>
               <button
                 type="button"
-                onClick={() => setMobileSiswaGuruOpen(!mobileSiswaGuruOpen)}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 font-bold text-[#0F3D2E] text-left min-h-[44px]"
+                onClick={() => setMobileSiswaGuruOpen((prev) => !prev)}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded transition-colors text-left min-h-[44px] ${
+                  isSiswaGuruActive || activeSection === "siswa-guru"
+                    ? "bg-[#0F3D2E] text-white font-bold"
+                    : "text-[#1E242B] hover:bg-[#F3F1EC]"
+                }`}
               >
                 <span>Siswa &amp; Guru</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#C5A059] transition-transform ${
+                  className={`w-4 h-4 text-[#C5A059] transition-transform duration-200 ${
                     mobileSiswaGuruOpen ? "rotate-180" : ""
                   }`}
+                  aria-hidden="true"
                 />
               </button>
 
+              {/* Sub-menu Siswa & Guru Baru Muncul Ketika Diklik */}
               {mobileSiswaGuruOpen && (
-                <div className="px-2 pb-2 space-y-1 bg-[#FAF9F6] border-t border-[#E5E2DC]">
+                <div className="pl-3 pr-1 py-1 space-y-1 mt-1 border-l-2 border-[#C5A059]/40 ml-3 animate-fade-down">
+                  <Link
+                    href="/siswa-guru"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 px-3 py-2 rounded text-xs text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC] font-semibold transition-colors min-h-[38px]"
+                  >
+                    <Users className="w-3.5 h-3.5 text-[#C5A059]" />
+                    <span>Semua Siswa &amp; Guru</span>
+                  </Link>
                   {siswaGuruItems.map((sub) => {
                     const SubIcon = sub.icon;
                     const isSubActive = activeSection === sub.id;
                     return (
-                      <a
+                      <Link
                         key={sub.id}
-                        href={`#${sub.id}`}
-                        onClick={(e) => handleClick(e, sub.id)}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded text-xs transition-colors min-h-[44px] ${
+                        href={sub.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors min-h-[38px] ${
                           isSubActive
                             ? "bg-[#0F3D2E] text-white font-bold"
-                            : "hover:bg-white text-[#1E242B]"
+                            : "text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC]"
                         }`}
                       >
-                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#0F3D2E]"}`} />
+                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#55606D]"}`} />
                         <span>{sub.label}</span>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
               )}
             </div>
 
-            <a
-              href="#fasilitas"
-              onClick={(e) => handleClick(e, "fasilitas")}
+            <Link
+              href="/fasilitas"
+              onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2.5 rounded transition-colors ${
                 activeSection === "fasilitas" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
               }`}
             >
               Fasilitas Kampus
-            </a>
+            </Link>
 
-            <a
-              href="#galeri"
-              onClick={(e) => handleClick(e, "galeri")}
+            <Link
+              href="/galeri"
+              onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2.5 rounded transition-colors ${
                 activeSection === "galeri" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
               }`}
             >
               Galeri Dokumentasi
-            </a>
+            </Link>
 
-            <a
-              href="#kontak"
-              onClick={(e) => handleClick(e, "kontak")}
+            <Link
+              href="/kontak"
+              onClick={() => setMobileMenuOpen(false)}
               className={`block px-3 py-2.5 rounded transition-colors ${
                 activeSection === "kontak" ? "bg-[#0F3D2E] text-white font-bold" : "hover:bg-[#F3F1EC]"
               }`}
             >
               Kontak &amp; Lokasi
-            </a>
+            </Link>
 
-            <a
-              href="#ppdb"
-              onClick={(e) => handleClick(e, "ppdb")}
+            <Link
+              href="/ppdb"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full text-left px-3 py-2.5 rounded text-[#C5A059] font-semibold hover:bg-[#F3F1EC] flex items-center justify-between min-h-[44px]"
             >
               <span>Cek Status Pendaftaran</span>
               <Search className="w-4 h-4" />
-            </a>
+            </Link>
           </nav>
 
           {/* Pengaturan Tema Cepat Mobile */}
@@ -648,14 +669,14 @@ export default function Header({
           </div>
 
           <div className="pt-2">
-            <a
-              href="#ppdb"
-              onClick={(e) => handleClick(e, "ppdb")}
+            <Link
+              href="/ppdb"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded font-semibold text-white bg-[#0F3D2E] hover:bg-[#0A291E] min-h-[44px]"
             >
               <span>Daftar PPDB Online</span>
               <ArrowUpRight className="w-4 h-4 text-[#C5A059]" />
-            </a>
+            </Link>
           </div>
         </div>
       )}

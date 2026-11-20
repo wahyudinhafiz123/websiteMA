@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { DatabaseSchema } from "@/lib/db";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -164,6 +165,21 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
     },
   };
 
+  const routeMap: Record<string, string> = {
+    profil: "/profil",
+    akademik: "/profil#akademik",
+    prestasi: "/siswa-guru#prestasi",
+    gtk: "/siswa-guru#gtk",
+    "data-siswa": "/siswa-guru#data-siswa",
+    "jadwal-santri": "/siswa-guru#jadwal-santri",
+    ekstrakurikuler: "/siswa-guru#ekstrakurikuler",
+    fasilitas: "/fasilitas",
+    ppdb: "/ppdb",
+    galeri: "/galeri",
+    kontak: "/kontak",
+    kalender: "/kalender",
+  };
+
   const scrollToElement = (id: string) => {
     setTimeout(() => {
       const el = document.getElementById(id);
@@ -274,68 +290,6 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
               partners={liveDb.partners}
               onNavigate={handleNavigate}
             />
-
-            {/* Bagian Jelajahi Topik / Mode Panjang (Desktop Only) */}
-            <section className="hidden lg:block py-14 bg-[#FAF9F6] border-b border-[#E5E2DC]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center">
-                <div className="max-w-3xl mx-auto space-y-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-bold text-[#0F3D2E] tracking-wider uppercase border border-[#E5E2DC]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
-                    <span>Jelajahi Informasi Lebih Lanjut</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold font-editorial text-[#0F3D2E]">
-                    Pilih Menu di Atas atau Jelajahi Topik di Bawah Ini
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#55606D] max-w-xl mx-auto leading-relaxed">
-                    Sesuai preferensi Anda, halaman awal berfokus pada Beranda &amp; Warta Resmi. Anda dapat membuka rincian profil, kurikulum, fasilitas, atau data kependudukan santri secara instan.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto text-left">
-                  {Object.entries(sectionsConfig).map(([key, item]) => {
-                    const IconComp = item.icon;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => handleNavigate(key)}
-                        className="p-4 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] hover:shadow-md transition-all group flex flex-col justify-between min-h-[110px] text-left card-lift focus-visible:ring-2 focus-visible:ring-[#C5A059]"
-                      >
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <div className="w-8 h-8 rounded bg-[#F3F1EC] group-hover:bg-[#0F3D2E] flex items-center justify-center transition-colors">
-                              <IconComp className="w-4 h-4 text-[#0F3D2E] group-hover:text-[#C5A059] transition-colors" />
-                            </div>
-                            <span className="text-[10px] font-bold text-[#55606D] uppercase tracking-wider">
-                              {item.group || "Menu"}
-                            </span>
-                          </div>
-                          <h3 className="font-bold text-xs sm:text-sm text-[#0F3D2E] group-hover:text-[#B38E46] transition-colors line-clamp-1">
-                            {item.title}
-                          </h3>
-                        </div>
-
-                        <div className="flex items-center gap-1 text-[11px] font-semibold text-[#C5A059] group-hover:translate-x-1 transition-transform pt-2">
-                          <span>Buka Halaman</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="pt-4">
-                  <button
-                    type="button"
-                    onClick={() => handleNavigate("semua")}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm min-h-[44px]"
-                  >
-                    <Layers className="w-4 h-4 text-[#C5A059]" />
-                    <span>Tampilkan Seluruh Informasi Lembaga (Mode Panjang)</span>
-                  </button>
-                </div>
-              </div>
-            </section>
           </>
         )}
 
@@ -521,7 +475,7 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
       {/* Tombol Melayang Kembali ke Atas & Konsultasi WhatsApp */}
       <BackToTop />
       <FloatingWhatsApp
-        phoneNumber="6282281934988"
+        phoneNumber="6285384780910"
         academicYear={liveDb.settings.ppdb.academicYear}
       />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import MitraKerjasama from "@/components/MitraKerjasama";
 import { PartnerItem } from "@/lib/db";
 import {
@@ -18,6 +18,7 @@ import {
   FileCheck,
   Quote,
   ChevronRight,
+  ChevronLeft,
 } from "lucide-react";
 
 interface WaliSantriHighlightsProps {
@@ -145,26 +146,56 @@ export default function WaliSantriHighlights({
     },
   ];
 
+  // Auto-play slide testimoni wali santri
+  const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState<boolean>(false);
+  const testimonialTouchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (isTestimonialPaused || testimonials.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isTestimonialPaused, testimonials.length]);
+
+  const handlePrevTestimonial = () => {
+    setActiveTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
+  const handleNextTestimonial = () => {
+    setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const handleTestimonialTouchStart = (e: React.TouchEvent) => {
+    testimonialTouchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTestimonialTouchEnd = (e: React.TouchEvent) => {
+    if (testimonialTouchStartX.current === null) return;
+    const diff = testimonialTouchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) handleNextTestimonial();
+      else handlePrevTestimonial();
+    }
+    testimonialTouchStartX.current = null;
+  };
+
   const whatsappMessage = encodeURIComponent(
     `Assalamu'alaikum Warahmatullahi Wabarakatuh, Panitia PPDB MA Ihya' As-Sunnah Singkut. Saya calon wali santri ingin berkonsultasi mengenai pendaftaran santri baru tahun ajaran ${academicYear}.`
   );
 
   return (
-    <section id="wali-santri" className="py-16 sm:py-20 bg-white border-b border-[#E5E2DC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="wali-santri" className="pt-4 pb-6 sm:py-10 lg:py-16 bg-white border-b border-[#E5E2DC]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
         
-        {/* Editorial Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E5E2DC] text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
-            <span>Panduan Khusus Calon Wali Santri</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-editorial text-[#0F3D2E] leading-tight">
+        {/* Editorial Section Header: Jarak Atas Bawah Rapat */}
+        <div className="text-center max-w-3xl mx-auto space-y-2 sm:space-y-3">
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
             5 Kepastian Utama untuk Masa Depan dan Keselamatan Akhlak Putra-Putri Anda
           </h2>
 
-          <p className="text-sm sm:text-base text-[#55606D] leading-relaxed">
+          <p className="text-xs sm:text-sm md:text-base text-[#55606D] leading-snug sm:leading-relaxed">
             Kami memahami kegelisahan orang tua dalam memilih tempat terbaik untuk buah hati di era penuh fitnah ini. MA Ihya' As-Sunnah Singkut hadir memberikan solusi nyata:
           </p>
         </div>
@@ -182,33 +213,33 @@ export default function WaliSantriHighlights({
                   key={r.id}
                   type="button"
                   onClick={() => setActiveTab(idx)}
-                  className={`w-full text-left p-4 sm:p-5 rounded-lg border transition-all flex items-start gap-3.5 min-h-[44px] ${
+                  className={`w-full text-left p-3 sm:p-4 rounded-lg border transition-all flex items-center gap-3 min-h-[44px] ${
                     isSelected
                       ? "bg-[#FAF9F6] border-[#0F3D2E] shadow-md ring-1 ring-[#0F3D2E]"
                       : "bg-white border-[#E5E2DC] hover:border-[#C5A059] hover:bg-[#FAF9F6]/50"
                   }`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                       isSelected
                         ? "bg-[#0F3D2E] text-[#C5A059]"
                         : "bg-[#F3F1EC] text-[#0F3D2E]"
                     }`}
                   >
-                    <IconComp className="w-5 h-5" aria-hidden="true" />
+                    <IconComp className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#C5A059]">
+                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#C5A059]">
                         Alasan 0{idx + 1}
                       </span>
                       {isSelected && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#0F3D2E] text-white">
+                        <span className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#0F3D2E] text-white">
                           Aktif
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-[#0F3D2E] font-editorial leading-snug mt-1">
+                    <h3 className="text-xs sm:text-sm md:text-base font-bold text-[#0F3D2E] font-editorial leading-snug mt-0.5 truncate">
                       {r.title}
                     </h3>
                   </div>
@@ -218,7 +249,7 @@ export default function WaliSantriHighlights({
           </div>
 
           {/* Detailed Content Panel (Right 7 Cols) */}
-          <div className="lg:col-span-7 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="lg:col-span-7 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-8 space-y-6 shadow-sm">
             {(() => {
               const current = reasons[activeTab];
               const CurrentIcon = current.icon;
@@ -280,27 +311,29 @@ export default function WaliSantriHighlights({
                     </ul>
                   </div>
 
-                  {/* CTA Footer in Detail Card */}
-                  <div className="pt-4 border-t border-[#E5E2DC] flex flex-wrap items-center gap-3">
+                  {/* CTA Footer in Detail Card - 1 Baris di Mobile dan Desktop */}
+                  <div className="pt-4 border-t border-[#E5E2DC] grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                     <button
                       type="button"
                       onClick={() => {
                         if (onNavigate) onNavigate("ppdb");
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-sm min-h-[44px]"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-[11px] sm:text-xs font-bold transition-all shadow-sm min-h-[44px]"
                     >
-                      <span>Lihat Syarat &amp; Biaya Pendaftaran</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+                      <span className="sm:hidden truncate">Syarat &amp; Biaya</span>
+                      <span className="hidden sm:inline">Lihat Syarat &amp; Biaya Pendaftaran</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
                     </button>
 
                     <a
-                      href={`https://wa.me/6282281934988?text=${whatsappMessage}`}
+                      href={`https://wa.me/6285384780910?text=${whatsappMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-white hover:bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] hover:border-[#C5A059] text-xs font-bold transition-all min-h-[44px]"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 rounded bg-white hover:bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] hover:border-[#C5A059] text-[11px] sm:text-xs font-bold transition-all min-h-[44px]"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
-                      <span>Tanya Panitia via WhatsApp</span>
+                      <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" aria-hidden="true" />
+                      <span className="sm:hidden truncate">Tanya Panitia</span>
+                      <span className="hidden sm:inline">Tanya Panitia via WhatsApp</span>
                     </a>
                   </div>
                 </div>
@@ -409,62 +442,112 @@ export default function WaliSantriHighlights({
           </div>
         </div>
 
-        {/* Testimoni Orang Tua (Social Proof) */}
-        <div className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C5A059]">
+        {/* Testimoni Orang Tua (Social Proof) - Auto Slide & Proporsional */}
+        <div className="space-y-4 sm:space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-1 sm:space-y-1.5 px-4">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#C5A059]">
               Suara Hati Orang Tua Santri
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold font-editorial text-[#0F3D2E]">
+            <h3 className="text-lg sm:text-2xl font-bold font-editorial text-[#0F3D2E] leading-snug">
               Apa Kata Para Wali Santri yang Telah Mempercayakan Anaknya?
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] flex flex-col justify-between space-y-4 hover:border-[#C5A059] transition-all card-lift shadow-xs"
-              >
-                <div className="space-y-3">
-                  <Quote className="w-8 h-8 text-[#C5A059]/50" aria-hidden="true" />
-                  <p className="text-xs sm:text-sm text-[#1E242B] italic leading-relaxed">
-                    "{t.quote}"
-                  </p>
-                </div>
-                <div className="border-t border-[#E5E2DC] pt-4 space-y-0.5">
-                  <h4 className="text-sm font-bold font-editorial text-[#0F3D2E]">
-                    {t.name}
-                  </h4>
-                  <p className="text-[11px] font-semibold text-[#C5A059]">
-                    {t.role}
-                  </p>
-                  <p className="text-[10px] text-[#55606D]">
-                    {t.child}
-                  </p>
+          <div
+            className="relative max-w-2xl mx-auto px-1 sm:px-0"
+            onMouseEnter={() => setIsTestimonialPaused(true)}
+            onMouseLeave={() => setIsTestimonialPaused(false)}
+            onTouchStart={handleTestimonialTouchStart}
+            onTouchEnd={handleTestimonialTouchEnd}
+          >
+            <div className="p-4 sm:p-6 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] shadow-xs relative overflow-hidden transition-all duration-300">
+              <div className="flex items-center justify-between gap-3 mb-2.5 sm:mb-3">
+                <Quote className="w-5 h-5 sm:w-6 sm:h-6 text-[#C5A059]/70 shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-[#55606D] bg-white px-2 py-0.5 rounded-full border border-[#E5E2DC]">
+                  <span>{activeTestimonial + 1}</span>
+                  <span>/</span>
+                  <span>{testimonials.length}</span>
                 </div>
               </div>
-            ))}
+
+              {/* Quote text: Dibuat tidak terlalu besar dan proporsional */}
+              <div className="min-h-[72px] sm:min-h-[80px] flex items-center">
+                <p className="text-xs sm:text-[13px] text-[#1E242B] italic leading-relaxed font-sans">
+                  &ldquo;{testimonials[activeTestimonial].quote}&rdquo;
+                </p>
+              </div>
+
+              {/* Author Info & Navigasi */}
+              <div className="border-t border-[#E5E2DC] mt-3.5 pt-3 flex items-center justify-between gap-3">
+                <div className="space-y-0.5 min-w-0">
+                  <h4 className="text-xs sm:text-sm font-bold font-editorial text-[#0F3D2E] truncate">
+                    {testimonials[activeTestimonial].name}
+                  </h4>
+                  <p className="text-[10px] sm:text-[11px] font-semibold text-[#C5A059] truncate">
+                    {testimonials[activeTestimonial].role}
+                  </p>
+                  <p className="text-[9px] sm:text-[10px] text-[#55606D] truncate">
+                    {testimonials[activeTestimonial].child}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handlePrevTestimonial}
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#E5E2DC] bg-white hover:bg-[#0F3D2E] hover:text-white text-[#0F3D2E] flex items-center justify-center transition-colors shadow-2xs"
+                    aria-label="Testimoni sebelumnya"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextTestimonial}
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#E5E2DC] bg-white hover:bg-[#0F3D2E] hover:text-white text-[#0F3D2E] flex items-center justify-center transition-colors shadow-2xs"
+                    aria-label="Testimoni berikutnya"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Pagination Dots */}
+            <div className="flex justify-center items-center gap-1.5 mt-3">
+              {testimonials.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveTestimonial(idx)}
+                  aria-label={`Buka testimoni ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    activeTestimonial === idx
+                      ? "w-6 bg-[#C5A059]"
+                      : "w-1.5 bg-[#CBD5E1] hover:bg-[#94A3B8]"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Bottom Consultation Strip */}
-        <div className="p-6 sm:p-8 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        {/* Bottom Consultation Strip: Padding & Jarak Rapat */}
+        <div className="p-4 sm:p-6 lg:p-8 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div className="space-y-1 max-w-xl">
-            <h4 className="text-lg font-bold font-editorial text-[#0F3D2E]">
+            <h4 className="text-base sm:text-lg font-bold font-editorial text-[#0F3D2E]">
               Masih Ada Pertanyaan Mengenai Program, Biaya, atau Kehidupan Asrama?
             </h4>
-            <p className="text-xs sm:text-sm text-[#55606D]">
+            <p className="text-xs sm:text-sm text-[#55606D] leading-snug">
               Tim panitia PPDB kami siap melayani konsultasi dan silaturahmi dengan ramah dan cepat melalui sambungan WhatsApp.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
             <a
-              href={`https://wa.me/6282281934988?text=${whatsappMessage}`}
+              href={`https://wa.me/6285384780910?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold transition-all shadow-md min-h-[44px]"
+              className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold transition-all shadow-md min-h-[40px] sm:min-h-[44px]"
             >
               <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" aria-hidden="true" />
               <span>Hubungi Panitia PPDB via WhatsApp</span>

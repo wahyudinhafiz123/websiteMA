@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import React from "react";
+import { MessageCircle } from "lucide-react";
 
 interface FloatingWhatsAppProps {
   phoneNumber?: string;
@@ -9,54 +9,32 @@ interface FloatingWhatsAppProps {
 }
 
 export default function FloatingWhatsApp({
-  phoneNumber = "6282281934988",
+  phoneNumber = "6285384780910",
   academicYear = "2026/2027",
 }: FloatingWhatsAppProps) {
-  const [dismissed, setDismissed] = useState(false);
-
   const whatsappMessage = encodeURIComponent(
-    `Assalamu'alaikum Warahmatullahi Wabarakatuh, Panitia PPDB MA Ihya' As-Sunnah Singkut. Saya calon wali santri ingin berkonsultasi mengenai pendaftaran santri baru tahun ajaran ${academicYear}.`
+    `Assalamu'alaikum Warahmatullahi Wabarakatuh, Admin MA Ihya' As-Sunnah Singkut. Saya ingin bertanya informasi seputar madrasah dan pendaftaran santri baru TA ${academicYear}.`
   );
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
 
   return (
     <aside
-      aria-label="Konsultasi WhatsApp Calon Wali Santri"
-      className="fixed bottom-6 left-6 z-40 flex items-center gap-2 group animate-fade-up"
+      aria-label="Konsultasi WhatsApp Admin Madrasah"
+      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40"
     >
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Konsultasi Pendaftaran Santri Baru via WhatsApp"
-        className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white border-2 border-white min-h-[44px]"
+        title="Tanya Admin via WhatsApp"
+        aria-label="Tanya Admin via WhatsApp"
+        className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-white border-2 border-white group"
       >
-        <span className="relative flex h-3 w-3 shrink-0">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
-        </span>
-        <MessageCircle className="w-5 h-5 fill-white text-[#25D366] shrink-0" aria-hidden="true" />
-        <div className="flex flex-col text-left">
-          <span className="text-xs font-bold leading-tight">
-            Konsultasi PPDB Online
-          </span>
-          <span className="text-[10px] text-white/90 leading-tight hidden sm:inline">
-            Respon Cepat Panitia Asatidz
-          </span>
-        </div>
+        <span className="animate-ping absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-white opacity-80" />
+        <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#0F3D2E] border border-white" />
+        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-[#25D366]" aria-hidden="true" />
       </a>
-
-      {!dismissed && (
-        <button
-          type="button"
-          onClick={() => setDismissed(true)}
-          aria-label="Tutup notifikasi WhatsApp"
-          className="w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center transition-colors min-h-[28px] min-w-[28px]"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-      )}
     </aside>
   );
 }
