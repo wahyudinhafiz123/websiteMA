@@ -216,8 +216,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
             </p>
           </div>
 
-          {/* Filter Buttons (Desktop Only) */}
-          <div className="hidden lg:flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori warta">
+          {/* Filter Buttons (Desktop & Tablet) */}
+          <div className="hidden md:flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori warta">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -235,10 +235,10 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
         </div>
 
         {/* Content Layout: 8 Cols Warta + 4 Cols Agenda */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-5 lg:gap-8 items-start">
           
           {/* Main Warta Column (8 Cols) */}
-          <div className="lg:col-span-8 space-y-6">
+          <div className="md:col-span-8 space-y-6">
             {filteredPosts.length === 0 ? (
               /* Empty State (R-27) */
               <div className="bg-white p-12 rounded-lg border border-[#E5E2DC] text-center space-y-3">
@@ -328,7 +328,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
           </div>
 
           {/* Agenda Column (4 Cols) */}
-          <aside id="agenda" className="lg:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-6 space-y-4 sm:space-y-6 shadow-sm">
+          <aside id="agenda" className="md:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-6 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#C5A059]" aria-hidden="true" />

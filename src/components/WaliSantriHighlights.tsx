@@ -201,10 +201,10 @@ export default function WaliSantriHighlights({
         </div>
 
         {/* 5 Reasons Interactive Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
           
           {/* Navigation Pill List (Left 5 Cols) */}
-          <div className="lg:col-span-5 space-y-3">
+          <div className="md:col-span-5 space-y-3">
             {reasons.map((r, idx) => {
               const IconComp = r.icon;
               const isSelected = activeTab === idx;
@@ -249,7 +249,7 @@ export default function WaliSantriHighlights({
           </div>
 
           {/* Detailed Content Panel (Right 7 Cols) */}
-          <div className="lg:col-span-7 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-8 space-y-6 shadow-sm">
+          <div className="md:col-span-7 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-8 space-y-6 shadow-sm">
             {(() => {
               const current = reasons[activeTab];
               const CurrentIcon = current.icon;

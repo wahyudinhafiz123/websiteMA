@@ -106,10 +106,10 @@ export default function PilarPendidikan() {
         </div>
 
         {/* Tab & Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
           
           {/* Tab Button List (5 Cols) - Setiap Nomor Hanya 1 Baris Ringkas */}
-          <div className="lg:col-span-5 space-y-1.5 sm:space-y-2.5" role="tablist" aria-label="Pilihan pilar pendidikan">
+          <div className="md:col-span-5 space-y-1.5 sm:space-y-2.5" role="tablist" aria-label="Pilihan pilar pendidikan">
             {pillars.map((pillar) => {
               const isActive = pillar.id === activeTab;
               return (
@@ -157,7 +157,7 @@ export default function PilarPendidikan() {
             key={selectedPillar.id}
             id={`panel-${selectedPillar.id}`}
             role="tabpanel"
-            className="lg:col-span-7 bg-[#FAF9F6] border border-[#E5E2DC] rounded-lg p-3.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-5 shadow-2xs animate-fade-up"
+            className="md:col-span-7 bg-[#FAF9F6] border border-[#E5E2DC] rounded-lg p-3.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-5 shadow-2xs animate-fade-up"
           >
             {/* Header of Active Tab */}
             <div className="flex items-center gap-2.5 pb-2.5 sm:pb-3 border-b border-[#E5E2DC]">

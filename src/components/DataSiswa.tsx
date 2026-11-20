@@ -88,7 +88,7 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
         </div>
 
         {/* 4 Kartu Metrik Utama */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-[#FAF9F6] p-5 rounded-lg border border-[#E5E2DC] shadow-xs space-y-2 card-lift">
             <span className="text-xs font-bold text-[#55606D] uppercase tracking-wider block">
               Total Santri Mukim

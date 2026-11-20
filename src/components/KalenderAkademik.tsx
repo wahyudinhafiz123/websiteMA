@@ -499,7 +499,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
         </div>
 
         {/* STATS OVERVIEW CARDS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
               <CalendarCheck className="w-5 h-5 text-emerald-700" aria-hidden="true" />

@@ -105,8 +105,8 @@ export default function Header({
 
   return (
     <header className="w-full sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E2DC] transition-all">
-      {/* Top Utility Bar (Disembunyikan di Mobile & Tablet sesuai permintaan) */}
-      <div className="hidden lg:block bg-[#0F3D2E] text-[#FAF9F6] text-xs py-2 px-4 border-b border-[#C5A059]/30">
+      {/* Top Utility Bar (Tampil di Desktop & Tablet) */}
+      <div className="hidden md:block bg-[#0F3D2E] text-[#FAF9F6] text-xs py-2 px-4 border-b border-[#C5A059]/30">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-[#C5A059] text-[#0A291E] uppercase">
@@ -179,8 +179,8 @@ export default function Header({
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-3 xl:gap-5 text-xs xl:text-sm font-medium text-[#1E242B]" aria-label="Navigasi Utama">
+          {/* Desktop & Tablet Navigation Links */}
+          <nav className="hidden md:flex items-center gap-1.5 lg:gap-3 xl:gap-5 text-xs xl:text-sm font-medium text-[#1E242B]" aria-label="Navigasi Utama">
             {/* Beranda */}
             <Link
               href="/"
@@ -405,24 +405,24 @@ export default function Header({
             </Link>
           </nav>
 
-          {/* Action Button & Theme Toggle (Desktop Saja, Tanpa Ikon Double di Kiri PPDB) */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Action Button & Theme Toggle (Desktop & Tablet) */}
+          <div className="hidden md:flex items-center gap-2 lg:gap-3">
             <Link
               href="/ppdb"
-              className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
+              className={`inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-2 lg:px-5 lg:py-2.5 rounded text-xs lg:text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[38px] lg:min-h-[44px] ${
                 activeSection === "ppdb"
                   ? "bg-[#C5A059] text-[#0A291E] border border-[#C5A059]"
                   : "text-white bg-[#0F3D2E] hover:bg-[#0A291E] border border-[#0F3D2E]"
               }`}
             >
-              <span>Daftar PPDB Online</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+              <span><span className="hidden xl:inline">Daftar </span>PPDB Online</span>
+              <ArrowUpRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#C5A059]" aria-hidden="true" />
             </Link>
             <ThemeToggle />
           </div>
 
-          {/* Mobile Menu & Theme Toggle */}
-          <div className="lg:hidden flex items-center gap-2">
+          {/* Mobile Menu & Theme Toggle (Mobile Only) */}
+          <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -479,9 +479,9 @@ export default function Header({
         </div>
       )}
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer Navigation (Phone Only) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FAF9F6] border-b border-[#E5E2DC] px-4 pt-3 pb-6 space-y-3 animate-fade-down max-h-[85vh] overflow-y-auto">
+        <div className="md:hidden bg-[#FAF9F6] border-b border-[#E5E2DC] px-4 pt-3 pb-6 space-y-3 animate-fade-down max-h-[85vh] overflow-y-auto">
           <nav className="flex flex-col space-y-1 text-sm font-medium text-[#1E242B]" aria-label="Navigasi Mobile">
             <Link
               href="/"

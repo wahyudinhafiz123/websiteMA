@@ -71,10 +71,10 @@ export default function KontakSection({ settings }: KontakSectionProps) {
         </div>
 
         {/* 2 Columns: Contact Info & Interactive Message Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
           
           {/* Contact Details (5 Cols) */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="md:col-span-5 space-y-4">
             
             <div className="bg-white p-6 rounded-lg border border-[#E5E2DC] shadow-sm space-y-4 card-lift">
               <h3 className="text-base font-bold font-editorial text-[#0F3D2E] border-b border-[#E5E2DC] pb-3">
@@ -154,7 +154,7 @@ export default function KontakSection({ settings }: KontakSectionProps) {
           </div>
 
           {/* Interactive Message Form (7 Cols) */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-lg border border-[#E5E2DC] shadow-sm space-y-6 card-lift">
+          <div className="md:col-span-7 bg-white p-6 sm:p-8 rounded-lg border border-[#E5E2DC] shadow-sm space-y-6 card-lift">
             <div className="border-b border-[#E5E2DC] pb-3">
               <h3 className="text-lg font-bold font-editorial text-[#0F3D2E]">
                 Kirim Pesan atau Pertanyaan

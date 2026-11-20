@@ -119,12 +119,12 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
   const currentSlide = slides[activeSlide] || slides[0];
 
   return (
-    <section className="relative overflow-hidden pt-5 pb-5 sm:pt-8 sm:pb-12 lg:py-20 border-b border-[#E5E2DC] bg-[#FAF9F6]">
+    <section className="relative overflow-hidden pt-5 pb-5 sm:pt-8 sm:pb-12 md:py-16 lg:py-20 border-b border-[#E5E2DC] bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 md:gap-6 lg:gap-8 items-center">
           
-          {/* Left Editorial Text Column (7 Cols) - Pada Mobile Berada di Bawah Gambar */}
-          <div className="lg:col-span-7 space-y-3 sm:space-y-5 lg:space-y-6 animate-fade-up order-2 lg:order-1">
+          {/* Left Editorial Text Column (7 Cols) - Pada Mobile Berada di Bawah Gambar, Tablet & Desktop Berdampingan */}
+          <div className="md:col-span-7 space-y-3 sm:space-y-5 lg:space-y-6 animate-fade-up order-2 md:order-1">
             
             {/* Eyebrow Label with Pulsing Dot */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-[#F3F1EC] border border-[#E5E2DC] text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase shadow-xs">
@@ -197,7 +197,7 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
               </a>
             </div>
 
-            <div className="pt-1 hidden lg:block">
+            <div className="pt-1 hidden md:block">
               <a
                 href="#ppdb"
                 onClick={(e) => handleClick(e, "ppdb")}
@@ -208,10 +208,10 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
             </div>
           </div>
 
-          {/* Right Column: Animated Editorial Carousel Frame (5 Cols) - Pada Mobile Berada di Atas Judul */}
-          <div className="lg:col-span-5 animate-scale-up order-1 lg:order-2">
+          {/* Right Column: Animated Editorial Carousel Frame (5 Cols) - Pada Mobile Berada di Atas Judul, Tablet & Desktop Berdampingan */}
+          <div className="md:col-span-5 animate-scale-up order-1 md:order-2">
             <div
-              className="relative mx-auto max-w-md lg:max-w-none group"
+              className="relative mx-auto max-w-md md:max-w-none group"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={handleTouchStart}
@@ -331,8 +331,8 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                 </div>
               </div>
 
-              {/* Dynamic Photo Caption Note with Slide Info (Desktop Only) */}
-              <div className="mt-3 hidden lg:flex items-start gap-2 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded border border-[#E5E2DC] transition-all duration-300">
+              {/* Dynamic Photo Caption Note with Slide Info (Desktop & Tablet) */}
+              <div className="mt-3 hidden md:flex items-start gap-2 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded border border-[#E5E2DC] transition-all duration-300">
                 <span className="font-semibold text-[#0F3D2E] shrink-0 flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
                   <span>Dokumentasi:</span>

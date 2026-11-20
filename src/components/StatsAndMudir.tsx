@@ -80,16 +80,16 @@ export default function StatsAndMudir({ settings }: StatsAndMudirProps) {
     <section id="profil" className="py-6 sm:py-10 lg:py-16 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
         
-        {/* Bilah Statistik Institusi dengan Animasi Counter (Rapi di Mobile 2x2, Desktop 4 Kolom) */}
+        {/* Bilah Statistik Institusi dengan Animasi Counter (Rapi di Mobile 2x2, Tablet & Desktop 4 Kolom) */}
         <div className="bg-[#0F3D2E] text-white rounded-xl p-3 sm:p-5 lg:p-6 border border-[#C5A059]/40 shadow-xs">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 lg:gap-8 divide-x-0 sm:divide-x divide-[#C5A059]/20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 lg:gap-8 divide-x-0 md:divide-x divide-[#C5A059]/20">
             {statsList.map((st, i) => {
               const IconComp = st.icon;
               return (
                 <div
                   key={i}
                   className={`flex items-center sm:items-start gap-2.5 sm:gap-3 p-1 sm:p-2 ${
-                    i > 0 ? "sm:pl-4 lg:pl-6" : ""
+                    i > 0 ? "md:pl-4 lg:pl-6" : ""
                   }`}
                 >
                   <div className="w-7 h-7 sm:w-9 sm:h-9 rounded bg-[#0A291E] border border-[#C5A059]/50 flex items-center justify-center text-[#C5A059] shrink-0">
@@ -112,12 +112,12 @@ export default function StatsAndMudir({ settings }: StatsAndMudirProps) {
           </div>
         </div>
 
-        {/* Kalam Mudir Madrasah (Mobile: Foto & Kata-kata Berdampingan dalam 1 Layar Ringkas) */}
+        {/* Kalam Mudir Madrasah (Mobile: Foto & Kata-kata Berdampingan, Tablet & Desktop: Grid 12 Kolom) */}
         <div className="bg-white rounded-xl border border-[#E5E2DC] p-3.5 sm:p-6 lg:p-10 shadow-xs">
-          <div className="flex flex-row items-center sm:items-start lg:grid lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-10">
+          <div className="flex flex-row items-center sm:items-start md:grid md:grid-cols-12 gap-3 sm:gap-6 lg:gap-10">
             
-            {/* Foto Potret Kepala Madrasah (Dikecilkan di Mobile, Berdampingan) */}
-            <div className="w-24 sm:w-36 md:w-44 lg:w-full lg:col-span-4 shrink-0">
+            {/* Foto Potret Kepala Madrasah */}
+            <div className="w-24 sm:w-36 md:w-full md:col-span-4 shrink-0">
               <div className="relative aspect-[3/4] w-full max-w-sm mx-auto overflow-hidden rounded-lg bg-[#0A291E] border border-[#E5E2DC] shadow-xs">
                 <Image
                   src={settings.mudirPhotoUrl || "/images/kepala-madrasah.jpg"}
@@ -130,8 +130,8 @@ export default function StatsAndMudir({ settings }: StatsAndMudirProps) {
               </div>
             </div>
 
-            {/* Tulisan Kata-kata Kalam Mudir (Di Samping Foto pada Mode Mobile) */}
-            <div className="flex-1 min-w-0 space-y-1.5 sm:space-y-3 lg:space-y-5 lg:col-span-8">
+            {/* Tulisan Kata-kata Kalam Mudir */}
+            <div className="flex-1 min-w-0 space-y-1.5 sm:space-y-3 md:space-y-4 lg:space-y-5 md:col-span-8">
               <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wider text-[#C5A059] uppercase">
                 <Quote className="w-3 h-3 sm:w-4 sm:h-4 text-[#C5A059] rotate-180 shrink-0" aria-hidden="true" />
                 <span>Kalam Mudir Madrasah</span>
