@@ -500,6 +500,22 @@ const defaultData: DatabaseSchema = {
       surveyWhatsappUrl: "https://wa.me/6285384780910?text=Bismillah,%20saya%20ingin%20jadwalkan%20kunjungan%20dan%20survei%20fasilitas%20kampus%20MA%20Ihya%20As-Sunnah%20Singkut.",
       surveyButtonText: "Jadwalkan Kunjungan Kampus",
     },
+    popupBanner: {
+      enabled: true,
+      type: "ppdb",
+      badge: "PENERIMAAN SANTRI BARU TA 2026/2027",
+      title: "Pendaftaran Santri Baru (PPDB) Resmi Dibuka!",
+      subtitle: "Kuota Asrama Terbatas",
+      content:
+        "Madrasah Aliyah Ihya' As-Sunnah Singkut membuka pendaftaran santri baru tahun ajaran 2026/2027. Program unggulan tahfidz 30 juz bersanad mutqin, penguasaan bahasa Arab aktif, kitab turats, dan sains modern. Segera daftarkan putra-putri Anda melalui portal PPDB online madrasah.",
+      imageUrl: "/uploads/1795057260581-whatsapp_image_2026-11-19_at_9.jpeg",
+      buttonText: "Daftar PPDB Online Sekarang",
+      buttonLink: "/ppdb",
+      secondaryButtonText: "Konsultasi via WhatsApp",
+      secondaryButtonLink:
+        "https://wa.me/6285384780910?text=Assalamu%27alaikum%20Panitia%20PPDB%20MA%20Ihya%20As-Sunnah%2C%20saya%20ingin%20tanya%20informasi%20pendaftaran",
+      showOncePerSession: true,
+    },
   },
   posts: [
     {
@@ -1423,6 +1439,10 @@ export function getDatabase(): DatabaseSchema {
     }
     if (!parsed.settings.ppdb.formDesign) {
       parsed.settings.ppdb.formDesign = defaultData.settings.ppdb.formDesign;
+      needsSave = true;
+    }
+    if (!parsed.settings.popupBanner) {
+      parsed.settings.popupBanner = defaultData.settings.popupBanner;
       needsSave = true;
     }
     if (needsSave) {
