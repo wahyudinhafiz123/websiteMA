@@ -127,6 +127,18 @@ export interface SiteSettings {
     surveyButtonText?: string;
   };
   popupBanner?: PopupBannerConfig;
+  maps?: MapsConfig;
+}
+
+export interface MapsConfig {
+  enabled: boolean;
+  title: string;
+  subtitle?: string;
+  embedUrl: string;
+  directUrl: string;
+  placeName: string;
+  coordinates?: string;
+  showFloatingCard?: boolean;
 }
 
 export interface PopupBannerConfig {
@@ -515,6 +527,18 @@ const defaultData: DatabaseSchema = {
       secondaryButtonLink:
         "https://wa.me/6285384780910?text=Assalamu%27alaikum%20Panitia%20PPDB%20MA%20Ihya%20As-Sunnah%2C%20saya%20ingin%20tanya%20informasi%20pendaftaran",
       showOncePerSession: true,
+    },
+    maps: {
+      enabled: true,
+      title: "Peta Lokasi Kampus & Navigasi Rute",
+      subtitle:
+        "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
+      embedUrl:
+        "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
+      directUrl: "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
+      placeName: "MA Ihya' As-Sunnah Singkut",
+      coordinates: "-2.5516°, 102.6714°",
+      showFloatingCard: true,
     },
   },
   posts: [
@@ -1443,6 +1467,10 @@ export function getDatabase(): DatabaseSchema {
     }
     if (!parsed.settings.popupBanner) {
       parsed.settings.popupBanner = defaultData.settings.popupBanner;
+      needsSave = true;
+    }
+    if (!parsed.settings.maps) {
+      parsed.settings.maps = defaultData.settings.maps;
       needsSave = true;
     }
     if (needsSave) {

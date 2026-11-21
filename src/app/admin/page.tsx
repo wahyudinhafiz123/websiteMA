@@ -45,6 +45,8 @@ import {
   Handshake,
   MessageSquareText,
   Bell,
+  MapPin,
+  Navigation,
 } from "lucide-react";
 import {
   AdminUser,
@@ -81,6 +83,7 @@ import FeedbackManager from "@/components/admin/FeedbackManager";
 import DashboardAnalytics from "@/components/admin/DashboardAnalytics";
 import ThemeToggle from "@/components/ThemeToggle";
 import PopupBanner from "@/components/PopupBanner";
+import CampusMap from "@/components/CampusMap";
 
 type AdminTab =
   | "dashboard"
@@ -1819,13 +1822,31 @@ export default function AdminPage() {
                 {/* Contact Settings */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37] border-b border-[#E5E2DC] pb-1">
-                    5. Kontak &amp; WhatsApp Resmi
+                    5. Kontak &amp; Sekretariat Madrasah
                   </h4>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Alamat Lengkap Kampus
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.contact.address}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            contact: { ...siteSettings.contact, address: e.target.value },
+                          })
+                        }
+                        placeholder="Contoh: Jl. Poros Singkut No. 04, Desa Bukit Tigo..."
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
                     <div>
                       <label className="block text-xs font-bold text-[#1E242B] mb-1">
-                        Nomor WhatsApp Resmi
+                        Nomor WhatsApp Layanan Resmi
                       </label>
                       <input
                         type="text"
@@ -1836,6 +1857,24 @@ export default function AdminPage() {
                             contact: { ...siteSettings.contact, whatsapp: e.target.value },
                           })
                         }
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-mono"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Telepon Kantor / Sekretariat
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.contact.phone}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            contact: { ...siteSettings.contact, phone: e.target.value },
+                          })
+                        }
+                        placeholder="+62 743 21980"
                         className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-mono"
                       />
                     </div>
@@ -1853,6 +1892,24 @@ export default function AdminPage() {
                             contact: { ...siteSettings.contact, email: e.target.value },
                           })
                         }
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Jam Pelayanan Kantor
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.contact.operationalHours}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            contact: { ...siteSettings.contact, operationalHours: e.target.value },
+                          })
+                        }
+                        placeholder="Senin - Sabtu: 07.30 - 15.30 WIB"
                         className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
                       />
                     </div>
@@ -2850,6 +2907,324 @@ export default function AdminPage() {
                           Hanya tampilkan 1 kali per sesi kunjungan browser (disarankan agar pengunjung tidak terganggu)
                         </span>
                       </label>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 9. Pengaturan Peta Lokasi & Navigasi Kampus (Google Maps / OpenStreetMap) */}
+                <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-[#D4AF37]" />
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                        9. Pengaturan Peta Lokasi &amp; Navigasi Kampus (Google Maps)
+                      </h4>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      {/* Toggle On/Off Switch */}
+                      <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <span className="text-xs font-semibold text-[#1E242B]">Status:</span>
+                        <input
+                          type="checkbox"
+                          checked={siteSettings.maps?.enabled ?? true}
+                          onChange={(e) =>
+                            setSiteSettings({
+                              ...siteSettings,
+                              maps: {
+                                ...(siteSettings.maps || {
+                                  enabled: true,
+                                  title: "Peta Lokasi Kampus & Navigasi Rute",
+                                  subtitle: siteSettings.contact.address || "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
+                                  embedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
+                                  directUrl: "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
+                                  placeName: "MA Ihya' As-Sunnah Singkut",
+                                  coordinates: "-2.5516°, 102.6714°",
+                                  showFloatingCard: true,
+                                }),
+                                enabled: e.target.checked,
+                              },
+                            })
+                          }
+                          className="sr-only peer"
+                        />
+                        <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600 relative"></div>
+                        <span className={`text-xs font-bold ${siteSettings.maps?.enabled !== false ? "text-emerald-700" : "text-gray-500"}`}>
+                          {siteSettings.maps?.enabled !== false ? "AKTIF" : "NONAKTIF"}
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#55606D]">
+                    Peta interaktif ini tampil pada halaman beranda bagian Kontak dan halaman <code>/kontak</code>, dilengkapi pin animasi radar sonar, petunjuk arah Google Maps, dan tombol salin alamat.
+                  </p>
+
+                  {/* Tombol Preset Cepat */}
+                  <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-2">
+                    <span className="text-[11px] font-bold text-[#1E242B] block">
+                      Gunakan Template Preset Cepat:
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              enabled: true,
+                              title: "Peta Lokasi Kampus & Navigasi Rute",
+                              subtitle: siteSettings.contact.address || "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
+                              embedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
+                              directUrl: "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
+                              placeName: "MA Ihya' As-Sunnah Singkut",
+                              coordinates: "-2.5516°, 102.6714°",
+                              showFloatingCard: true,
+                            },
+                          })
+                        }
+                        className="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+                      >
+                        🗺️ Preset OpenStreetMap Interaktif (Default Cepat)
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              enabled: true,
+                              title: "Peta Lokasi Kampus MA Ihya' As-Sunnah",
+                              subtitle: siteSettings.contact.address || "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
+                              embedUrl: siteSettings.maps?.embedUrl || "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
+                              directUrl: "https://www.google.com/maps/search/?api=1&query=MA+Ihya+As-Sunnah+Singkut+Sarolangun+Jambi",
+                              placeName: "MA Ihya' As-Sunnah Singkut",
+                              coordinates: "-2.5516°, 102.6714°",
+                              showFloatingCard: true,
+                            },
+                          })
+                        }
+                        className="px-3 py-1.5 rounded bg-blue-50 border border-blue-300 text-blue-800 text-xs font-semibold hover:bg-blue-100 transition-colors"
+                      >
+                        📍 Preset Navigasi Langsung Google Maps
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Form Konfigurasi Peta */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Judul Bagian Peta
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.maps?.title || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              ...(siteSettings.maps || {
+                                enabled: true,
+                                title: "",
+                                embedUrl: "",
+                                directUrl: "",
+                                placeName: "",
+                              }),
+                              title: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: Peta Lokasi Kampus & Navigasi Rute"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Nama Titik / Kampus
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.maps?.placeName || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              ...(siteSettings.maps || {
+                                enabled: true,
+                                title: "",
+                                embedUrl: "",
+                                directUrl: "",
+                                placeName: "",
+                              }),
+                              placeName: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: MA Ihya' As-Sunnah Singkut"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Subjudul / Keterangan Alamat pada Peta
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.maps?.subtitle || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              ...(siteSettings.maps || {
+                                enabled: true,
+                                title: "",
+                                embedUrl: "",
+                                directUrl: "",
+                                placeName: "",
+                              }),
+                              subtitle: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut..."
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Tautan Iframe Embed Peta (Google Maps / OpenStreetMap)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.maps?.embedUrl || ""}
+                        onChange={(e) => {
+                          let val = e.target.value.trim();
+                          // Otomatis ekstrak URL jika admin menempelkan tag <iframe src="...">
+                          const iframeMatch = val.match(/src=["']([^"']+)["']/i);
+                          if (iframeMatch) {
+                            val = iframeMatch[1];
+                          }
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              ...(siteSettings.maps || {
+                                enabled: true,
+                                title: "",
+                                embedUrl: "",
+                                directUrl: "",
+                                placeName: "",
+                              }),
+                              embedUrl: val,
+                            },
+                          });
+                        }}
+                        placeholder="Tempel URL embed atau seluruh kode <iframe src='...'></iframe> di sini"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-mono text-[11px]"
+                      />
+                      <p className="text-[10px] text-[#55606D] mt-1">
+                        💡 Tips: Anda dapat langsung menempelkan kode semat dari Google Maps (Bagikan $\rightarrow$ Sematkan peta) atau URL OpenStreetMap. Sistem otomatis mendeteksi URL iframe yang tepat.
+                      </p>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Tautan Navigasi Langsung Google Maps
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.maps?.directUrl || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              ...(siteSettings.maps || {
+                                enabled: true,
+                                title: "",
+                                embedUrl: "",
+                                directUrl: "",
+                                placeName: "",
+                              }),
+                              directUrl: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: https://maps.google.com/?q=Singkut+Sarolangun+Jambi"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] text-[11px]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Koordinat GPS (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.maps?.coordinates || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            maps: {
+                              ...(siteSettings.maps || {
+                                enabled: true,
+                                title: "",
+                                embedUrl: "",
+                                directUrl: "",
+                                placeName: "",
+                              }),
+                              coordinates: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: -2.5516°, 102.6714°"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] text-[11px] font-mono"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 pt-1">
+                      <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={siteSettings.maps?.showFloatingCard ?? true}
+                          onChange={(e) =>
+                            setSiteSettings({
+                              ...siteSettings,
+                              maps: {
+                                ...(siteSettings.maps || {
+                                  enabled: true,
+                                  title: "",
+                                  embedUrl: "",
+                                  directUrl: "",
+                                  placeName: "",
+                                }),
+                                showFloatingCard: e.target.checked,
+                              },
+                            })
+                          }
+                          className="w-4 h-4 rounded border-[#E5E2DC] text-[#153E75] focus:ring-[#D4AF37]"
+                        />
+                        <span className="text-xs font-medium text-[#1E242B]">
+                          Tampilkan kartu info melayang (glassmorphic card) di sudut bawah peta
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Pratinjau Interaktif Langsung di Panel Admin */}
+                  <div className="pt-2 space-y-2">
+                    <span className="text-[11px] font-bold text-[#153E75] uppercase tracking-wider block">
+                      Pratinjau Langsung Tampilan Peta:
+                    </span>
+                    <div className="border border-[#E5E2DC] rounded-2xl overflow-hidden shadow-xs">
+                      <CampusMap
+                        config={siteSettings.maps}
+                        contactAddress={siteSettings.contact.address}
+                        isPreview={true}
+                      />
                     </div>
                   </div>
                 </div>

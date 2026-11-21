@@ -259,6 +259,38 @@ h3.font-editorial {
   animation: marquee 42s linear infinite;
 }
 
+/* Animations for Interactive Map */
+@keyframes sonarPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-sonar-pulse {
+  animation: sonarPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pinBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-pin-bounce {
+  animation: pinBounce 2s ease-in-out infinite;
+}
+
 .animate-marquee-slow:hover {
   animation-play-state: paused;
 }

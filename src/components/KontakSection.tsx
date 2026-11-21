@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { SiteSettings } from "@/lib/db";
+import CampusMap from "@/components/CampusMap";
 
 interface KontakSectionProps {
   settings: SiteSettings;
@@ -274,6 +275,12 @@ export default function KontakSection({ settings }: KontakSectionProps) {
           </div>
 
         </div>
+
+        {/* Peta Lokasi Kampus Interaktif & Rute Navigasi */}
+        <CampusMap
+          config={settings.maps}
+          contactAddress={settings.contact.address}
+        />
 
       </div>
     </section>
