@@ -331,8 +331,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
             )}
           </div>
 
-          {/* Agenda Column (4 Cols) */}
-          <aside id="agenda" className="md:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-6 shadow-sm">
+          {/* Agenda Column (4 Cols) - Desktop & Tablet Saja */}
+          <aside id="agenda" className="hidden md:block md:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-6 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#C5A059]" aria-hidden="true" />
@@ -564,6 +564,71 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {/* MODE MOBILE ONLY: Agenda Terdekat 1 Baris Running di Bawah Warta */}
+        {agendas.length > 0 && (
+          <div className="md:hidden pt-3 border-t border-[#E5E2DC] space-y-2">
+            {/* Header Mini & Link Kalender */}
+            <div className="flex items-center justify-between px-1">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F3D2E]">
+                <Calendar className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+                <span>Agenda Terdekat</span>
+                <span className="text-[10px] font-semibold text-[#55606D] bg-[#F3F1EC] px-1.5 py-0.5 rounded">
+                  Semester Ganjil
+                </span>
+              </div>
+              <Link
+                href="/kalender"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate("kalender");
+                  }
+                }}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F3D2E] hover:text-[#C5A059]"
+              >
+                <span>Lihat Semua</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {/* 1 Baris Running Marquee */}
+            <div className="bg-[#0F3D2E] text-white rounded-xl p-2 sm:p-2.5 border border-[#C5A059]/40 shadow-xs overflow-hidden">
+              <div className="relative overflow-hidden py-0.5">
+                <div
+                  className="animate-marquee whitespace-nowrap text-xs text-[#FAF9F6] flex items-center"
+                  style={{ animationDuration: "35s" }}
+                >
+                  {[...agendas, ...agendas, ...agendas].map((agenda, idx) => {
+                    const parts = agenda.startDate.split(" ");
+                    const day = parts[0] || "10";
+                    const month = parts[1] ? parts[1].substring(0, 3).toUpperCase() : "AGD";
+
+                    return (
+                      <button
+                        key={`${agenda.id}-${idx}`}
+                        type="button"
+                        onClick={() => setSelectedAgenda(agenda)}
+                        className="inline-flex items-center gap-2 px-3 py-1 mr-3 rounded-lg bg-white/10 hover:bg-[#C5A059] hover:text-[#0A291E] transition-all text-xs border border-white/10 text-white shrink-0 group/item text-left focus:outline-none"
+                      >
+                        <span className="font-bold text-[#C5A059] group-hover/item:text-[#0A291E] text-[10px] bg-[#0A291E] group-hover/item:bg-white/90 px-1.5 py-0.5 rounded uppercase shrink-0">
+                          {day} {month}
+                        </span>
+                        <span className="font-medium text-[#FAF9F6] group-hover/item:text-[#0A291E] truncate max-w-[220px]">
+                          {agenda.title}
+                        </span>
+                        <span className="text-[10px] text-[#C5A059] group-hover/item:text-[#0A291E] shrink-0 font-semibold">
+                          • {agenda.category}
+                        </span>
+                        <Eye className="w-3.5 h-3.5 text-[#C5A059] group-hover/item:text-[#0A291E] shrink-0" aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
