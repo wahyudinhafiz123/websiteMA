@@ -19,6 +19,10 @@ import {
   Quote,
   ChevronRight,
   ChevronLeft,
+  FileText,
+  Users,
+  Award,
+  Home,
 } from "lucide-react";
 
 interface WaliSantriHighlightsProps {
@@ -342,83 +346,262 @@ export default function WaliSantriHighlights({
           </div>
         </div>
 
-        {/* 3 Langkah Mudah Pendaftaran (Alur Ringkas PPDB) */}
-        <div className="p-6 sm:p-10 rounded-2xl bg-[#0F3D2E] text-white space-y-8 shadow-xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/15 pb-6">
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#C5A059]">
-                Alur Pendaftaran Mudah &amp; Cepat
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold font-editorial text-[#FAF9F6]">
-                3 Langkah Masuk MA Ihya' As-Sunnah Singkut
+        {/* INFOGRAFIS ALUR PENDAFTARAN RESMI PPDB (3 LANGKAH MUDAH) */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#07241A] via-[#0F3D2E] to-[#07241A] text-white p-5 sm:p-8 lg:p-10 border border-[#C5A059]/40 shadow-2xl space-y-6 sm:space-y-8">
+          
+          {/* Subtle Ambient Glowing Orbs */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none" />
+
+          {/* Infographic Header Section */}
+          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/15 pb-5 sm:pb-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C5A059]/15 border border-[#C5A059]/40 text-[#C5A059] text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-xs">
+                <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>Infografis Alur Pendaftaran PPDB</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold font-editorial text-[#FAF9F6] tracking-tight">
+                3 Langkah Masuk MA Ihya&apos; As-Sunnah Singkut
               </h3>
+              <p className="text-xs sm:text-sm text-[#FAF9F6]/80 leading-relaxed">
+                Panduan praktis pendaftaran santri baru yang transparan, berbasis online, dan mudah diikuti langsung dari rumah.
+              </p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-[#FAF9F6]/90 bg-white/10 px-3.5 py-2 rounded-full border border-white/20">
-              <Clock className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
-              <span>Proses Seleksi Transparan &amp; Cepat</span>
+
+            {/* Quick Infographic Meta Tags */}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 text-xs text-[#FAF9F6] bg-white/10 px-3 py-1.5 rounded-full border border-white/15 backdrop-blur-xs shadow-xs">
+                <Clock className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+                <span className="font-medium">~5 Menit Pengisian</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-[#FAF9F6] bg-white/10 px-3 py-1.5 rounded-full border border-white/15 backdrop-blur-xs shadow-xs">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+                <span className="font-medium">100% Terverifikasi</span>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/10 transition-colors">
-              <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-full bg-[#C5A059] text-[#0F3D2E] font-bold text-sm flex items-center justify-center">
-                  1
-                </span>
-                <span className="text-[11px] text-[#C5A059] uppercase font-bold tracking-wider">
-                  Tahap 1
-                </span>
-              </div>
-              <h4 className="text-base font-bold font-editorial text-white">
-                Daftar Online (5 Menit)
-              </h4>
-              <p className="text-xs text-[#FAF9F6]/80 leading-relaxed">
-                Isi formulir online melalui website atau kirim data berkas via WhatsApp resmi panitia PPDB.
-              </p>
-            </div>
+          {/* Infographic Visual Steps Track */}
+          <div className="relative z-10">
+            {/* Desktop Connector Line Behind the Cards */}
+            <div className="hidden md:block absolute top-10 left-12 right-12 h-0.5 border-t-2 border-dashed border-[#C5A059]/35 z-0" aria-hidden="true" />
 
-            {/* Step 2 */}
-            <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/10 transition-colors">
-              <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-full bg-[#C5A059] text-[#0F3D2E] font-bold text-sm flex items-center justify-center">
-                  2
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 relative z-10">
+              
+              {/* INFOGRAPHIC STEP 01 */}
+              <div className="group relative rounded-xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/15 hover:border-[#C5A059] p-5 sm:p-6 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                {/* Background Watermark Number */}
+                <span className="absolute -top-3 -right-2 text-7xl font-bold font-editorial text-white/[0.04] pointer-events-none select-none">
+                  01
                 </span>
-                <span className="text-[11px] text-[#C5A059] uppercase font-bold tracking-wider">
-                  Tahap 2
-                </span>
-              </div>
-              <h4 className="text-base font-bold font-editorial text-white">
-                Tes Baca Qur'an &amp; Wawancara
-              </h4>
-              <p className="text-xs text-[#FAF9F6]/80 leading-relaxed">
-                Observasi kelancaran tilawah Al-Qur'an dan wawancara kesiapan santri serta orang tua (dapat dilakukan daring atau tatap muka).
-              </p>
-            </div>
 
-            {/* Step 3 */}
-            <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/10 transition-colors">
-              <div className="flex items-center justify-between">
-                <span className="w-8 h-8 rounded-full bg-[#C5A059] text-[#0F3D2E] font-bold text-sm flex items-center justify-center">
-                  3
-                </span>
-                <span className="text-[11px] text-[#C5A059] uppercase font-bold tracking-wider">
-                  Tahap 3
-                </span>
+                <div className="space-y-4">
+                  {/* Step Milestone Node & Stage Tag */}
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#99732B] text-[#0A291E] flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+                      <FileText className="w-5 h-5 text-[#0A291E]" />
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-[11px] font-bold tracking-wider uppercase">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] animate-pulse" />
+                      Tahap 01
+                    </span>
+                  </div>
+
+                  {/* Step Title & Description */}
+                  <div className="space-y-1.5">
+                    <h4 className="text-lg font-bold font-editorial text-white group-hover:text-[#F7F3E9] transition-colors">
+                      Daftar Online &amp; Kirim Berkas
+                    </h4>
+                    <p className="text-xs text-[#FAF9F6]/80 leading-relaxed">
+                      Isi formulir biodata via website atau kirim foto dokumen santri langsung melalui WhatsApp panitia.
+                    </p>
+                  </div>
+
+                  {/* Checklist Infografis */}
+                  <div className="pt-2 border-t border-white/10 space-y-2 text-xs">
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Formulir ringkas 5 menit</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Unggah KK, Akta &amp; NISN</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Terbit Nomor Registrasi unik</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Step Indicator Badge */}
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#C5A059]">
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>Proses: ~5 Menit</span>
+                  </span>
+                  <span className="hidden md:inline-flex items-center gap-0.5 text-white/50 text-[10px] group-hover:text-[#C5A059] transition-colors">
+                    Lanjut <ChevronRight className="w-3 h-3" />
+                  </span>
+                </div>
               </div>
-              <h4 className="text-base font-bold font-editorial text-white">
-                Pengumuman &amp; Masuk Asrama
-              </h4>
-              <p className="text-xs text-[#FAF9F6]/80 leading-relaxed">
-                Pengumuman kelulusan berkas secara langsung, daftar ulang administrasi, dan penyambutan hangat santri baru di kampus asrama.
-              </p>
+
+              {/* INFOGRAPHIC STEP 02 */}
+              <div className="group relative rounded-xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/15 hover:border-[#C5A059] p-5 sm:p-6 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                {/* Background Watermark Number */}
+                <span className="absolute -top-3 -right-2 text-7xl font-bold font-editorial text-white/[0.04] pointer-events-none select-none">
+                  02
+                </span>
+
+                <div className="space-y-4">
+                  {/* Step Milestone Node & Stage Tag */}
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#99732B] text-[#0A291E] flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+                      <BookOpen className="w-5 h-5 text-[#0A291E]" />
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-[11px] font-bold tracking-wider uppercase">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] animate-pulse" />
+                      Tahap 02
+                    </span>
+                  </div>
+
+                  {/* Step Title & Description */}
+                  <div className="space-y-1.5">
+                    <h4 className="text-lg font-bold font-editorial text-white group-hover:text-[#F7F3E9] transition-colors">
+                      Tes Tilawah &amp; Wawancara
+                    </h4>
+                    <p className="text-xs text-[#FAF9F6]/80 leading-relaxed">
+                      Observasi kelancaran tilawah Al-Qur&apos;an dan wawancara kesiapan santri serta komitmen orang tua.
+                    </p>
+                  </div>
+
+                  {/* Checklist Infografis */}
+                  <div className="pt-2 border-t border-white/10 space-y-2 text-xs">
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Uji baca Al-Qur&apos;an dasar &amp; tartil</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Wawancara santri &amp; wali santri</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Fleksibel: Daring (VC) atau Tatap Muka</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Step Indicator Badge */}
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#C5A059]">
+                  <span className="flex items-center gap-1">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Jadwal Fleksibel</span>
+                  </span>
+                  <span className="hidden md:inline-flex items-center gap-0.5 text-white/50 text-[10px] group-hover:text-[#C5A059] transition-colors">
+                    Lanjut <ChevronRight className="w-3 h-3" />
+                  </span>
+                </div>
+              </div>
+
+              {/* INFOGRAPHIC STEP 03 */}
+              <div className="group relative rounded-xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/15 hover:border-[#C5A059] p-5 sm:p-6 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                {/* Background Watermark Number */}
+                <span className="absolute -top-3 -right-2 text-7xl font-bold font-editorial text-white/[0.04] pointer-events-none select-none">
+                  03
+                </span>
+
+                <div className="space-y-4">
+                  {/* Step Milestone Node & Stage Tag */}
+                  <div className="flex items-center justify-between">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C5A059] to-[#99732B] text-[#0A291E] flex items-center justify-center font-bold text-lg shadow-md group-hover:scale-105 transition-transform duration-300">
+                      <Award className="w-5 h-5 text-[#0A291E]" />
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#C5A059] text-[11px] font-bold tracking-wider uppercase">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059] animate-pulse" />
+                      Tahap 03
+                    </span>
+                  </div>
+
+                  {/* Step Title & Description */}
+                  <div className="space-y-1.5">
+                    <h4 className="text-lg font-bold font-editorial text-white group-hover:text-[#F7F3E9] transition-colors">
+                      Pengumuman &amp; Masuk Asrama
+                    </h4>
+                    <p className="text-xs text-[#FAF9F6]/80 leading-relaxed">
+                      Pengumuman kelulusan berkas secara langsung, daftar ulang administrasi, dan penyambutan hangat di kampus asrama.
+                    </p>
+                  </div>
+
+                  {/* Checklist Infografis */}
+                  <div className="pt-2 border-t border-white/10 space-y-2 text-xs">
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Pengumuman status kelulusan instan</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Pengambilan seragam &amp; kitab panduan</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                      <span>Khutbah Ta&apos;aruf &amp; serah terima asrama</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Step Indicator Badge */}
+                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#C5A059]">
+                  <span className="flex items-center gap-1">
+                    <Home className="w-3.5 h-3.5" />
+                    <span>Resmi Santri Mukim</span>
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 text-[#C5A059] text-[10px] font-bold">
+                    Selesai ✓
+                  </span>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          {/* Quota Notice & Urgent Callout */}
-          <div className="p-4 rounded-xl bg-[#0A291E] border border-[#C5A059]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-left">
-              <span className="relative flex h-3 w-3 shrink-0">
+          {/* Infographic KPI Stats Ribbon */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#C5A059]/20 flex items-center justify-center text-[#C5A059] shrink-0">
+                <Clock className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-white block truncate">1 Hari Kerja</span>
+                <span className="text-[10px] text-[#FAF9F6]/70 block truncate">Verifikasi Berkas Cepat</span>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#C5A059]/20 flex items-center justify-center text-[#C5A059] shrink-0">
+                <Users className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-white block truncate">Maks. 15 Santri</span>
+                <span className="text-[10px] text-[#FAF9F6]/70 block truncate">Per Halaqah Bimbingan</span>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-[#C5A059]/20 flex items-center justify-center text-[#C5A059] shrink-0">
+                <MessageCircle className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-white block truncate">Bantuan Ramah WA</span>
+                <span className="text-[10px] text-[#FAF9F6]/70 block truncate">Pendampingan Panitia 24 Jam</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quota Notice & Urgent Callout Action */}
+          <div className="p-4 sm:p-5 rounded-xl bg-[#07241A] border border-[#C5A059]/40 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3 text-left">
+              <span className="relative flex h-3 w-3 shrink-0 mt-0.5 sm:mt-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A059] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-[#C5A059]"></span>
               </span>
@@ -427,17 +610,28 @@ export default function WaliSantriHighlights({
               </p>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto">
               <button
                 type="button"
                 onClick={() => {
                   if (onNavigate) onNavigate("ppdb");
                 }}
-                className="w-full sm:w-auto px-5 py-2.5 rounded bg-[#C5A059] hover:bg-[#B38E46] text-[#0A291E] text-xs font-bold transition-all shadow-sm min-h-[44px] flex items-center justify-center gap-2"
+                className="flex-1 md:flex-none px-5 py-2.5 rounded bg-[#C5A059] hover:bg-[#B38E46] text-[#0A291E] text-xs font-bold transition-all shadow-sm min-h-[44px] flex items-center justify-center gap-2 group"
               >
                 <span>Daftar Sekarang</span>
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
+
+              <a
+                href="https://wa.me/6285384780910?text=Assalamu%27alaikum%20Panitia%20PPDB%20MA%20Ihya%20As-Sunnah%2C%20saya%20ingin%20konsultasi%20pendaftaran"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 md:flex-none px-4 py-2.5 rounded bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs font-semibold transition-all min-h-[44px] flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span className="hidden sm:inline">Tanya Panitia</span>
+                <span className="sm:hidden">WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>

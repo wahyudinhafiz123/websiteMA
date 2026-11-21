@@ -288,19 +288,23 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                       )}
                     </div>
 
-                    <div className="p-6 sm:p-8 space-y-4">
-                      <div className="flex items-center gap-4 text-xs text-[#55606D]">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+                    <div className="p-4 sm:p-6 lg:p-8 space-y-3 sm:space-y-4">
+                      {/* Meta bar: 1 baris simple & rapi */}
+                      <div className="flex items-center gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs text-[#55606D] whitespace-nowrap overflow-hidden">
+                        <span className="inline-flex items-center gap-1 shrink-0">
+                          <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
                           <span>{featuredPost.publishedAt}</span>
                         </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+                        <span className="text-[#C5A059] shrink-0 font-bold">•</span>
+                        <span className="inline-flex items-center gap-1 shrink-0">
+                          <Clock className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
                           <span>{featuredPost.readTime}</span>
                         </span>
-                        <span>•</span>
-                        <span>Oleh: {featuredPost.author}</span>
+                        <span className="text-[#C5A059] shrink-0 font-bold">•</span>
+                        <span className="truncate shrink min-w-0">
+                          <span className="sm:hidden">Humas MA</span>
+                          <span className="hidden sm:inline">Oleh: {featuredPost.author}</span>
+                        </span>
                       </div>
 
                       <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] leading-snug group-hover:text-[#B38E46] transition-colors">
