@@ -126,6 +126,23 @@ export interface SiteSettings {
     surveyWhatsappUrl?: string;
     surveyButtonText?: string;
   };
+  popupBanner?: PopupBannerConfig;
+}
+
+export interface PopupBannerConfig {
+  enabled: boolean;
+  type: "ppdb" | "berita" | "custom";
+  badge: string;
+  title: string;
+  subtitle?: string;
+  content: string;
+  imageUrl?: string;
+  buttonText: string;
+  buttonLink: string;
+  secondaryButtonText?: string;
+  secondaryButtonLink?: string;
+  showOncePerSession?: boolean;
+  updatedAt?: string;
 }
 
 export interface PartnerItem {

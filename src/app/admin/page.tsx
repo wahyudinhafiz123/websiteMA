@@ -44,6 +44,7 @@ import {
   Menu,
   Handshake,
   MessageSquareText,
+  Bell,
 } from "lucide-react";
 import {
   AdminUser,
@@ -79,6 +80,7 @@ import PPDBFormManager from "@/components/admin/PPDBFormManager";
 import FeedbackManager from "@/components/admin/FeedbackManager";
 import DashboardAnalytics from "@/components/admin/DashboardAnalytics";
 import ThemeToggle from "@/components/ThemeToggle";
+import PopupBanner from "@/components/PopupBanner";
 
 type AdminTab =
   | "dashboard"
@@ -140,6 +142,7 @@ export default function AdminPage() {
   // Settings Save State
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsNotice, setSettingsNotice] = useState<string | null>(null);
+  const [previewPopupOpen, setPreviewPopupOpen] = useState(false);
 
   // Mobile Menu State for Admin Panel
   const [adminMobileMenuOpen, setAdminMobileMenuOpen] = useState(false);
@@ -2382,6 +2385,475 @@ export default function AdminPage() {
                   </div>
                 </div>
 
+                {/* 8. Pengaturan Pop-up Dialog Pengunjung (PPDB / Berita Terkini) */}
+                <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
+                    <div className="flex items-center gap-2">
+                      <Bell className="w-4 h-4 text-[#D4AF37]" />
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                        8. Pengaturan Pop-up Dialog Pengunjung (PPDB / Berita Terkini)
+                      </h4>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewPopupOpen(true)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#D4AF37] text-[#153E75] text-[11px] font-bold hover:bg-[#F3F1EC] transition-colors shadow-2xs"
+                      >
+                        <Eye className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        <span>Uji Pratinjau Pop-up</span>
+                      </button>
+
+                      {/* Toggle On/Off Switch */}
+                      <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <span className="text-xs font-semibold text-[#1E242B]">Status:</span>
+                        <input
+                          type="checkbox"
+                          checked={siteSettings.popupBanner?.enabled ?? false}
+                          onChange={(e) =>
+                            setSiteSettings({
+                              ...siteSettings,
+                              popupBanner: {
+                                ...(siteSettings.popupBanner || {
+                                  enabled: false,
+                                  type: "ppdb",
+                                  badge: "Penerimaan Santri Baru TA 2026/2027",
+                                  title: "Pendaftaran Santri Baru (PPDB) Resmi Dibuka!",
+                                  content: "Segera daftarkan putra-putri Anda melalui portal PPDB online madrasah.",
+                                  buttonText: "Daftar PPDB Online Sekarang",
+                                  buttonLink: "/ppdb",
+                                  showOncePerSession: true,
+                                }),
+                                enabled: e.target.checked,
+                              },
+                            })
+                          }
+                          className="sr-only peer"
+                        />
+                        <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600 relative"></div>
+                        <span className={`text-xs font-bold ${siteSettings.popupBanner?.enabled ? "text-emerald-700" : "text-gray-500"}`}>
+                          {siteSettings.popupBanner?.enabled ? "AKTIF" : "NONAKTIF"}
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#55606D]">
+                    Dialog pop-up ini akan otomatis menyambut pengunjung begitu pertama kali membuka website. Sangat efektif untuk mempromosikan pembukaan PPDB, pendaftaran beasiswa, atau warta berita penting lainnya.
+                  </p>
+
+                  {/* Tombol Preset Cepat */}
+                  <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-2">
+                    <span className="text-[11px] font-bold text-[#1E242B] block">
+                      Gunakan Template Preset Cepat:
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              enabled: true,
+                              type: "ppdb",
+                              badge: "PENERIMAAN SANTRI BARU TA 2026/2027",
+                              title: "Pendaftaran Santri Baru (PPDB) Resmi Dibuka!",
+                              subtitle: "Kuota Terbatas Putra & Putri",
+                              content: "Alhamdulillah, MA Ihya' As-Sunnah Singkut membuka pendaftaran santri baru untuk jenjang Madrasah Aliyah berbasis pesantren salaf. Segera daftarkan putra-putri Anda sebelum kuota terpenuhi.",
+                              imageUrl: siteSettings.popupBanner?.imageUrl || "",
+                              buttonText: "Daftar PPDB Online Sekarang",
+                              buttonLink: "/ppdb",
+                              secondaryButtonText: "Tanya Panitia via WA",
+                              secondaryButtonLink: "https://wa.me/6285384780910",
+                              showOncePerSession: true,
+                            },
+                          })
+                        }
+                        className="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+                      >
+                        🎓 Preset PPDB Online
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              enabled: true,
+                              type: "berita",
+                              badge: "WARTA & BERITA TERKINI",
+                              title: "Informasi Penting & Perkembangan Terkini Madrasah",
+                              subtitle: "Kabar MA Ihya' As-Sunnah",
+                              content: "Simak liputan berita terbaru, dokumentasi kegiatan santri, dan pengumuman resmi dari civitas akademika MA Ihya' As-Sunnah Singkut.",
+                              imageUrl: siteSettings.popupBanner?.imageUrl || "",
+                              buttonText: "Baca Warta Selengkapnya",
+                              buttonLink: "#berita",
+                              secondaryButtonText: "Kontak Humas",
+                              secondaryButtonLink: "https://wa.me/6285384780910",
+                              showOncePerSession: true,
+                            },
+                          })
+                        }
+                        className="px-3 py-1.5 rounded bg-blue-50 border border-blue-300 text-blue-800 text-xs font-semibold hover:bg-blue-100 transition-colors"
+                      >
+                        📰 Preset Warta &amp; Berita
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              enabled: true,
+                              type: "custom",
+                              badge: "PROGRAM KHUSUS",
+                              title: "Program Beasiswa Tahfidz & Kader Da'i Berprestasi",
+                              subtitle: "Peluang Beasiswa Penuh",
+                              content: "MA Ihya' As-Sunnah membuka jalur beasiswa khusus bagi calon santri penghafal Al-Qur'an dan santri berprestasi tingkat provinsi/nasional.",
+                              imageUrl: siteSettings.popupBanner?.imageUrl || "",
+                              buttonText: "Pelajari Syarat Beasiswa",
+                              buttonLink: "/ppdb",
+                              secondaryButtonText: "Konsultasi Syarat",
+                              secondaryButtonLink: "https://wa.me/6285384780910",
+                              showOncePerSession: true,
+                            },
+                          })
+                        }
+                        className="px-3 py-1.5 rounded bg-amber-50 border border-amber-300 text-amber-800 text-xs font-semibold hover:bg-amber-100 transition-colors"
+                      >
+                        ⭐ Preset Acara / Beasiswa
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Form Konfigurasi Input */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Kategori Pop-up
+                      </label>
+                      <select
+                        value={siteSettings.popupBanner?.type || "ppdb"}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              type: e.target.value as "ppdb" | "berita" | "custom",
+                            },
+                          })
+                        }
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      >
+                        <option value="ppdb">Penerimaan Santri Baru (PPDB)</option>
+                        <option value="berita">Warta &amp; Berita Terkini</option>
+                        <option value="custom">Pengumuman Khusus Lainnya</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Badge / Label Kategori (Pojok Kiri)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.badge || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              badge: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: PENERIMAAN SANTRI BARU TA 2026/2027"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Judul Utama Pop-up
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.title || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              title: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: Pendaftaran Santri Baru (PPDB) Resmi Dibuka!"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Subjudul / Keterangan Singkat (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.subtitle || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              subtitle: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: Gelombang 1 Dibuka Hingga 30 April"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Isi Teks Lengkap Pengumuman
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={siteSettings.popupBanner?.content || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              content: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Tuliskan isi pengumuman atau ajakan lengkap di sini..."
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    {/* Gambar Poster Flyer */}
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Poster / Flyer Banner Pengumuman (Opsional)
+                      </label>
+                      <ImageUploader
+                        value={siteSettings.popupBanner?.imageUrl || ""}
+                        onChange={(url) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              imageUrl: url,
+                            },
+                          })
+                        }
+                        label="Unggah Flyer / Poster Pengumuman (Rasio 16:9 disarankan)"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Teks Tombol Utama
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.buttonText || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              buttonText: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: Daftar PPDB Online Sekarang"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Tautan Tombol Utama
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.buttonLink || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              buttonLink: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: /ppdb atau /berita atau #ppdb"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Teks Tombol Sekunder (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.secondaryButtonText || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              secondaryButtonText: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: Konsultasi via WhatsApp"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#1E242B] mb-1">
+                        Tautan Tombol Sekunder (Opsional)
+                      </label>
+                      <input
+                        type="text"
+                        value={siteSettings.popupBanner?.secondaryButtonLink || ""}
+                        onChange={(e) =>
+                          setSiteSettings({
+                            ...siteSettings,
+                            popupBanner: {
+                              ...(siteSettings.popupBanner || {
+                                enabled: true,
+                                type: "ppdb",
+                                badge: "",
+                                title: "",
+                                content: "",
+                                buttonText: "Buka Informasi",
+                                buttonLink: "/ppdb",
+                              }),
+                              secondaryButtonLink: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="Contoh: https://wa.me/6285384780910"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2 pt-2">
+                      <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={siteSettings.popupBanner?.showOncePerSession ?? true}
+                          onChange={(e) =>
+                            setSiteSettings({
+                              ...siteSettings,
+                              popupBanner: {
+                                ...(siteSettings.popupBanner || {
+                                  enabled: true,
+                                  type: "ppdb",
+                                  badge: "",
+                                  title: "",
+                                  content: "",
+                                  buttonText: "Buka Informasi",
+                                  buttonLink: "/ppdb",
+                                }),
+                                showOncePerSession: e.target.checked,
+                              },
+                            })
+                          }
+                          className="w-4 h-4 rounded border-[#E5E2DC] text-[#153E75] focus:ring-[#D4AF37]"
+                        />
+                        <span className="text-xs font-medium text-[#1E242B]">
+                          Hanya tampilkan 1 kali per sesi kunjungan browser (disarankan agar pengunjung tidak terganggu)
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="pt-4 border-t border-[#E5E2DC] flex justify-end">
                   <button
                     type="submit"
@@ -2787,6 +3259,15 @@ export default function AdminPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Pratinjau Pop-up Modal untuk Admin */}
+      {previewPopupOpen && siteSettings?.popupBanner && (
+        <PopupBanner
+          config={{ ...siteSettings.popupBanner, enabled: true }}
+          isPreview={true}
+          onClose={() => setPreviewPopupOpen(false)}
+        />
       )}
 
     </div>

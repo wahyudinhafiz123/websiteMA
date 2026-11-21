@@ -24,6 +24,7 @@ import BackToTop from "@/components/BackToTop";
 import ScrollReveal from "@/components/ScrollReveal";
 import ThemeStyle from "@/components/ThemeStyle";
 import KalenderAkademik from "@/components/KalenderAkademik";
+import PopupBanner from "@/components/PopupBanner";
 import {
   Calendar,
   Award,
@@ -481,6 +482,9 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
 
       {/* Footer Lembaga */}
       <Footer settings={liveDb.settings} onNavigate={handleNavigate} />
+
+      {/* Pop-up Pengumuman / PPDB saat Masuk Website */}
+      <PopupBanner config={liveDb.settings.popupBanner} onNavigate={handleNavigate} />
     </div>
   );
 }
