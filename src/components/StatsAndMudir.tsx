@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Quote, ArrowRight, Award, Users, BookOpen, GraduationCap } from "lucide-react";
+import { Quote, Award, Users, BookOpen, GraduationCap } from "lucide-react";
 import { SiteSettings } from "@/lib/db";
 
 interface StatsAndMudirProps {
@@ -132,8 +132,8 @@ export default function StatsAndMudir({ settings }: StatsAndMudirProps) {
 
             {/* Tulisan Kata-kata Kalam Mudir */}
             <div className="flex-1 min-w-0 space-y-1.5 sm:space-y-3 md:space-y-4 lg:space-y-5 md:col-span-8">
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wider text-[#C5A059] uppercase">
-                <Quote className="w-3 h-3 sm:w-4 sm:h-4 text-[#C5A059] rotate-180 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wider text-[#85641F] dark:text-[#C5A059] uppercase">
+                <Quote className="w-3 h-3 sm:w-4 sm:h-4 text-[#85641F] dark:text-[#C5A059] rotate-180 shrink-0" aria-hidden="true" />
                 <span>Kalam Mudir Madrasah</span>
               </div>
 
@@ -159,17 +159,16 @@ export default function StatsAndMudir({ settings }: StatsAndMudirProps) {
                 </div>
                 <div>
                   <span className="font-bold text-[#0F3D2E] block text-xs mb-0.5">Misi Utama</span>
-                  Menyelenggarakan halaqah tahfidz sanad, pengajaran kitab mu&apos;tabarah, serta pembelajaran sains terintegrasi nilai keislaman.
+                  Menyelenggarakan halaqah tahfidz sanad, pengajaran kitab mu&apos;tabarah, serta pembelajaran sains madrasah bernilai keislaman.
                 </div>
               </div>
 
               <div className="pt-0.5 sm:pt-1">
                 <a
                   href="/siswa-guru#gtk"
-                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs lg:text-sm font-semibold text-[#0F3D2E] hover:text-[#C5A059] transition-colors py-1 min-h-[32px] sm:min-h-[40px]"
+                  className="inline-flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] underline underline-offset-4 transition-colors py-2 min-h-[44px]"
                 >
                   <span>Lihat Dewan Asatidz dan Tenaga Pendidik</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>

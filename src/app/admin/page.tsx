@@ -33,7 +33,8 @@ import {
   Building2,
   GraduationCap,
   Award,
-  Sparkles,
+  Trophy,
+  Newspaper,
   ImageIcon,
   Volume2,
   Palette,
@@ -115,17 +116,13 @@ export default function AdminPage() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
-  // Active Menu Tab
   const [activeTab, setActiveTab] = useState<AdminTab>("dashboard");
 
-  // Data States
   const [loadingData, setLoadingData] = useState(false);
   const [siteSettings, setSiteSettings] = useState<SiteSettings | null>(null);
   const [postsList, setPostsList] = useState<Post[]>([]);
   const [ppdbList, setPpdbList] = useState<PPDBApplication[]>([]);
   const [logsList, setLogsList] = useState<ActivityLog[]>([]);
-
-  // Section Content States for all Website Menus
   const [facilitiesList, setFacilitiesList] = useState<FacilityItem[]>([]);
   const [partnersList, setPartnersList] = useState<PartnerItem[]>([]);
   const [staffList, setStaffList] = useState<Staff[]>([]);
@@ -136,8 +133,6 @@ export default function AdminPage() {
   const [galleryList, setGalleryList] = useState<GalleryItem[]>([]);
   const [agendasList, setAgendasList] = useState<Agenda[]>([]);
   const [feedbackList, setFeedbackList] = useState<FeedbackMessage[]>([]);
-
-  // PPDB Slide-Over State
   const [selectedApp, setSelectedApp] = useState<PPDBApplication | null>(null);
   const [verifStatus, setVerifStatus] = useState<string>("verified");
   const [verifNotes, setVerifNotes] = useState<string>("");
@@ -145,13 +140,9 @@ export default function AdminPage() {
   const [ppdbFilterStatus, setPpdbFilterStatus] = useState<string>("all");
   const [ppdbSearchQuery, setPpdbSearchQuery] = useState<string>("");
   const [ppdbSubTab, setPpdbSubTab] = useState<"applicants" | "builder">("applicants");
-
-  // Settings Save State
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [settingsNotice, setSettingsNotice] = useState<string | null>(null);
   const [previewPopupOpen, setPreviewPopupOpen] = useState(false);
-
-  // Mobile Menu State for Admin Panel
   const [adminMobileMenuOpen, setAdminMobileMenuOpen] = useState(false);
 
   const tabLabels: Record<AdminTab, string> = {
@@ -172,11 +163,7 @@ export default function AdminPage() {
     settings: "Pengaturan Beranda",
     logs: "Log Aktivitas",
   };
-
-  // Notification Banner
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
-
-  // Check LocalStorage Session & Hash on Mount
   useEffect(() => {
     const savedUser = localStorage.getItem("ma_admin_user");
     if (savedUser) {
@@ -212,6 +199,7 @@ export default function AdminPage() {
         "calendar",
         "extracurriculars",
         "gallery",
+        "maps",
         "settings",
         "logs",
       ];
@@ -228,8 +216,6 @@ export default function AdminPage() {
       window.location.hash = tab;
     }
   };
-
-  // Fetch Full Admin Content across all sections (Always fresh, no-store)
   const fetchAllData = async () => {
     setLoadingData(true);
     try {
@@ -249,6 +235,7 @@ export default function AdminPage() {
         setAgendasList(json.data.agendas || []);
         setPpdbList(json.data.ppdbApplications || []);
         setFeedbackList(json.data.feedbackMessages || []);
+        setLogsList(json.data.activityLogs || []);
       }
     } catch (err) {
       console.error("Failed to load admin content:", err);
@@ -260,81 +247,9 @@ export default function AdminPage() {
   useEffect(() => {
     if (currentUser) {
       fetchAllData();
-      loadPPDBList();
     }
   }, [currentUser]);
 
-  const loadPPDBList = async () => {
-    try {
-      // Test search a common one or load all
-      const res = await fetch("/api/ppdb/check?query=PPDB-2026-0148");
-      const data = await res.json();
-      if (data.success && data.data) {
-        // We have sample apps
-        setPpdbList([
-          data.data,
-          {
-            id: "ppdb-002",
-            registrationNumber: "PPDB-2026-0147",
-            fullName: "Aisyah Humaira Putri",
-            nisn: "0097654321",
-            gender: "Perempuan",
-            birthPlace: "Bangko, Merangin",
-            birthDate: "2010-09-22",
-            originSchool: "SMP Islam Terpadu Merangin",
-            programChoice: "Reguler IPA Sains",
-            parentName: "Drs. Bambang Irawan",
-            parentPhone: "081399881122",
-            address: "Jl. Sudirman No. 45, Bangko, Merangin",
-            status: "verified",
-            adminNotes: "Berkas lengkap dan telah memenuhi syarat administrasi.",
-            submittedAt: "2026-11-12 10:15",
-            verifiedBy: "Siti Aminah, S.Pd.",
-          },
-          {
-            id: "ppdb-003",
-            registrationNumber: "PPDB-2026-0146",
-            fullName: "Salman Al-Ghazali",
-            nisn: "0091122334",
-            gender: "Laki-laki",
-            birthPlace: "Lubuklinggau",
-            birthDate: "2010-03-10",
-            originSchool: "MTs Pondok Pesantren Ar-Risalah",
-            programChoice: "Takhassus Tahfidz Al-Qur'an",
-            parentName: "Ahmad Suhaimi",
-            parentPhone: "085266778899",
-            address: "Jl. Yos Sudarso, Lubuklinggau Timur",
-            status: "revision_needed",
-            adminNotes: "Foto scan Kartu Keluarga buram, mohon unggah ulang.",
-            submittedAt: "2026-11-10 09:30",
-            verifiedBy: "Wahyudin Hafiz, S.Pd",
-          },
-          {
-            id: "ppdb-004",
-            registrationNumber: "PPDB-2026-0145",
-            fullName: "Fatimah Az-Zahra",
-            nisn: "0094455667",
-            gender: "Perempuan",
-            birthPlace: "Jambi",
-            birthDate: "2010-01-05",
-            originSchool: "MTs Nurul Iman Jambi",
-            programChoice: "Reguler IPS Keagamaan",
-            parentName: "Dr. Irwan Setiawan",
-            parentPhone: "08117412345",
-            address: "Jl. Kolonel Abunjani No. 12, Kota Jambi",
-            status: "accepted",
-            adminNotes: "Lulus tes seleksi baca Al-Qur'an dan wawancara komitmen.",
-            submittedAt: "2026-11-05 11:00",
-            verifiedBy: "Ustadz H. Muhammad Ridwan",
-          },
-        ]);
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
-  // Login handler
   const handleLogin = async (e?: React.FormEvent | React.MouseEvent) => {
     if (e && typeof e.preventDefault === "function") {
       e.preventDefault();
@@ -381,8 +296,6 @@ export default function AdminPage() {
       setLoginLoading(false);
     }
   };
-
-  // Quick Preset Login (Autentikasi Otomatis 1-Klik)
   const handleQuickLogin = async (role: "super_admin" | "admin") => {
     const email = role === "super_admin" ? "admin@maihyaassunnah.sch.id" : "admin@maihya.sch.id";
     const password = "admin123";
@@ -417,13 +330,10 @@ export default function AdminPage() {
     }
   };
 
-  // Logout handler
   const handleLogout = () => {
     localStorage.removeItem("ma_admin_user");
     setCurrentUser(null);
   };
-
-  // Save Settings handler (Super Admin Only)
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser || currentUser.role !== "super_admin" || !siteSettings) return;
@@ -455,8 +365,6 @@ export default function AdminPage() {
       setSettingsSaving(false);
     }
   };
-
-  // Verify PPDB Application
   const handleSaveVerification = async () => {
     if (!selectedApp || !currentUser) return;
     setVerifSaving(true);
@@ -476,7 +384,6 @@ export default function AdminPage() {
       const data = await res.json();
 
       if (data.success) {
-        // Update local state
         setPpdbList((prev) =>
           prev.map((app) =>
             app.id === selectedApp.id
@@ -503,8 +410,6 @@ export default function AdminPage() {
   };
 
   const [syncingDb, setSyncingDb] = useState(false);
-
-  // Sync Database from Server PostgreSQL (1-Klik)
   const handleSyncDatabase = async () => {
     setSyncingDb(true);
     try {
@@ -513,7 +418,6 @@ export default function AdminPage() {
       if (data.success) {
         setActionSuccess(data.message || "Data riil berhasil ditarik langsung dari database server!");
         await fetchAllData();
-        await loadPPDBList();
       } else {
         setActionSuccess(data.message || "Gagal menyinkronkan database server.");
       }
@@ -524,8 +428,6 @@ export default function AdminPage() {
       setTimeout(() => setActionSuccess(null), 4000);
     }
   };
-
-  // Export PPDB to CSV (Super Admin Only)
   const handleExportCSV = () => {
     if (!currentUser || currentUser.role !== "super_admin") {
       alert("Fitur ekspor data PPDB hanya dapat diakses oleh Super Admin.");
@@ -534,7 +436,6 @@ export default function AdminPage() {
     window.open(`/api/admin/export-ppdb?role=${currentUser.role}`, "_blank");
   };
 
-  // Filtered PPDB List
   const filteredPPDB = ppdbList.filter((app) => {
     const matchStatus = ppdbFilterStatus === "all" || app.status === ppdbFilterStatus;
     const matchQuery =
@@ -544,20 +445,15 @@ export default function AdminPage() {
       app.nisn.includes(ppdbSearchQuery);
     return matchStatus && matchQuery;
   });
-
-  // ----------------------------------------------------
-  // VIEW 1: LOGIN PAGE IF NOT AUTHENTICATED
-  // ----------------------------------------------------
   if (!currentUser) {
     return (
-      <div className="relative min-h-screen bg-[#FAF9F6] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-[#D4AF37] selection:text-white">
-        {/* Theme Mode Switcher in Login Screen */}
+      <div className="relative min-h-screen bg-[#FAF9F6] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-[#C5A059] selection:text-white">
         <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
           <ThemeToggle variant="login" />
         </div>
 
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-3">
-          <div className="w-20 h-20 rounded-2xl bg-white border-2 border-[#D4AF37] flex items-center justify-center p-2 mx-auto shadow-md relative overflow-hidden">
+          <div className="w-20 h-20 rounded-2xl bg-white border-2 border-[#C5A059] flex items-center justify-center p-2 mx-auto shadow-md relative overflow-hidden">
             <Image
               src={siteSettings?.logoUrl || "/uploads/logo_ma_full.png"}
               alt="Logo Resmi MA Ihya' As-Sunnah Singkut"
@@ -567,7 +463,7 @@ export default function AdminPage() {
               priority
             />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-sans text-[#153E75]">
+          <h1 className="text-2xl sm:text-3xl font-bold font-sans text-[#0F3D2E]">
             Portal Admin &amp; CMS Terpadu
           </h1>
           <p className="text-xs sm:text-sm text-[#55606D]">
@@ -610,7 +506,7 @@ export default function AdminPage() {
                       }
                     }}
                     placeholder="admin atau admin@maihyaassunnah.sch.id"
-                    className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none"
+                    className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                   />
                 </div>
               </div>
@@ -633,7 +529,7 @@ export default function AdminPage() {
                       }
                     }}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none"
+                    className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                   />
                 </div>
               </div>
@@ -643,19 +539,17 @@ export default function AdminPage() {
                   type="button"
                   onClick={(e) => handleLogin(e)}
                   disabled={loginLoading}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#153E75] text-white text-xs sm:text-sm font-semibold hover:bg-[#0D274C] min-h-[44px] shadow-sm transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#0F3D2E] text-white text-xs sm:text-sm font-semibold hover:bg-[#0A291E] min-h-[44px] shadow-sm transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {loginLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />
                   ) : (
-                    <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+                    <ShieldCheck className="w-4 h-4 text-[#C5A059]" />
                   )}
                   <span>Masuk ke Panel Admin</span>
                 </button>
               </div>
             </form>
-
-            {/* Quick Login Preset Buttons for easy testing */}
             <div className="pt-4 border-t border-[#E5E2DC] space-y-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#55606D] block text-center">
                 Pilih Akun Demo Uji Coba (1 Klik Masuk Langsung):
@@ -666,10 +560,10 @@ export default function AdminPage() {
                   onClick={() => handleQuickLogin("super_admin")}
                   className="p-2.5 text-left rounded border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-[#F3F1EC] transition-colors min-h-[44px]"
                 >
-                  <span className="font-bold text-xs text-[#153E75] block">Super Admin</span>
-                  <span className="text-[10px] text-[#153E75] font-semibold block truncate">Wahyudin Hafiz, S.Pd</span>
+                  <span className="font-bold text-xs text-[#0F3D2E] block">Super Admin</span>
+                  <span className="text-[10px] text-[#0F3D2E] font-semibold block truncate">Wahyudin Hafiz, S.Pd</span>
                   <span className="text-[10px] text-[#55606D] block truncate">admin@maihyaassunnah.sch.id</span>
-                  <span className="text-[9px] text-[#D4AF37] font-medium block">Sandi: admin123</span>
+                  <span className="text-[9px] text-[#85641F] dark:text-[#C5A059] font-medium block">Sandi: admin123</span>
                 </button>
 
                 <button
@@ -677,9 +571,9 @@ export default function AdminPage() {
                   onClick={() => handleQuickLogin("admin")}
                   className="p-2.5 text-left rounded border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-[#F3F1EC] transition-colors min-h-[44px]"
                 >
-                  <span className="font-bold text-xs text-[#153E75] block">Admin Konten</span>
+                  <span className="font-bold text-xs text-[#0F3D2E] block">Admin Konten</span>
                   <span className="text-[10px] text-[#55606D] block truncate">admin@maihya.sch.id</span>
-                  <span className="text-[9px] text-[#D4AF37] font-medium block">Sandi: admin123</span>
+                  <span className="text-[9px] text-[#85641F] dark:text-[#C5A059] font-medium block">Sandi: admin123</span>
                 </button>
               </div>
               <p className="text-[10px] text-[#78828F] text-center pt-1">
@@ -690,7 +584,7 @@ export default function AdminPage() {
             <div className="text-center pt-2">
               <Link
                 href="/"
-                className="text-xs font-semibold text-[#153E75] hover:text-[#D4AF37] inline-flex items-center gap-1"
+                className="text-xs font-semibold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] inline-flex items-center gap-1"
               >
                 <span>Kembali ke Website Publik</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -702,21 +596,15 @@ export default function AdminPage() {
       </div>
     );
   }
-
-  // ----------------------------------------------------
-  // VIEW 2: AUTHENTICATED CMS DASHBOARD (RBAC)
-  // ----------------------------------------------------
   const isSuper = currentUser.role === "super_admin";
   const unreadFeedbackCount = feedbackList.filter((m) => m.status === "unread").length;
   const unrepliedFeedbackCount = feedbackList.filter((m) => m.status !== "replied").length;
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] flex flex-col md:flex-row text-[#1E242B]">
-      
-      {/* MOBILE ADMIN TOP BAR (< md) */}
-      <div className="md:hidden bg-[#0D274C] text-white px-4 py-3 border-b border-[#D4AF37]/30 flex items-center justify-between sticky top-0 z-30 shadow-md">
+      <div className="md:hidden bg-[#0A291E] text-white px-4 py-3 border-b border-[#C5A059]/30 flex items-center justify-between sticky top-0 z-30 shadow-md">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-10 h-10 rounded-lg bg-white border border-[#D4AF37] flex items-center justify-center p-1 shadow-sm shrink-0 relative overflow-hidden">
+          <div className="w-10 h-10 rounded-lg bg-white border border-[#C5A059] flex items-center justify-center p-1 shadow-sm shrink-0 relative overflow-hidden">
             <Image
               src={siteSettings?.logoUrl || "/uploads/logo_ma_full.png"}
               alt="Logo MA Ihya' As-Sunnah Singkut"
@@ -730,7 +618,7 @@ export default function AdminPage() {
             <h2 className="text-xs font-bold font-sans text-[#FAF9F6] leading-tight truncate">
               CMS MA IHYA&apos; AS-SUNNAH
             </h2>
-            <span className="text-[10px] font-semibold text-[#D4AF37] uppercase tracking-wider block truncate">
+            <span className="text-[10px] font-semibold text-[#C5A059] uppercase tracking-wider block truncate">
               {tabLabels[activeTab] || activeTab}
             </span>
           </div>
@@ -739,22 +627,22 @@ export default function AdminPage() {
         <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle
             variant="admin-header"
-            className="!px-2.5 !py-1.5 !bg-[#153E75] !border-[#D4AF37]/40 !text-[#FAF9F6] hover:!bg-[#153E75]/80"
+            className="!px-2.5 !py-1.5 !bg-[#0F3D2E] !border-[#C5A059]/40 !text-[#FAF9F6] hover:!bg-[#0F3D2E]/80"
           />
           <button
             type="button"
             onClick={() => setAdminMobileMenuOpen(!adminMobileMenuOpen)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#153E75] hover:bg-[#0D274C] border border-[#D4AF37]/40 text-[#FAF9F6] text-xs font-bold transition-all min-h-[44px] min-w-[44px] shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] border border-[#C5A059]/40 text-[#FAF9F6] text-xs font-bold transition-all min-h-[44px] min-w-[44px] shrink-0 cursor-pointer"
             aria-label={adminMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
           >
             {adminMobileMenuOpen ? (
               <>
-                <X className="w-4 h-4 text-[#D4AF37]" />
+                <X className="w-4 h-4 text-[#C5A059]" />
                 <span>Tutup</span>
               </>
             ) : (
               <>
-                <Menu className="w-4 h-4 text-[#D4AF37]" />
+                <Menu className="w-4 h-4 text-[#C5A059]" />
                 <span>Menu</span>
               </>
             )}
@@ -762,12 +650,10 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* SIDEBAR NAVIGATION (PRD 4.1) */}
-      <aside className={`w-full md:w-72 bg-[#0D274C] text-white flex flex-col justify-between shrink-0 border-r border-[#D4AF37]/30 transition-all min-h-screen ${adminMobileMenuOpen ? "flex" : "hidden md:flex"}`}>
+      <aside className={`w-full md:w-72 bg-[#0A291E] text-white flex flex-col justify-between shrink-0 border-r border-[#C5A059]/30 transition-all min-h-screen ${adminMobileMenuOpen ? "flex" : "hidden md:flex"}`}>
         <div>
-          {/* Logo Brand */}
-          <div className="p-5 border-b border-[#D4AF37]/20 flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-white border border-[#D4AF37] flex items-center justify-center p-1 shadow-sm shrink-0 relative overflow-hidden">
+          <div className="p-5 border-b border-[#C5A059]/20 flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-white border border-[#C5A059] flex items-center justify-center p-1 shadow-sm shrink-0 relative overflow-hidden">
               <Image
                 src={siteSettings?.logoUrl || "/uploads/logo_ma_full.png"}
                 alt="Logo MA Ihya' As-Sunnah Singkut"
@@ -781,15 +667,14 @@ export default function AdminPage() {
               <h2 className="text-sm font-bold font-sans text-[#FAF9F6] leading-tight truncate">
                 MA IHYA&apos; AS-SUNNAH
               </h2>
-              <span className="text-[10px] font-semibold text-[#D4AF37] uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-[#C5A059] uppercase tracking-wider block">
                 {isSuper ? "CMS • Super Admin" : "CMS • Admin Humas"}
               </span>
             </div>
           </div>
 
-          {/* Navigation Links */}
           <nav className="p-4 space-y-1.5 text-xs font-semibold overflow-visible" aria-label="Menu CMS">
-            <div className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest px-3 py-1">
+            <div className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest px-3 py-1">
               Menu Utama
             </div>
 
@@ -797,11 +682,11 @@ export default function AdminPage() {
               onClick={() => switchTab("dashboard")}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "dashboard"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
-              <LayoutDashboard className="w-4 h-4 text-[#D4AF37]" />
+              <LayoutDashboard className="w-4 h-4 text-[#C5A059]" />
               <span>Dashboard &amp; Ringkasan</span>
             </button>
 
@@ -809,15 +694,15 @@ export default function AdminPage() {
               onClick={() => switchTab("ppdb")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "ppdb"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Users className="w-4 h-4 text-[#D4AF37]" />
+                <Users className="w-4 h-4 text-[#C5A059]" />
                 <span>{isSuper ? "PPDB Online" : "Verifikasi PPDB"}</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#D4AF37] text-[#0D274C] font-bold">
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#C5A059] text-[#0A291E] font-bold">
                 {ppdbList.length}
               </span>
             </button>
@@ -826,11 +711,11 @@ export default function AdminPage() {
               onClick={() => switchTab("posts")}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "posts"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
-              <FileText className="w-4 h-4 text-[#D4AF37]" />
+              <FileText className="w-4 h-4 text-[#C5A059]" />
               <span>Warta &amp; Berita</span>
             </button>
 
@@ -839,31 +724,30 @@ export default function AdminPage() {
               onClick={() => switchTab("feedback")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "feedback"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <MessageSquareText className="w-4 h-4 text-[#D4AF37]" />
+                <MessageSquareText className="w-4 h-4 text-[#C5A059]" />
                 <span>Pesan &amp; Saran</span>
               </div>
               {unreadFeedbackCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-rose-600 text-white font-bold animate-pulse">
+                <span className="px-2 py-0.5 rounded-full text-[10px] bg-rose-600 text-white font-bold">
                   {unreadFeedbackCount} Baru
                 </span>
               ) : unrepliedFeedbackCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500 text-[#0D274C] font-bold">
+                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500 text-[#0A291E] font-bold">
                   {unrepliedFeedbackCount}
                 </span>
               ) : (
-                <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+                <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                   {feedbackList.length}
                 </span>
               )}
             </button>
 
-            {/* KELOLA KONTEN HALAMAN WEBSITE */}
-            <div className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest px-3 pt-3 pb-1">
+            <div className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest px-3 pt-3 pb-1">
               Kelola Konten Menu
             </div>
 
@@ -871,15 +755,15 @@ export default function AdminPage() {
               onClick={() => switchTab("facilities")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "facilities"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Building2 className="w-4 h-4 text-[#D4AF37]" />
+                <Building2 className="w-4 h-4 text-[#C5A059]" />
                 <span>Fasilitas Kampus</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {facilitiesList.length}
               </span>
             </button>
@@ -888,15 +772,15 @@ export default function AdminPage() {
               onClick={() => switchTab("partners")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "partners"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Handshake className="w-4 h-4 text-[#D4AF37]" />
+                <Handshake className="w-4 h-4 text-[#C5A059]" />
                 <span>Mitra Kerjasama</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {partnersList.length}
               </span>
             </button>
@@ -905,15 +789,15 @@ export default function AdminPage() {
               onClick={() => switchTab("staff")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "staff"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Users className="w-4 h-4 text-[#D4AF37]" />
+                <Users className="w-4 h-4 text-[#C5A059]" />
                 <span>Guru &amp; GTK</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {staffList.length}
               </span>
             </button>
@@ -922,11 +806,11 @@ export default function AdminPage() {
               onClick={() => switchTab("students")}
               className={`w-full flex items-center gap-3 px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "students"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
-              <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
+              <GraduationCap className="w-4 h-4 text-[#C5A059]" />
               <span>Data Siswa &amp; Statistik</span>
             </button>
 
@@ -934,15 +818,15 @@ export default function AdminPage() {
               onClick={() => switchTab("alumni")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "alumni"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Award className="w-4 h-4 text-[#D4AF37]" />
+                <Award className="w-4 h-4 text-[#C5A059]" />
                 <span>Prestasi &amp; Alumni</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {alumniList.length}
               </span>
             </button>
@@ -951,15 +835,15 @@ export default function AdminPage() {
               onClick={() => switchTab("schedules")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "schedules"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Clock className="w-4 h-4 text-[#D4AF37]" />
+                <Clock className="w-4 h-4 text-[#C5A059]" />
                 <span>Kegiatan 24 Jam</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {schedulesList.length}
               </span>
             </button>
@@ -969,15 +853,15 @@ export default function AdminPage() {
               onClick={() => switchTab("calendar")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "calendar"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Calendar className="w-4 h-4 text-[#D4AF37]" />
+                <Calendar className="w-4 h-4 text-[#C5A059]" />
                 <span>Kalender Akademik</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {agendasList.length}
               </span>
             </button>
@@ -986,15 +870,15 @@ export default function AdminPage() {
               onClick={() => switchTab("extracurriculars")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "extracurriculars"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                <Trophy className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
                 <span>Ekstrakurikuler</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {extracurricularsList.length}
               </span>
             </button>
@@ -1003,41 +887,38 @@ export default function AdminPage() {
               onClick={() => switchTab("gallery")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
                 activeTab === "gallery"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3">
-                <ImageIcon className="w-4 h-4 text-[#D4AF37]" />
+                <ImageIcon className="w-4 h-4 text-[#C5A059]" />
                 <span>Galeri Foto</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#D4AF37] font-bold">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
                 {galleryList.length}
               </span>
             </button>
 
-            {/* Peta & Lokasi Kampus */}
             <button
               onClick={() => switchTab("maps")}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-all min-h-[44px] ${
                 activeTab === "maps"
-                  ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                  : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
               }`}
             >
-              <div className="flex items-center gap-3">
-                <MapPin className="w-4 h-4 text-[#D4AF37]" />
-                <span className="truncate">Peta &amp; Lokasi Kampus</span>
+              <div className="flex items-center gap-3 min-w-0">
+                <MapPin className="w-4 h-4 text-[#C5A059] shrink-0" />
+                <span className="truncate">Peta &amp; Lokasi</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30 shrink-0 ml-2">
+              <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#0F3D2E] text-[#C5A059] font-bold border border-[#C5A059]/40 shrink-0 ml-2">
                 Maps
               </span>
             </button>
-
-            {/* Modul Khusus Super Admin (PRD 4.1) */}
             {isSuper && (
               <>
-                <div className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest px-3 pt-3 pb-1">
+                <div className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest px-3 pt-3 pb-1">
                   Pengaturan Khusus Super
                 </div>
 
@@ -1045,11 +926,11 @@ export default function AdminPage() {
                   onClick={() => switchTab("settings")}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded transition-all min-h-[44px] ${
                     activeTab === "settings"
-                      ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                      : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                      ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
                   }`}
                 >
-                  <Settings className="w-4 h-4 text-[#D4AF37]" />
+                  <Settings className="w-4 h-4 text-[#C5A059]" />
                   <span>Tampilan &amp; Identitas</span>
                 </button>
 
@@ -1057,37 +938,34 @@ export default function AdminPage() {
                   onClick={() => switchTab("logs")}
                   className={`w-full flex items-center gap-3 px-3 py-2 rounded transition-all min-h-[44px] ${
                     activeTab === "logs"
-                      ? "bg-[#153E75] text-white border-l-4 border-[#D4AF37]"
-                      : "text-[#E5E2DC] hover:bg-[#153E75]/60 hover:text-white"
+                      ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
                   }`}
                 >
-                  <History className="w-4 h-4 text-[#D4AF37]" />
+                  <History className="w-4 h-4 text-[#C5A059]" />
                   <span>Audit Trail (Log Sistem)</span>
                 </button>
               </>
             )}
           </nav>
         </div>
-
-        {/* User Card, Theme Toggle & Logout */}
-        <div className="p-4 border-t border-[#D4AF37]/20 space-y-3">
-          {/* Mode Tampilan Gelap & Terang */}
+        <div className="p-4 border-t border-[#C5A059]/20 space-y-3">
           <div className="space-y-1">
-            <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider block px-1">
+            <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block px-1">
               Mode Tampilan Panel
             </span>
             <ThemeToggle variant="admin-sidebar" />
           </div>
 
-          <div className="flex items-center gap-3 px-2 pt-1 border-t border-[#D4AF37]/15">
-            <div className="w-9 h-9 rounded-full bg-[#153E75] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] font-bold text-xs">
+          <div className="flex items-center gap-3 px-2 pt-1 border-t border-[#C5A059]/15">
+            <div className="w-9 h-9 rounded-full bg-[#0F3D2E] border border-[#C5A059] flex items-center justify-center text-[#C5A059] font-bold text-xs">
               {currentUser.name.charAt(0)}
             </div>
             <div className="truncate">
               <span className="text-xs font-bold text-[#FAF9F6] block truncate">
                 {currentUser.name}
               </span>
-              <span className="text-[10px] text-[#D4AF37] block">
+              <span className="text-[10px] text-[#C5A059] block">
                 {isSuper ? "Super Admin" : "Admin Konten"}
               </span>
             </div>
@@ -1097,10 +975,10 @@ export default function AdminPage() {
             <Link
               href="/"
               target="_blank"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded bg-[#153E75] text-white text-[11px] font-semibold hover:bg-[#153E75]/80 min-h-[44px]"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2 rounded bg-[#0F3D2E] text-white text-[11px] font-semibold hover:bg-[#0F3D2E]/80 min-h-[44px]"
             >
               <span>Website</span>
-              <ExternalLink className="w-3 h-3 text-[#D4AF37]" />
+              <ExternalLink className="w-3 h-3 text-[#C5A059]" />
             </Link>
 
             <button
@@ -1115,13 +993,11 @@ export default function AdminPage() {
         </div>
       </aside>
 
-      {/* MAIN CONTENT AREA */}
       <main className="flex-1 flex flex-col min-w-0">
         
-        {/* Top Header */}
         <div className="bg-white border-b border-[#E5E2DC] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold font-sans text-[#153E75] capitalize">
+            <h1 className="text-xl font-bold font-sans text-[#0F3D2E] capitalize">
               {activeTab === "dashboard" && "Dashboard Analitik & Ringkasan"}
               {activeTab === "ppdb" && "Manajemen & Verifikasi Pendaftaran PPDB"}
               {activeTab === "posts" && "Manajemen Warta, Prestasi & Pengumuman"}
@@ -1134,6 +1010,7 @@ export default function AdminPage() {
               {activeTab === "calendar" && "Kelola Kalender Akademik & Agenda Pesantren"}
               {activeTab === "extracurriculars" && "Kelola Kegiatan Ekstrakurikuler"}
               {activeTab === "gallery" && "Kelola Galeri Dokumentasi Kampus"}
+              {activeTab === "maps" && "Pengaturan Peta & Lokasi Kampus"}
               {activeTab === "settings" && "Pengaturan Tampilan Beranda & Identitas"}
               {activeTab === "feedback" && "Pesan Masuk, Kritik, Saran & Tanggapan Resmi"}
               {activeTab === "logs" && "Log Aktivitas Sistem (Audit Trail)"}
@@ -1144,7 +1021,6 @@ export default function AdminPage() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Tombol Sinkronisasi Data Database Server */}
             <button
               onClick={handleSyncDatabase}
               disabled={syncingDb}
@@ -1160,20 +1036,19 @@ export default function AdminPage() {
             {activeTab === "ppdb" && isSuper && (
               <button
                 onClick={handleExportCSV}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-white text-[#153E75] border border-[#E5E2DC] text-xs font-semibold hover:bg-[#FAF9F6] min-h-[44px] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-white text-[#0F3D2E] border border-[#E5E2DC] text-xs font-semibold hover:bg-[#FAF9F6] min-h-[44px] cursor-pointer"
               >
-                <Download className="w-4 h-4 text-[#D4AF37]" />
+                <Download className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" />
                 <span>Ekspor CSV</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Action Success Alert Banner */}
         {actionSuccess && (
           <div className="mx-6 mt-4 p-3 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#153E75]" />
+              <CheckCircle2 className="w-4 h-4 text-[#0F3D2E]" />
               <span>{actionSuccess}</span>
             </div>
             <button onClick={() => setActionSuccess(null)} className="text-emerald-800">
@@ -1182,17 +1057,14 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* TAB CONTENT */}
         <div className="p-6 overflow-y-auto flex-1">
           
-          {/* 1. DASHBOARD VIEW (PRD 4.2) */}
           {activeTab === "dashboard" && (
             <div className="space-y-6">
-              {/* Stat Cards Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] shadow-sm space-y-1">
                   <span className="text-xs font-semibold text-[#55606D]">Total Pendaftar PPDB</span>
-                  <div className="text-2xl font-bold font-sans text-[#153E75]">
+                  <div className="text-2xl font-bold font-sans text-[#0F3D2E]">
                     {ppdbList.length} Santri
                   </div>
                   <span className="text-[11px] text-emerald-700">TA 2026/2027 Gelombang 1</span>
@@ -1206,12 +1078,13 @@ export default function AdminPage() {
                   <span className="text-[11px] text-[#55606D]">Perlu tindakan sekretariat</span>
                 </div>
 
-                <div
+                <button
+                  type="button"
                   onClick={() => switchTab("feedback")}
-                  className="bg-white p-5 rounded-lg border border-[#E5E2DC] hover:border-[#D4AF37] shadow-sm space-y-1 cursor-pointer transition-colors"
+                  className="text-left w-full bg-white p-5 rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] shadow-sm space-y-1 cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 >
-                  <span className="text-xs font-semibold text-[#55606D]">Pesan &amp; Kotak Saran</span>
-                  <div className="text-2xl font-bold font-sans text-[#153E75] flex items-center gap-2">
+                  <span className="text-xs font-semibold text-[#55606D] block">Pesan &amp; Kotak Saran</span>
+                  <div className="text-2xl font-bold font-sans text-[#0F3D2E] flex items-center gap-2">
                     <span>{feedbackList.length} Pesan</span>
                     {unreadFeedbackCount > 0 && (
                       <span className="text-[10px] font-sans font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">
@@ -1219,49 +1092,53 @@ export default function AdminPage() {
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] text-[#D4AF37] font-medium flex items-center gap-1">
+                  <span className="text-[11px] text-[#85641F] dark:text-[#C5A059] font-medium flex items-center gap-1">
                     <span>{unrepliedFeedbackCount} menunggu tanggapan</span>
-                    <ArrowUpRight className="w-3 h-3" />
+                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                   </span>
-                </div>
+                </button>
 
                 <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] shadow-sm space-y-1">
                   <span className="text-xs font-semibold text-[#55606D]">Total Warta Terbit</span>
-                  <div className="text-2xl font-bold font-sans text-[#153E75]">
+                  <div className="text-2xl font-bold font-sans text-[#0F3D2E]">
                     {postsList.length} Artikel
                   </div>
                   <span className="text-[11px] text-[#55606D]">Berita, Prestasi &amp; Kajian</span>
                 </div>
 
-                <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] shadow-sm space-y-1">
-                  <span className="text-xs font-semibold text-[#55606D]">Statistik Pengunjung</span>
-                  <div className="text-2xl font-bold font-sans text-[#153E75]">
-                    3.420 /bln
+                <button
+                  type="button"
+                  onClick={() => switchTab("staff")}
+                  className="text-left w-full bg-white p-5 rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] shadow-sm space-y-1 cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                >
+                  <span className="text-xs font-semibold text-[#55606D] block">Dewan Guru &amp; GTK</span>
+                  <div className="text-2xl font-bold font-sans text-[#0F3D2E]">
+                    {staffList.length} Pendidik
                   </div>
-                  <span className="text-[11px] text-emerald-700">Aktivitas portal madrasah</span>
-                </div>
+                  <span className="text-[11px] text-[#55606D] block">
+                    {facilitiesList.length} fasilitas &amp; {partnersList.length} mitra
+                  </span>
+                </button>
               </div>
 
-              {/* ANALITIK VISUAL & GRAFIK LINGKARAN (DONUT CHARTS) */}
               <DashboardAnalytics
                 stats={studentStats}
                 ppdbList={ppdbList}
                 feedbackList={feedbackList}
                 onNavigateTab={switchTab}
               />
-
-              {/* 2 Columns: Antrean Verifikasi PPDB & Audit Logs */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
                 {/* Antrean PPDB (7 Cols) */}
                 <div className="lg:col-span-7 bg-white p-6 rounded-lg border border-[#E5E2DC] shadow-sm space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
-                    <h3 className="text-base font-bold font-sans text-[#153E75]">
+                    <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                       Antrean Verifikasi PPDB Terbaru
                     </h3>
                     <button
-                      onClick={() => setActiveTab("ppdb")}
-                      className="text-xs font-semibold text-[#D4AF37] hover:text-[#B38E46] flex items-center gap-1"
+                      type="button"
+                      onClick={() => switchTab("ppdb")}
+                      className="text-xs font-semibold text-[#0F3D2E] hover:text-[#85641F] dark:text-[#C5A059] flex items-center gap-1 cursor-pointer"
                     >
                       <span>Lihat Semua Data</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -1305,7 +1182,7 @@ export default function AdminPage() {
                               setVerifStatus(app.status);
                               setVerifNotes(app.adminNotes || "");
                             }}
-                            className="p-1.5 rounded hover:bg-[#F3F1EC] text-[#153E75]"
+                            className="p-1.5 rounded hover:bg-[#F3F1EC] text-[#0F3D2E]"
                             title="Buka Verifikasi"
                           >
                             <Eye className="w-4 h-4" />
@@ -1317,39 +1194,44 @@ export default function AdminPage() {
                 </div>
 
 
-                {/* Audit Logs / Activity (5 Cols) */}
                 <div className="lg:col-span-5 bg-white p-6 rounded-lg border border-[#E5E2DC] shadow-sm space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
-                    <h3 className="text-base font-bold font-sans text-[#153E75]">
+                    <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                       Log Aktivitas Terkini
                     </h3>
-                    <span className="text-[10px] font-semibold text-[#55606D]">Audit Trail</span>
+                    {isSuper ? (
+                      <button
+                        type="button"
+                        onClick={() => switchTab("logs")}
+                        className="text-[11px] font-semibold text-[#0F3D2E] hover:text-[#85641F] dark:text-[#C5A059] cursor-pointer"
+                      >
+                        Audit Trail ({logsList.length})
+                      </button>
+                    ) : (
+                      <span className="text-[10px] font-semibold text-[#55606D]">Audit Trail</span>
+                    )}
                   </div>
 
                   <div className="space-y-3">
-                    <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-xs space-y-1">
-                      <div className="flex justify-between text-[11px] text-[#55606D]">
-                        <span className="font-bold text-[#153E75]">Wahyudin Hafiz, S.Pd (Super Admin)</span>
-                        <span>14 Nov, 10:15 WIB</span>
-                      </div>
-                      <p className="font-medium text-[#1E242B]">Memperbarui headline Hero Beranda</p>
-                    </div>
-
-                    <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-xs space-y-1">
-                      <div className="flex justify-between text-[11px] text-[#55606D]">
-                        <span className="font-bold text-[#153E75]">Siti Aminah (Admin)</span>
-                        <span>13 Nov, 15:30 WIB</span>
-                      </div>
-                      <p className="font-medium text-[#1E242B]">Verifikasi berkas PPDB-2026-0147</p>
-                    </div>
-
-                    <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-xs space-y-1">
-                      <div className="flex justify-between text-[11px] text-[#55606D]">
-                        <span className="font-bold text-[#153E75]">Siti Aminah (Admin)</span>
-                        <span>12 Nov, 09:20 WIB</span>
-                      </div>
-                      <p className="font-medium text-[#1E242B]">Menerbitkan warta &quot;Beasiswa Madinah&quot;</p>
-                    </div>
+                    {logsList.length === 0 ? (
+                      <p className="text-xs text-[#55606D] py-4 text-center">
+                        Belum ada catatan aktivitas sistem.
+                      </p>
+                    ) : (
+                      logsList.slice(0, 4).map((log) => (
+                        <div key={log.id} className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-xs space-y-1">
+                          <div className="flex justify-between gap-2 text-[11px] text-[#55606D]">
+                            <span className="font-bold text-[#0F3D2E] truncate">
+                              {log.userName} ({log.userRole === "super_admin" ? "Super Admin" : "Admin"})
+                            </span>
+                            <span className="shrink-0">{log.timestamp}</span>
+                          </div>
+                          <p className="font-medium text-[#1E242B]">
+                            {log.action}: {log.target}
+                          </p>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </div>
 
@@ -1358,7 +1240,6 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 2. PPDB MANAGEMENT & SLIDE-OVER (PRD 4.3.B) */}
           {activeTab === "ppdb" && (
             <div className="space-y-6">
               {/* PPDB Sub-Tabs: Daftar Pendaftar vs Form Builder & Desain */}
@@ -1368,16 +1249,16 @@ export default function AdminPage() {
                     type="button"
                     onClick={() => setPpdbSubTab("applicants")}
                     style={{
-                      backgroundColor: ppdbSubTab === "applicants" ? "#153E75" : "#FAF9F6",
+                      backgroundColor: ppdbSubTab === "applicants" ? "#0F3D2E" : "#FAF9F6",
                       color: ppdbSubTab === "applicants" ? "#FFFFFF" : "#1E242B",
                     }}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all min-h-[40px] border ${
                       ppdbSubTab === "applicants"
-                        ? "border-[#0D274C] shadow-sm"
-                        : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+                        ? "border-[#0A291E] shadow-sm"
+                        : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
                     }`}
                   >
-                    <Users className={`w-4 h-4 ${ppdbSubTab === "applicants" ? "text-white" : "text-[#153E75]"}`} />
+                    <Users className={`w-4 h-4 ${ppdbSubTab === "applicants" ? "text-white" : "text-[#0F3D2E]"}`} />
                     <span className="font-bold">
                       Daftar Pendaftar ({ppdbList.length})
                     </span>
@@ -1387,16 +1268,16 @@ export default function AdminPage() {
                     type="button"
                     onClick={() => setPpdbSubTab("builder")}
                     style={{
-                      backgroundColor: ppdbSubTab === "builder" ? "#153E75" : "#FAF9F6",
+                      backgroundColor: ppdbSubTab === "builder" ? "#0F3D2E" : "#FAF9F6",
                       color: ppdbSubTab === "builder" ? "#FFFFFF" : "#1E242B",
                     }}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all min-h-[40px] border ${
                       ppdbSubTab === "builder"
-                        ? "border-[#0D274C] shadow-sm"
-                        : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+                        ? "border-[#0A291E] shadow-sm"
+                        : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
                     }`}
                   >
-                    <Palette className={`w-4 h-4 ${ppdbSubTab === "builder" ? "text-white" : "text-[#153E75]"}`} />
+                    <Palette className={`w-4 h-4 ${ppdbSubTab === "builder" ? "text-white" : "text-[#0F3D2E]"}`} />
                     <span className="font-bold">
                       Pengaturan &amp; Desain Formulir PPDB
                     </span>
@@ -1406,9 +1287,9 @@ export default function AdminPage() {
                 {ppdbSubTab === "applicants" && isSuper && (
                   <button
                     onClick={handleExportCSV}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#153E75] border border-[#E5E2DC] text-xs font-bold hover:bg-[#FAF9F6] min-h-[40px]"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#0F3D2E] border border-[#E5E2DC] text-xs font-bold hover:bg-[#FAF9F6] min-h-[40px]"
                   >
-                    <Download className="w-4 h-4 text-[#D4AF37]" />
+                    <Download className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" />
                     <span>Ekspor CSV</span>
                   </button>
                 )}
@@ -1428,7 +1309,6 @@ export default function AdminPage() {
 
               {ppdbSubTab === "applicants" && (
                 <>
-                  {/* Filter and Search Bar */}
                   <div className="bg-white p-4 rounded-lg border border-[#E5E2DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-bold text-[#55606D]">Filter Status:</span>
@@ -1440,13 +1320,13 @@ export default function AdminPage() {
                             type="button"
                             onClick={() => setPpdbFilterStatus(st)}
                             style={{
-                              backgroundColor: isActive ? "#153E75" : "#FAF9F6",
+                              backgroundColor: isActive ? "#0F3D2E" : "#FAF9F6",
                               color: isActive ? "#FFFFFF" : "#1E242B",
                             }}
                             className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all min-h-[38px] border ${
                               isActive
-                                ? "border-[#0D274C] shadow-sm"
-                                : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+                                ? "border-[#0A291E] shadow-sm"
+                                : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
                             }`}
                           >
                             <span className="font-bold">
@@ -1464,7 +1344,7 @@ export default function AdminPage() {
                         value={ppdbSearchQuery}
                         onChange={(e) => setPpdbSearchQuery(e.target.value)}
                         placeholder="Cari nama, No. Reg, NISN..."
-                        className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
                   </div>
@@ -1472,7 +1352,7 @@ export default function AdminPage() {
                   {/* Data Table */}
                   <div className="bg-white rounded-lg border border-[#E5E2DC] overflow-x-auto shadow-sm">
                     <table className="min-w-full divide-y divide-[#E5E2DC] text-xs">
-                      <thead className="bg-[#FAF9F6] text-[#153E75] font-bold">
+                      <thead className="bg-[#FAF9F6] text-[#0F3D2E] font-bold">
                         <tr>
                           <th className="px-4 py-3 text-left">No. Registrasi</th>
                           <th className="px-4 py-3 text-left">Nama Calon Santri</th>
@@ -1493,7 +1373,7 @@ export default function AdminPage() {
                         ) : (
                           filteredPPDB.map((app) => (
                             <tr key={app.id} className="hover:bg-[#FAF9F6] transition-colors">
-                              <td className="px-4 py-3 font-mono font-semibold text-[#153E75]">
+                              <td className="px-4 py-3 font-mono font-semibold text-[#0F3D2E]">
                                 {app.registrationNumber}
                               </td>
                               <td className="px-4 py-3 font-bold">{app.fullName}</td>
@@ -1522,7 +1402,7 @@ export default function AdminPage() {
                                     setVerifStatus(app.status);
                                     setVerifNotes(app.adminNotes || "");
                                   }}
-                                  className="px-3 py-1 rounded bg-[#153E75] text-white text-[11px] font-semibold hover:bg-[#0D274C]"
+                                  className="px-3 py-1 rounded bg-[#0F3D2E] text-white text-[11px] font-semibold hover:bg-[#0A291E]"
                                 >
                                   Verifikasi Berkas
                                 </button>
@@ -1538,7 +1418,6 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* MANAJEMEN PESAN & KOTAK SARAN */}
           {activeTab === "feedback" && (
             <FeedbackManager
               currentUser={currentUser}
@@ -1551,7 +1430,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 3. POSTS MANAGEMENT (CRUD) */}
           {activeTab === "posts" && (
             <PostManager
               posts={postsList}
@@ -1564,12 +1442,11 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 4. SETTINGS VIEW (SUPER ADMIN ONLY) (PRD 4.3.A) */}
           {activeTab === "settings" && isSuper && siteSettings && (
             <div className="max-w-4xl bg-white p-6 sm:p-8 rounded-lg border border-[#E5E2DC] shadow-sm space-y-6">
               <div className="border-b border-[#E5E2DC] pb-4 flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-bold font-sans text-[#153E75]">
+                  <h3 className="text-lg font-bold font-sans text-[#0F3D2E]">
                     Pengaturan Tampilan &amp; Identitas Beranda
                   </h3>
                   <p className="text-xs text-[#55606D]">
@@ -1585,11 +1462,10 @@ export default function AdminPage() {
               )}
 
               <form onSubmit={handleSaveSettings} className="space-y-6">
-                {/* 1. Logo & Identitas Madrasah */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 border-b border-[#E5E2DC] pb-1">
-                    <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                    <Palette className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#85641F] dark:text-[#C5A059]">
                       1. Logo &amp; Identitas Madrasah
                     </h4>
                   </div>
@@ -1615,7 +1491,7 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => setSiteSettings({ ...siteSettings, logoUrl: "" })}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-white text-xs font-semibold text-[#153E75] transition-colors min-h-[36px]"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-white text-xs font-semibold text-[#0F3D2E] transition-colors min-h-[36px]"
                         >
                           <span>Gunakan Monogram Bawaan (IAS)</span>
                         </button>
@@ -1623,9 +1499,9 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => setSiteSettings({ ...siteSettings, logoUrl: "/images/logo-madrasah.svg" })}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#D4AF37]/50 bg-[#F3F1EC] hover:bg-[#FAF9F6] text-xs font-semibold text-[#153E75] transition-colors min-h-[36px]"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-[#C5A059]/50 bg-[#F3F1EC] hover:bg-[#FAF9F6] text-xs font-semibold text-[#0F3D2E] transition-colors min-h-[44px]"
                         >
-                          <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                          <Award className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                           <span>Gunakan Logo Resmi SVG MA Ihya&apos; As-Sunnah</span>
                         </button>
                       </div>
@@ -1639,7 +1515,7 @@ export default function AdminPage() {
                       
                       {/* Light preview */}
                       <div className="p-3 rounded bg-white border border-[#E5E2DC] flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-lg bg-white border border-[#D4AF37] flex items-center justify-center p-1 overflow-hidden relative shrink-0 shadow-xs">
+                        <div className="w-12 h-12 rounded-lg bg-white border border-[#C5A059] flex items-center justify-center p-1 overflow-hidden relative shrink-0 shadow-xs">
                           <Image
                             src={siteSettings.logoUrl || "/uploads/logo_ma_full.png"}
                             alt="Logo Preview"
@@ -1649,7 +1525,7 @@ export default function AdminPage() {
                           />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <span className="text-xs font-bold text-[#153E75] block truncate">
+                          <span className="text-xs font-bold text-[#0F3D2E] block truncate">
                             MA IHYA&apos; AS-SUNNAH
                           </span>
                           <span className="text-[10px] text-[#55606D] block">
@@ -1659,8 +1535,8 @@ export default function AdminPage() {
                       </div>
 
                       {/* Dark preview */}
-                      <div className="p-3 rounded bg-[#0D274C] border border-[#D4AF37]/40 flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-lg bg-white border border-[#D4AF37] flex items-center justify-center p-1 overflow-hidden relative shrink-0 shadow-xs">
+                      <div className="p-3 rounded bg-[#0A291E] border border-[#C5A059]/40 flex items-center gap-3">
+                        <div className="w-12 h-12 rounded-lg bg-white border border-[#C5A059] flex items-center justify-center p-1 overflow-hidden relative shrink-0 shadow-xs">
                           <Image
                             src={siteSettings.logoUrl || "/uploads/logo_ma_full.png"}
                             alt="Logo Preview"
@@ -1673,7 +1549,7 @@ export default function AdminPage() {
                           <span className="text-xs font-bold text-white block truncate">
                             MA IHYA&apos; AS-SUNNAH
                           </span>
-                          <span className="text-[10px] text-[#D4AF37] block">
+                          <span className="text-[10px] text-[#C5A059] block">
                             Tampilan Footer &amp; Gelap
                           </span>
                         </div>
@@ -1681,10 +1557,8 @@ export default function AdminPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* 2. Hero Section Teks Beranda */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37] border-b border-[#E5E2DC] pb-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A059] border-b border-[#E5E2DC] pb-1">
                     2. Teks Utama Banner Hero
                   </h4>
 
@@ -1698,7 +1572,7 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setSiteSettings({ ...siteSettings, eyebrowText: e.target.value })
                       }
-                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                     />
                   </div>
 
@@ -1712,7 +1586,7 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setSiteSettings({ ...siteSettings, heroHeadline: e.target.value })
                       }
-                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-bold"
+                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-bold"
                     />
                   </div>
 
@@ -1726,12 +1600,10 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setSiteSettings({ ...siteSettings, heroDescription: e.target.value })
                       }
-                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                     />
                   </div>
                 </div>
-
-                {/* 3. Hero Carousel / Slider Rotasi Gambar */}
                 <div className="pt-4 border-t border-[#E5E2DC]">
                   <HeroSliderManager
                     slides={
@@ -1824,7 +1696,7 @@ export default function AdminPage() {
 
                 {/* Kalam Mudir Settings */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37] border-b border-[#E5E2DC] pb-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A059] border-b border-[#E5E2DC] pb-1">
                     4. Kalam Mudir Madrasah
                   </h4>
 
@@ -1838,7 +1710,7 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setSiteSettings({ ...siteSettings, mudirQuote: e.target.value })
                       }
-                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] italic"
+                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] italic"
                     />
                   </div>
 
@@ -1853,7 +1725,7 @@ export default function AdminPage() {
                         onChange={(e) =>
                           setSiteSettings({ ...siteSettings, mudirName: e.target.value })
                         }
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
                     <div>
@@ -1866,7 +1738,7 @@ export default function AdminPage() {
                         onChange={(e) =>
                           setSiteSettings({ ...siteSettings, mudirTitle: e.target.value })
                         }
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
                   </div>
@@ -1887,7 +1759,7 @@ export default function AdminPage() {
 
                 {/* Contact Settings */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37] border-b border-[#E5E2DC] pb-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A059] border-b border-[#E5E2DC] pb-1">
                     5. Kontak &amp; Sekretariat Madrasah
                   </h4>
 
@@ -1906,7 +1778,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: Jl. Poros Singkut No. 04, Desa Bukit Tigo..."
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -1923,7 +1795,7 @@ export default function AdminPage() {
                             contact: { ...siteSettings.contact, whatsapp: e.target.value },
                           })
                         }
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-mono"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-mono"
                       />
                     </div>
 
@@ -1941,7 +1813,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="+62 743 21980"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-mono"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-mono"
                       />
                     </div>
 
@@ -1958,7 +1830,7 @@ export default function AdminPage() {
                             contact: { ...siteSettings.contact, email: e.target.value },
                           })
                         }
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -1976,24 +1848,21 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Senin - Sabtu: 07.30 - 15.30 WIB"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
                   </div>
                 </div>
-
-
-                {/* 6. Running Text di Bawah Navigasi */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5E2DC] pb-2">
                     <div className="flex items-center gap-2">
-                      <Volume2 className="w-4 h-4 text-[#D4AF37]" />
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                      <Volume2 className="w-4 h-4 text-[#C5A059]" />
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A059]">
                         6. Teks Berjalan di Bawah Navigasi (Running Text / Pengumuman)
                       </h4>
                     </div>
 
-                    <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-[#153E75]">
+                    <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-[#0F3D2E]">
                       <input
                         type="checkbox"
                         checked={siteSettings.runningText?.enabled ?? true}
@@ -2010,7 +1879,7 @@ export default function AdminPage() {
                             },
                           })
                         }
-                        className="w-4 h-4 rounded text-[#153E75] focus:ring-[#D4AF37]"
+                        className="w-4 h-4 rounded text-[#0F3D2E] focus:ring-[#C5A059]"
                       />
                       <span>Aktifkan Running Text</span>
                     </label>
@@ -2038,7 +1907,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Info Terkini / Pengumuman"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2061,7 +1930,7 @@ export default function AdminPage() {
                             },
                           })
                         }
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       >
                         <option value="slow">Lambat (45 detik per putaran)</option>
                         <option value="normal">Sedang / Standar (28 detik per putaran)</option>
@@ -2091,7 +1960,7 @@ export default function AdminPage() {
                         })
                       }
                       placeholder="Tuliskan teks pengumuman yang akan mengalir terus menerus di bawah bilah menu..."
-                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                     />
                     <p className="text-[11px] text-[#55606D] mt-1">
                       Teks ini akan mengalir horizontal tepat di bawah navigasi utama website. Pengunjung dapat menahan kursor di atas teks untuk menjeda putaran.
@@ -2099,12 +1968,12 @@ export default function AdminPage() {
                   </div>
 
                   {/* Pratinjau Teks Berjalan */}
-                  <div className="p-3 rounded-lg bg-[#0D274C] text-white border border-[#D4AF37]/40 space-y-1">
-                    <span className="text-[10px] text-[#D4AF37] font-bold block uppercase tracking-wider">
+                  <div className="p-3 rounded-lg bg-[#0A291E] text-white border border-[#C5A059]/40 space-y-1">
+                    <span className="text-[10px] text-[#C5A059] font-bold block uppercase tracking-wider">
                       Pratinjau Tampilan di Website:
                     </span>
                     <div className="flex items-center gap-2 overflow-hidden text-xs py-1">
-                      <span className="px-2 py-0.5 rounded bg-[#153E75] text-[#D4AF37] font-bold shrink-0 text-[10px] uppercase border border-[#D4AF37]/30">
+                      <span className="px-2 py-0.5 rounded bg-[#0F3D2E] text-[#C5A059] font-bold shrink-0 text-[10px] uppercase border border-[#C5A059]/30">
                         {siteSettings.runningText?.label || "Info Terkini"}
                       </span>
                       <span className="truncate text-[#FAF9F6] font-medium">
@@ -2113,12 +1982,10 @@ export default function AdminPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* 7. Pengaturan Tema & Warna Dominan Website */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
                   <div className="flex items-center gap-2 border-b border-[#E5E2DC] pb-2">
-                    <Palette className="w-4 h-4 text-[#D4AF37]" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                    <Palette className="w-4 h-4 text-[#C5A059]" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A059]">
                       7. Pengaturan Tema &amp; Warna Dominan Website
                     </h4>
                   </div>
@@ -2177,9 +2044,9 @@ export default function AdminPage() {
                         {
                           id: "custom",
                           name: "Warna Kustom (Bebas)",
-                          primary: siteSettings.theme?.primaryColor || "#153E75",
-                          primaryDark: siteSettings.theme?.primaryDarkColor || "#0D274C",
-                          accent: siteSettings.theme?.accentColor || "#D4AF37",
+                          primary: siteSettings.theme?.primaryColor || "#0F3D2E",
+                          primaryDark: siteSettings.theme?.primaryDarkColor || "#0A291E",
+                          accent: siteSettings.theme?.accentColor || "#C5A059",
                           desc: "Tentukan kode warna heksadesimal mandiri",
                         },
                       ].map((preset) => {
@@ -2195,9 +2062,9 @@ export default function AdminPage() {
                                   ...siteSettings,
                                   theme: {
                                     preset: "custom",
-                                    primaryColor: siteSettings.theme?.primaryColor || "#153E75",
-                                    primaryDarkColor: siteSettings.theme?.primaryDarkColor || "#0D274C",
-                                    accentColor: siteSettings.theme?.accentColor || "#D4AF37",
+                                    primaryColor: siteSettings.theme?.primaryColor || "#0F3D2E",
+                                    primaryDarkColor: siteSettings.theme?.primaryDarkColor || "#0A291E",
+                                    accentColor: siteSettings.theme?.accentColor || "#C5A059",
                                     defaultMode: siteSettings.theme?.defaultMode || "light",
                                   },
                                 });
@@ -2216,8 +2083,8 @@ export default function AdminPage() {
                             }}
                             className={`p-3 rounded-lg border text-left transition-all min-h-[44px] flex flex-col justify-between ${
                               isSelected
-                                ? "border-[#D4AF37] ring-2 ring-[#D4AF37] bg-[#FAF9F6] shadow-sm"
-                                : "border-[#E5E2DC] hover:border-[#D4AF37] bg-white"
+                                ? "border-[#C5A059] ring-2 ring-[#C5A059] bg-[#FAF9F6] shadow-sm"
+                                : "border-[#E5E2DC] hover:border-[#C5A059] bg-white"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2 mb-2">
@@ -2255,15 +2122,15 @@ export default function AdminPage() {
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
-                          value={siteSettings.theme?.primaryColor || "#153E75"}
+                          value={siteSettings.theme?.primaryColor || "#0F3D2E"}
                           onChange={(e) =>
                             setSiteSettings({
                               ...siteSettings,
                               theme: {
                                 ...(siteSettings.theme || {
                                   preset: "custom",
-                                  primaryDarkColor: "#0D274C",
-                                  accentColor: "#D4AF37",
+                                  primaryDarkColor: "#0A291E",
+                                  accentColor: "#C5A059",
                                   defaultMode: "light",
                                 }),
                                 preset: "custom",
@@ -2275,15 +2142,15 @@ export default function AdminPage() {
                         />
                         <input
                           type="text"
-                          value={siteSettings.theme?.primaryColor || "#153E75"}
+                          value={siteSettings.theme?.primaryColor || "#0F3D2E"}
                           onChange={(e) =>
                             setSiteSettings({
                               ...siteSettings,
                               theme: {
                                 ...(siteSettings.theme || {
                                   preset: "custom",
-                                  primaryDarkColor: "#0D274C",
-                                  accentColor: "#D4AF37",
+                                  primaryDarkColor: "#0A291E",
+                                  accentColor: "#C5A059",
                                   defaultMode: "light",
                                 }),
                                 preset: "custom",
@@ -2291,8 +2158,8 @@ export default function AdminPage() {
                               },
                             })
                           }
-                          placeholder="#153E75"
-                          className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-mono focus:outline-none focus:border-[#D4AF37]"
+                          placeholder="#0F3D2E"
+                          className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                         />
                       </div>
                       <span className="text-[10px] text-[#55606D] mt-0.5 block">
@@ -2307,15 +2174,15 @@ export default function AdminPage() {
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
-                          value={siteSettings.theme?.primaryDarkColor || "#0D274C"}
+                          value={siteSettings.theme?.primaryDarkColor || "#0A291E"}
                           onChange={(e) =>
                             setSiteSettings({
                               ...siteSettings,
                               theme: {
                                 ...(siteSettings.theme || {
                                   preset: "custom",
-                                  primaryColor: "#153E75",
-                                  accentColor: "#D4AF37",
+                                  primaryColor: "#0F3D2E",
+                                  accentColor: "#C5A059",
                                   defaultMode: "light",
                                 }),
                                 preset: "custom",
@@ -2327,15 +2194,15 @@ export default function AdminPage() {
                         />
                         <input
                           type="text"
-                          value={siteSettings.theme?.primaryDarkColor || "#0D274C"}
+                          value={siteSettings.theme?.primaryDarkColor || "#0A291E"}
                           onChange={(e) =>
                             setSiteSettings({
                               ...siteSettings,
                               theme: {
                                 ...(siteSettings.theme || {
                                   preset: "custom",
-                                  primaryColor: "#153E75",
-                                  accentColor: "#D4AF37",
+                                  primaryColor: "#0F3D2E",
+                                  accentColor: "#C5A059",
                                   defaultMode: "light",
                                 }),
                                 preset: "custom",
@@ -2343,8 +2210,8 @@ export default function AdminPage() {
                               },
                             })
                           }
-                          placeholder="#0D274C"
-                          className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-mono focus:outline-none focus:border-[#D4AF37]"
+                          placeholder="#0A291E"
+                          className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                         />
                       </div>
                       <span className="text-[10px] text-[#55606D] mt-0.5 block">
@@ -2359,15 +2226,15 @@ export default function AdminPage() {
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
-                          value={siteSettings.theme?.accentColor || "#D4AF37"}
+                          value={siteSettings.theme?.accentColor || "#C5A059"}
                           onChange={(e) =>
                             setSiteSettings({
                               ...siteSettings,
                               theme: {
                                 ...(siteSettings.theme || {
                                   preset: "custom",
-                                  primaryColor: "#153E75",
-                                  primaryDarkColor: "#0D274C",
+                                  primaryColor: "#0F3D2E",
+                                  primaryDarkColor: "#0A291E",
                                   defaultMode: "light",
                                 }),
                                 preset: "custom",
@@ -2379,15 +2246,15 @@ export default function AdminPage() {
                         />
                         <input
                           type="text"
-                          value={siteSettings.theme?.accentColor || "#D4AF37"}
+                          value={siteSettings.theme?.accentColor || "#C5A059"}
                           onChange={(e) =>
                             setSiteSettings({
                               ...siteSettings,
                               theme: {
                                 ...(siteSettings.theme || {
                                   preset: "custom",
-                                  primaryColor: "#153E75",
-                                  primaryDarkColor: "#0D274C",
+                                  primaryColor: "#0F3D2E",
+                                  primaryDarkColor: "#0A291E",
                                   defaultMode: "light",
                                 }),
                                 preset: "custom",
@@ -2395,8 +2262,8 @@ export default function AdminPage() {
                               },
                             })
                           }
-                          placeholder="#D4AF37"
-                          className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-mono focus:outline-none focus:border-[#D4AF37]"
+                          placeholder="#C5A059"
+                          className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                         />
                       </div>
                       <span className="text-[10px] text-[#55606D] mt-0.5 block">
@@ -2444,9 +2311,9 @@ export default function AdminPage() {
                                 theme: {
                                   ...(siteSettings.theme || {
                                     preset: "green",
-                                    primaryColor: "#153E75",
-                                    primaryDarkColor: "#0D274C",
-                                    accentColor: "#D4AF37",
+                                    primaryColor: "#0F3D2E",
+                                    primaryDarkColor: "#0A291E",
+                                    accentColor: "#C5A059",
                                   }),
                                   defaultMode: modeOption.id as "light" | "dark" | "system",
                                 },
@@ -2454,11 +2321,11 @@ export default function AdminPage() {
                             }
                             className={`p-3 rounded-lg border text-left transition-all min-h-[44px] flex items-start gap-3 ${
                               isModeSelected
-                                ? "border-[#D4AF37] ring-2 ring-[#D4AF37] bg-[#FAF9F6] shadow-sm"
-                                : "border-[#E5E2DC] hover:border-[#D4AF37] bg-white"
+                                ? "border-[#C5A059] ring-2 ring-[#C5A059] bg-[#FAF9F6] shadow-sm"
+                                : "border-[#E5E2DC] hover:border-[#C5A059] bg-white"
                             }`}
                           >
-                            <div className={`p-2 rounded mt-0.5 ${isModeSelected ? "bg-[#153E75] text-[#D4AF37]" : "bg-[#FAF9F6] text-[#55606D]"}`}>
+                            <div className={`p-2 rounded mt-0.5 ${isModeSelected ? "bg-[#0F3D2E] text-[#C5A059]" : "bg-[#FAF9F6] text-[#55606D]"}`}>
                               <IconComp className="w-4 h-4" />
                             </div>
                             <div>
@@ -2477,29 +2344,29 @@ export default function AdminPage() {
 
                   {/* Pratinjau Langsung Tema (Live Preview Box) */}
                   <div className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-3">
-                    <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
                       Pratinjau Komponen dengan Warna Pilihan:
                     </span>
                     <div className="flex flex-wrap items-center gap-3">
                       <div
                         className="px-4 py-2 rounded text-xs font-semibold text-white shadow-xs inline-flex items-center gap-2"
-                        style={{ backgroundColor: siteSettings.theme?.primaryColor || "#153E75" }}
+                        style={{ backgroundColor: siteSettings.theme?.primaryColor || "#0F3D2E" }}
                       >
                         <span>Tombol Utama</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" style={{ color: siteSettings.theme?.accentColor || "#D4AF37" }} />
+                        <ArrowUpRight className="w-3.5 h-3.5" style={{ color: siteSettings.theme?.accentColor || "#C5A059" }} />
                       </div>
                       <div
                         className="px-4 py-2 rounded text-xs font-semibold text-white shadow-xs inline-flex items-center gap-2"
-                        style={{ backgroundColor: siteSettings.theme?.primaryDarkColor || "#0D274C" }}
+                        style={{ backgroundColor: siteSettings.theme?.primaryDarkColor || "#0A291E" }}
                       >
                         <span>Hover / Running Text</span>
                       </div>
                       <div
                         className="px-3 py-1 rounded text-xs font-bold uppercase tracking-wider border shadow-2xs"
                         style={{
-                          backgroundColor: `${siteSettings.theme?.accentColor || "#D4AF37"}1A`,
-                          borderColor: siteSettings.theme?.accentColor || "#D4AF37",
-                          color: siteSettings.theme?.primaryColor || "#153E75",
+                          backgroundColor: `${siteSettings.theme?.accentColor || "#C5A059"}1A`,
+                          borderColor: siteSettings.theme?.accentColor || "#C5A059",
+                          color: siteSettings.theme?.primaryColor || "#0F3D2E",
                         }}
                       >
                         Badge Aksen
@@ -2507,13 +2374,11 @@ export default function AdminPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* 8. Pengaturan Pop-up Dialog Pengunjung (PPDB / Berita Terkini) */}
                 <div className="space-y-4 pt-4 border-t border-[#E5E2DC]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
                     <div className="flex items-center gap-2">
-                      <Bell className="w-4 h-4 text-[#D4AF37]" />
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+                      <Bell className="w-4 h-4 text-[#C5A059]" />
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#C5A059]">
                         8. Pengaturan Pop-up Dialog Pengunjung (PPDB / Berita Terkini)
                       </h4>
                     </div>
@@ -2522,9 +2387,9 @@ export default function AdminPage() {
                       <button
                         type="button"
                         onClick={() => setPreviewPopupOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#D4AF37] text-[#153E75] text-[11px] font-bold hover:bg-[#F3F1EC] transition-colors shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF9F6] border border-[#C5A059] text-[#0F3D2E] text-[11px] font-bold hover:bg-[#F3F1EC] transition-colors shadow-2xs"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        <Eye className="w-3.5 h-3.5 text-[#C5A059]" />
                         <span>Uji Pratinjau Pop-up</span>
                       </button>
 
@@ -2554,7 +2419,7 @@ export default function AdminPage() {
                           }
                           className="sr-only peer"
                         />
-                        <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600 relative"></div>
+                        <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600 relative"></div>
                         <span className={`text-xs font-bold ${siteSettings.popupBanner?.enabled ? "text-emerald-700" : "text-gray-500"}`}>
                           {siteSettings.popupBanner?.enabled ? "AKTIF" : "NONAKTIF"}
                         </span>
@@ -2593,9 +2458,10 @@ export default function AdminPage() {
                             },
                           })
                         }
-                        className="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors min-h-[44px]"
                       >
-                        🎓 Preset PPDB Online
+                        <GraduationCap className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                        <span>Preset PPDB Online</span>
                       </button>
 
                       <button
@@ -2619,9 +2485,10 @@ export default function AdminPage() {
                             },
                           })
                         }
-                        className="px-3 py-1.5 rounded bg-blue-50 border border-blue-300 text-blue-800 text-xs font-semibold hover:bg-blue-100 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-blue-50 border border-blue-300 text-blue-800 text-xs font-semibold hover:bg-blue-100 transition-colors min-h-[44px]"
                       >
-                        📰 Preset Warta &amp; Berita
+                        <Newspaper className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
+                        <span>Preset Warta &amp; Berita</span>
                       </button>
 
                       <button
@@ -2677,7 +2544,7 @@ export default function AdminPage() {
                             },
                           })
                         }
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       >
                         <option value="ppdb">Penerimaan Santri Baru (PPDB)</option>
                         <option value="berita">Warta &amp; Berita Terkini</option>
@@ -2710,7 +2577,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: PENERIMAAN SANTRI BARU TA 2026/2027"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2739,7 +2606,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: Pendaftaran Santri Baru (PPDB) Resmi Dibuka!"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2768,7 +2635,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: Gelombang 1 Dibuka Hingga 30 April"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2797,7 +2664,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Tuliskan isi pengumuman atau ajakan lengkap di sini..."
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2854,7 +2721,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: Daftar PPDB Online Sekarang"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2883,7 +2750,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: /ppdb atau /berita atau #ppdb"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2912,7 +2779,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: Konsultasi via WhatsApp"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2941,7 +2808,7 @@ export default function AdminPage() {
                           })
                         }
                         placeholder="Contoh: https://wa.me/6285384780910"
-                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -2967,7 +2834,7 @@ export default function AdminPage() {
                               },
                             })
                           }
-                          className="w-4 h-4 rounded border-[#E5E2DC] text-[#153E75] focus:ring-[#D4AF37]"
+                          className="w-4 h-4 rounded border-[#E5E2DC] text-[#0F3D2E] focus:ring-[#C5A059]"
                         />
                         <span className="text-xs font-medium text-[#1E242B]">
                           Hanya tampilkan 1 kali per sesi kunjungan browser (disarankan agar pengunjung tidak terganggu)
@@ -2976,15 +2843,13 @@ export default function AdminPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* 9. Pengaturan Peta Lokasi & Navigasi Kampus (Google Maps / OpenStreetMap) */}
-                <div className="p-4 rounded-xl border border-blue-200 bg-blue-50/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="p-4 rounded-xl border border-[#C5A059]/40 bg-[#FAF9F6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="p-2.5 bg-[#153E75] text-[#D4AF37] rounded-lg">
+                    <div className="p-2.5 bg-[#0F3D2E] text-[#C5A059] rounded-lg">
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-[#153E75]">
+                      <h4 className="text-sm font-bold text-[#0F3D2E]">
                         Pengaturan Peta &amp; Lokasi Kampus Telah Dipindahkan
                       </h4>
                       <p className="text-xs text-[#1E242B]/80 mt-0.5">
@@ -2995,9 +2860,9 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => switchTab("maps")}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] transition-colors whitespace-nowrap shadow-xs"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] transition-colors whitespace-nowrap shadow-xs"
                   >
-                    <MapPin className="w-4 h-4 text-[#D4AF37]" />
+                    <MapPin className="w-4 h-4 text-[#C5A059]" />
                     <span>Buka Menu Peta &amp; Lokasi</span>
                   </button>
                 </div>
@@ -3006,12 +2871,12 @@ export default function AdminPage() {
                   <button
                     type="submit"
                     disabled={settingsSaving}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C]"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E]"
                   >
                     {settingsSaving ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />
                     ) : (
-                      <Save className="w-4 h-4 text-[#D4AF37]" />
+                      <Save className="w-4 h-4 text-[#C5A059]" />
                     )}
                     <span>Simpan Seluruh Pengaturan</span>
                   </button>
@@ -3020,47 +2885,44 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 5. AUDIT LOGS (SUPER ADMIN ONLY) */}
           {activeTab === "logs" && isSuper && (
             <div className="space-y-4">
               <div className="bg-white rounded-lg border border-[#E5E2DC] p-6 shadow-sm space-y-4">
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
-                  Riwayat Audit Aktivitas Admin
-                </h3>
-                <div className="divide-y divide-[#E5E2DC]">
-                  <div className="py-3 text-xs space-y-1">
-                    <div className="flex justify-between text-[#55606D]">
-                      <span className="font-bold text-[#153E75]">Wahyudin Hafiz, S.Pd (Super Admin)</span>
-                      <span>14 Nov 2026, 10:15 WIB</span>
-                    </div>
-                    <p className="font-medium text-[#1E242B]">Aksi: Pembaruan Pengaturan Situs</p>
-                    <p className="text-[11px] text-[#55606D]">Target: Hero Headline &amp; Identitas Madrasah</p>
-                  </div>
-
-                  <div className="py-3 text-xs space-y-1">
-                    <div className="flex justify-between text-[#55606D]">
-                      <span className="font-bold text-[#153E75]">Siti Aminah, S.Pd. (Admin)</span>
-                      <span>13 Nov 2026, 15:30 WIB</span>
-                    </div>
-                    <p className="font-medium text-[#1E242B]">Aksi: Verifikasi Berkas PPDB-2026-0147</p>
-                    <p className="text-[11px] text-[#55606D]">Target: Aisyah Humaira Putri (Status Verified)</p>
-                  </div>
-
-                  <div className="py-3 text-xs space-y-1">
-                    <div className="flex justify-between text-[#55606D]">
-                      <span className="font-bold text-[#153E75]">Siti Aminah, S.Pd. (Admin)</span>
-                      <span>12 Nov 2026, 09:20 WIB</span>
-                    </div>
-                    <p className="font-medium text-[#1E242B]">Aksi: Publikasi Warta Baru</p>
-                    <p className="text-[11px] text-[#55606D]">Target: Prestasi Beasiswa Madinah</p>
-                  </div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#E5E2DC] pb-3">
+                  <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
+                    Riwayat Audit Aktivitas Admin
+                  </h3>
+                  <span className="text-xs font-semibold text-[#55606D]">
+                    {logsList.length} entri tercatat
+                  </span>
                 </div>
-
+                {logsList.length === 0 ? (
+                  <p className="text-xs text-[#55606D] py-6 text-center">
+                    Belum ada log aktivitas tersimpan di database.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#E5E2DC]">
+                    {logsList.slice(0, 50).map((log) => (
+                      <div key={log.id} className="py-3 text-xs space-y-1">
+                        <div className="flex flex-wrap justify-between gap-2 text-[#55606D]">
+                          <span className="font-bold text-[#0F3D2E]">
+                            {log.userName} ({log.userRole === "super_admin" ? "Super Admin" : "Admin"})
+                          </span>
+                          <span>{log.timestamp}</span>
+                        </div>
+                        <p className="font-medium text-[#1E242B]">Aksi: {log.action}</p>
+                        <p className="text-[11px] text-[#55606D]">
+                          Target: {log.target}
+                          {log.details ? ` (${log.details})` : ""}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}
 
-          {/* 6. KELOLA FASILITAS */}
           {activeTab === "facilities" && (
             <FacilityManager
               currentUser={currentUser}
@@ -3074,7 +2936,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* KELOLA MITRA KERJASAMA */}
           {activeTab === "partners" && (
             <PartnerManager
               currentUser={currentUser}
@@ -3087,7 +2948,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 7. KELOLA GURU & GTK */}
           {activeTab === "staff" && (
             <StaffManager
               currentUser={currentUser}
@@ -3100,7 +2960,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 8. KELOLA DATA SANTRI & STATISTIK */}
           {activeTab === "students" && studentStats && (
             <StudentStatsManager
               currentUser={currentUser}
@@ -3113,7 +2972,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 9. KELOLA PRESTASI & ALUMNI */}
           {activeTab === "alumni" && (
             <AlumniManager
               currentUser={currentUser}
@@ -3126,7 +2984,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 10. KELOLA JADWAL 24 JAM */}
           {activeTab === "schedules" && (
             <ScheduleManager
               currentUser={currentUser}
@@ -3139,7 +2996,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 11. KELOLA KALENDER AKADEMIK & AGENDA */}
           {activeTab === "calendar" && siteSettings && (
             <CalendarManager
               currentUser={currentUser}
@@ -3153,7 +3009,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 12. KELOLA EKSTRAKURIKULER */}
           {activeTab === "extracurriculars" && (
             <ExtracurricularManager
               currentUser={currentUser}
@@ -3166,7 +3021,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 12. KELOLA GALERI FOTO */}
           {activeTab === "gallery" && (
             <GalleryManager
               currentUser={currentUser}
@@ -3179,7 +3033,6 @@ export default function AdminPage() {
             />
           )}
 
-          {/* 13. KELOLA PETA & LOKASI KAMPUS (DEDICATED MENU) */}
           {activeTab === "maps" && currentUser && siteSettings && (
             <MapsManager
               currentUser={currentUser}
@@ -3195,7 +3048,6 @@ export default function AdminPage() {
         </div>
       </main>
 
-      {/* SLIDE-OVER VERIFIKASI BERKAS PPDB (PRD 4.3.B) */}
       {selectedApp && (
         <div
           role="dialog"
@@ -3205,10 +3057,10 @@ export default function AdminPage() {
           <div className="bg-white w-full max-w-lg h-full p-6 overflow-y-auto space-y-6 shadow-2xl border-l border-[#E5E2DC] animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between pb-4 border-b border-[#E5E2DC]">
               <div>
-                <span className="text-xs font-mono font-bold text-[#D4AF37]">
+                <span className="text-xs font-mono font-bold text-[#C5A059]">
                   {selectedApp.registrationNumber}
                 </span>
-                <h3 className="text-lg font-bold font-sans text-[#153E75]">
+                <h3 className="text-lg font-bold font-sans text-[#0F3D2E]">
                   Verifikasi Berkas Santri
                 </h3>
               </div>
@@ -3220,7 +3072,6 @@ export default function AdminPage() {
               </button>
             </div>
 
-            {/* Detail Data Santri */}
             <div className="space-y-3 text-xs">
               <div className="bg-[#FAF9F6] p-3 rounded border border-[#E5E2DC]">
                 <span className="text-[#55606D] block">Nama Lengkap:</span>
@@ -3245,7 +3096,7 @@ export default function AdminPage() {
 
               <div className="bg-[#FAF9F6] p-3 rounded border border-[#E5E2DC]">
                 <span className="text-[#55606D] block">Pilihan Program:</span>
-                <span className="font-bold text-[#153E75]">{selectedApp.programChoice}</span>
+                <span className="font-bold text-[#0F3D2E]">{selectedApp.programChoice}</span>
               </div>
 
               <div className="bg-[#FAF9F6] p-3 rounded border border-[#E5E2DC] space-y-1">
@@ -3257,7 +3108,7 @@ export default function AdminPage() {
                   href={`https://wa.me/${selectedApp.parentPhone.replace(/[^0-9]/g, "")}?text=Assalamu%27alaikum%2C%20kami%20dari%20Panitia%20PPDB%20MA%20Ihya%27%20As-Sunnah%20Singkut%20mengenai%20pendaftaran%20${selectedApp.registrationNumber}.`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#153E75] hover:text-[#D4AF37] font-bold pt-1"
+                  className="inline-flex items-center gap-1.5 text-[#0F3D2E] hover:text-[#C5A059] font-bold pt-1"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Kirim Pesan WhatsApp ke Orang Tua</span>
@@ -3267,7 +3118,7 @@ export default function AdminPage() {
 
             {/* Berkas Lampiran & Data Tambahan Formulir (Google Form Dynamic Answers) */}
             <div className="space-y-3 text-xs">
-              <span className="font-bold text-[#153E75] block uppercase tracking-wider text-[11px]">
+              <span className="font-bold text-[#0F3D2E] block uppercase tracking-wider text-[11px]">
                 Berkas Lampiran &amp; Jawaban Kuesioner Formulir:
               </span>
 
@@ -3289,7 +3140,7 @@ export default function AdminPage() {
                       return (
                         <div
                           key={key}
-                          className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-2 hover:border-[#D4AF37] transition-all"
+                          className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-2 hover:border-[#C5A059] transition-all"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
@@ -3306,7 +3157,7 @@ export default function AdminPage() {
                           </div>
 
                           {!isPdf && fileUrl && fileUrl !== "#" && (
-                            <div className="relative aspect-video w-full max-w-[200px] rounded-lg overflow-hidden border border-[#E5E2DC] bg-[#0D274C]">
+                            <div className="relative aspect-video w-full max-w-[200px] rounded-lg overflow-hidden border border-[#E5E2DC] bg-[#0A291E]">
                               <Image
                                 src={fileUrl}
                                 alt={fieldLabel}
@@ -3322,9 +3173,9 @@ export default function AdminPage() {
                               href={fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#153E75] text-white text-[11px] font-bold hover:bg-[#0D274C] transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F3D2E] text-white text-[11px] font-bold hover:bg-[#0A291E] transition-colors"
                             >
-                              <ExternalLink className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              <ExternalLink className="w-3.5 h-3.5 text-[#C5A059]" />
                               <span>Buka / Unduh Berkas {isPdf ? "PDF" : "Gambar"}</span>
                             </a>
                           </div>
@@ -3341,7 +3192,7 @@ export default function AdminPage() {
                         className="p-2.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] flex items-center justify-between gap-3"
                       >
                         <span className="text-[#55606D] font-medium text-[11px]">{fieldLabel}:</span>
-                        <span className="font-bold text-[#153E75] text-right">{displayVal}</span>
+                        <span className="font-bold text-[#0F3D2E] text-right">{displayVal}</span>
                       </div>
                     );
                   })}
@@ -3366,7 +3217,7 @@ export default function AdminPage() {
 
             {/* Form Keputusan Verifikasi */}
             <div className="pt-4 border-t border-[#E5E2DC] space-y-4">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-[#153E75]">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#0F3D2E]">
                 Keputusan Status Verifikasi:
               </h4>
 
@@ -3377,7 +3228,7 @@ export default function AdminPage() {
                 <select
                   value={verifStatus}
                   onChange={(e) => setVerifStatus(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-semibold"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-semibold"
                 >
                   <option value="pending">Menunggu Verifikasi (Pending)</option>
                   <option value="verified">Terverifikasi Lengkap (Verified)</option>
@@ -3395,7 +3246,7 @@ export default function AdminPage() {
                   value={verifNotes}
                   onChange={(e) => setVerifNotes(e.target.value)}
                   placeholder="Contoh: Berkas telah lengkap dan sah..."
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
@@ -3404,9 +3255,9 @@ export default function AdminPage() {
                   type="button"
                   disabled={verifSaving}
                   onClick={handleSaveVerification}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C]"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E]"
                 >
-                  {verifSaving && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D4AF37]" />}
+                  {verifSaving && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C5A059]" />}
                   <span>Simpan Status Verifikasi</span>
                 </button>
                 <button

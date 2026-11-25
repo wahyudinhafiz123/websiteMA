@@ -11,7 +11,7 @@ import {
   Eye,
   CheckCircle2,
   Film,
-  Sparkles,
+  Award,
   Calendar,
   User,
   X,
@@ -39,12 +39,10 @@ export default function PostManager({
 }: PostManagerProps) {
   const isSuper = currentUser.role === "super_admin";
 
-  // Filter & Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
   const [selectedStatus, setSelectedStatus] = useState("Semua");
 
-  // Modal States
   const [editingPost, setEditingPost] = useState<Partial<Post> | null>(null);
   const [previewPost, setPreviewPost] = useState<Post | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -59,7 +57,6 @@ export default function PostManager({
     "Kajian & Artikel",
   ];
 
-  // Statistics
   const stats = useMemo(() => {
     const total = posts.length;
     const published = posts.filter((p) => p.status === "published").length;
@@ -68,18 +65,14 @@ export default function PostManager({
     return { total, published, draft, featured };
   }, [posts]);
 
-  // Filtered Posts
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
-      // Category filter
       if (selectedCategory !== "Semua" && post.category !== selectedCategory) {
         return false;
       }
-      // Status filter
       if (selectedStatus !== "Semua" && post.status !== selectedStatus) {
         return false;
       }
-      // Search query
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const matchesTitle = post.title.toLowerCase().includes(query);
@@ -94,7 +87,6 @@ export default function PostManager({
     });
   }, [posts, selectedCategory, selectedStatus, searchQuery]);
 
-  // Open Create Modal
   const handleOpenCreate = () => {
     setEditingPost({
       title: "",
@@ -109,8 +101,6 @@ export default function PostManager({
       videoUrl: "",
     });
   };
-
-  // Save Post Handler (Create or Update)
   const handleSavePost = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingPost || !currentUser) return;
@@ -148,8 +138,6 @@ export default function PostManager({
       setIsSaving(false);
     }
   };
-
-  // Quick Status Toggle (Published <-> Draft)
   const handleToggleStatus = async (post: Post) => {
     const newStatus = post.status === "published" ? "draft" : "published";
     setStatusTogglingId(post.id);
@@ -183,8 +171,6 @@ export default function PostManager({
       setStatusTogglingId(null);
     }
   };
-
-  // Delete Post (Super Admin Only)
   const handleDeletePost = async (post: Post) => {
     if (!isSuper) {
       alert("Hanya Super Admin yang berhak menghapus warta permanen.");
@@ -223,43 +209,39 @@ export default function PostManager({
 
   return (
     <div className="space-y-6">
-      {/* SECTION TOP HEADER & PRIMARY ACTION */}
       <div className="bg-white p-5 sm:p-6 rounded-xl border border-[#E5E2DC] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
             <FileText className="w-3.5 h-3.5" />
             <span>Portal Publikasi &amp; Berita Madrasah</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#153E75]">
+          <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#0F3D2E]">
             Kelola Warta, Prestasi &amp; Pengumuman
           </h2>
           <p className="text-xs text-[#55606D] max-w-2xl">
             Tambah, perbarui, dan atur publikasi warta berita madrasah. Artikel yang berstatus &quot;Published&quot; akan otomatis langsung tayang dan dapat dibaca pengunjung di beranda website.
           </p>
         </div>
-
-        {/* Big Prominent Action Button */}
         <div className="shrink-0 flex items-center gap-3">
           <button
             type="button"
             onClick={handleOpenCreate}
-            style={{ backgroundColor: "#153E75", color: "#FFFFFF" }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#0D274C] text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-90 transition-all min-h-[44px] cursor-pointer"
+            style={{ backgroundColor: "#0F3D2E", color: "#FFFFFF" }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#0A291E] text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-90 transition-all min-h-[44px] cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37] shrink-0" />
+            <Plus className="w-4 h-4 text-[#C5A059] shrink-0" />
             <span className="text-white font-bold">Tulis Warta / Berita Baru</span>
           </button>
         </div>
       </div>
 
-      {/* STATS TILES */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#55606D] font-medium">Total Warta</span>
-            <FileText className="w-4 h-4 text-[#153E75]" />
+            <FileText className="w-4 h-4 text-[#0F3D2E]" />
           </div>
-          <span className="text-2xl font-bold font-sans text-[#153E75] block mt-1">
+          <span className="text-2xl font-bold font-sans text-[#0F3D2E] block mt-1">
             {stats.total}
           </span>
           <span className="text-[11px] text-[#55606D]">Semua artikel di database</span>
@@ -290,19 +272,17 @@ export default function PostManager({
         <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#55606D] font-medium">Headline Utama</span>
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+            <Award className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
           </div>
-          <span className="text-2xl font-bold font-sans text-[#D4AF37] block mt-1">
+          <span className="text-2xl font-bold font-sans text-[#85641F] dark:text-[#C5A059] block mt-1">
             {stats.featured}
           </span>
           <span className="text-[11px] text-[#55606D]">Kartu hero warta beranda</span>
         </div>
       </div>
 
-      {/* FILTER & SEARCH TOOLBAR */}
       <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          {/* Category Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat;
@@ -312,13 +292,13 @@ export default function PostManager({
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   style={{
-                    backgroundColor: isActive ? "#153E75" : "#FAF9F6",
+                    backgroundColor: isActive ? "#0F3D2E" : "#FAF9F6",
                     color: isActive ? "#FFFFFF" : "#1E242B",
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-all min-h-[38px] border ${
                     isActive
-                      ? "border-[#0D274C] shadow-sm"
-                      : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+                      ? "border-[#0A291E] shadow-sm"
+                      : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
                   }`}
                 >
                   <span className="font-bold">{cat}</span>
@@ -327,13 +307,12 @@ export default function PostManager({
             })}
           </div>
 
-          {/* Status Filter */}
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs text-[#55606D] font-semibold">Status:</span>
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#153E75] focus:outline-none focus:border-[#D4AF37] min-h-[38px]"
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#0F3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] min-h-[38px]"
             >
               <option value="Semua">Semua Status</option>
               <option value="published">Hanya Tayang (Published)</option>
@@ -342,7 +321,6 @@ export default function PostManager({
           </div>
         </div>
 
-        {/* Search Bar */}
         <div className="relative">
           <Search className="w-4 h-4 text-[#55606D] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -350,13 +328,13 @@ export default function PostManager({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul berita, nama penulis, isi warta..."
-            className="w-full pl-9 pr-24 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] min-h-[42px]"
+            className="w-full pl-9 pr-24 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] min-h-[42px]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#55606D] hover:text-[#153E75] font-semibold"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#55606D] hover:text-[#0F3D2E] font-semibold"
             >
               Hapus
             </button>
@@ -364,12 +342,11 @@ export default function PostManager({
         </div>
       </div>
 
-      {/* TABLE / LIST OF POSTS */}
       <div className="bg-white rounded-xl border border-[#E5E2DC] overflow-hidden shadow-xs">
         {filteredPosts.length === 0 ? (
           <div className="p-12 text-center space-y-3">
-            <FileText className="w-12 h-12 text-[#D4AF37] mx-auto opacity-70" />
-            <h3 className="text-base font-bold text-[#153E75] font-sans">
+            <FileText className="w-12 h-12 text-[#85641F] dark:text-[#C5A059] mx-auto opacity-70" />
+            <h3 className="text-base font-bold text-[#0F3D2E] font-sans">
               Belum Ada Warta yang Sesuai
             </h3>
             <p className="text-xs text-[#55606D] max-w-sm mx-auto">
@@ -378,16 +355,16 @@ export default function PostManager({
             <button
               type="button"
               onClick={handleOpenCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#153E75] !text-white text-xs font-bold min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F3D2E] !text-white text-xs font-bold min-h-[44px]"
             >
-              <Plus className="w-4 h-4 text-[#D4AF37]" />
+              <Plus className="w-4 h-4 text-[#C5A059]" />
               <span className="!text-white font-bold">Tulis Warta Sekarang</span>
             </button>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[#E5E2DC] text-xs">
-              <thead className="bg-[#FAF9F6] text-[#153E75] font-bold">
+              <thead className="bg-[#FAF9F6] text-[#0F3D2E] font-bold">
                 <tr>
                   <th className="px-4 py-3.5 text-left w-16">Foto</th>
                   <th className="px-4 py-3.5 text-left">Judul Warta &amp; Ringkasan</th>
@@ -405,9 +382,8 @@ export default function PostManager({
 
                   return (
                     <tr key={post.id} className="hover:bg-[#FAF9F6]/80 transition-colors">
-                      {/* Thumbnail */}
                       <td className="px-4 py-3">
-                        <div className="w-16 h-12 rounded-lg bg-[#0D274C] relative overflow-hidden border border-[#E5E2DC] shrink-0">
+                        <div className="w-16 h-12 rounded-lg bg-[#0A291E] relative overflow-hidden border border-[#E5E2DC] shrink-0">
                           {post.thumbnailUrl ? (
                             <Image
                               src={post.thumbnailUrl}
@@ -423,22 +399,21 @@ export default function PostManager({
                           )}
                           {isVideo && (
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                              <Film className="w-4 h-4 text-[#D4AF37]" />
+                              <Film className="w-4 h-4 text-[#C5A059]" />
                             </div>
                           )}
                         </div>
                       </td>
 
-                      {/* Judul & Excerpt */}
                       <td className="px-4 py-3 max-w-md">
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             {isFeatured && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#D4AF37] text-[#0D274C] uppercase">
+                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#C5A059] text-[#0A291E] uppercase">
                                 Headline Utama
                               </span>
                             )}
-                            <h4 className="font-bold text-[#153E75] text-xs line-clamp-1 hover:text-[#D4AF37] transition-colors cursor-pointer"
+                            <h4 className="font-bold text-[#0F3D2E] text-xs line-clamp-1 hover:text-[#85641F] dark:hover:text-[#C5A059] transition-colors cursor-pointer"
                               onClick={() => setPreviewPost(post)}
                             >
                               {post.title}
@@ -450,14 +425,12 @@ export default function PostManager({
                         </div>
                       </td>
 
-                      {/* Kategori */}
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className="px-2.5 py-1 rounded-md bg-[#F3F1EC] text-[#153E75] font-bold text-[10px] border border-[#E5E2DC]">
+                        <span className="px-2.5 py-1 rounded-md bg-[#F3F1EC] text-[#0F3D2E] font-bold text-[10px] border border-[#E5E2DC]">
                           {post.category}
                         </span>
                       </td>
 
-                      {/* Penulis & Tanggal */}
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-1 text-[#1E242B] font-semibold">
@@ -465,13 +438,11 @@ export default function PostManager({
                             <span>{post.author}</span>
                           </div>
                           <div className="flex items-center gap-1 text-[11px] text-[#55606D]">
-                            <Calendar className="w-3 h-3 text-[#D4AF37]" />
+                            <Calendar className="w-3 h-3 text-[#C5A059]" />
                             <span>{post.publishedAt}</span>
                           </div>
                         </div>
                       </td>
-
-                      {/* Status with Quick Toggle */}
                       <td className="px-4 py-3 whitespace-nowrap">
                         <button
                           type="button"
@@ -495,12 +466,11 @@ export default function PostManager({
                         </button>
                       </td>
 
-                      {/* Actions */}
                       <td className="px-4 py-3 text-right whitespace-nowrap space-x-1">
                         <button
                           type="button"
                           onClick={() => setPreviewPost(post)}
-                          className="p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#55606D] hover:text-[#153E75] hover:bg-white transition-colors"
+                          className="p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#55606D] hover:text-[#0F3D2E] hover:bg-white transition-colors"
                           title="Pratinjau Tampilan Warta"
                         >
                           <Eye className="w-4 h-4" />
@@ -509,7 +479,7 @@ export default function PostManager({
                         <button
                           type="button"
                           onClick={() => setEditingPost(post)}
-                          className="p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#153E75] hover:bg-[#153E75] hover:text-white transition-colors"
+                          className="p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#0F3D2E] hover:bg-[#0F3D2E] hover:text-white transition-colors"
                           title="Edit Artikel Warta"
                         >
                           <Edit className="w-4 h-4" />
@@ -540,9 +510,6 @@ export default function PostManager({
         )}
       </div>
 
-      {/* ========================================================================= */}
-      {/* MODAL: ADD / EDIT POST (DENGAN FORM LENGKAP & LANGSUNG TERSIMPAN KE DB) */}
-      {/* ========================================================================= */}
       {editingPost && (
         <div
           role="dialog"
@@ -550,14 +517,13 @@ export default function PostManager({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto"
         >
           <div className="bg-white rounded-2xl border border-[#E5E2DC] max-w-3xl w-full p-5 sm:p-7 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
               <div className="space-y-0.5">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D4AF37] uppercase">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#85641F] dark:text-[#C5A059] uppercase">
                   <FileText className="w-3.5 h-3.5" />
                   <span>Editor Publikasi Warta</span>
                 </div>
-                <h3 className="text-lg font-bold font-sans text-[#153E75]">
+                <h3 className="text-lg font-bold font-sans text-[#0F3D2E]">
                   {editingPost.id ? "Edit Artikel Warta" : "Tulis Warta / Berita Baru"}
                 </h3>
               </div>
@@ -570,10 +536,7 @@ export default function PostManager({
                 <X className="w-5 h-5" />
               </button>
             </div>
-
-            {/* Modal Form */}
             <form onSubmit={handleSavePost} className="space-y-4 text-xs">
-              {/* Judul Warta */}
               <div>
                 <label className="block font-bold text-[#1E242B] mb-1">
                   Judul Warta / Berita *
@@ -584,11 +547,9 @@ export default function PostManager({
                   value={editingPost.title || ""}
                   onChange={(e) => setEditingPost({ ...editingPost, title: e.target.value })}
                   placeholder="Contoh: Santri MA Ihya' As-Sunnah Raih Juara 1 KSM Tingkat Kabupaten"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] text-sm font-semibold"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] text-sm font-semibold"
                 />
               </div>
-
-              {/* Kategori, Penulis, Status */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block font-bold text-[#1E242B] mb-1">
@@ -602,7 +563,7 @@ export default function PostManager({
                         category: e.target.value as any,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-medium"
+                    className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-medium"
                   >
                     <option value="Berita">Berita</option>
                     <option value="Prestasi Santri">Prestasi Santri</option>
@@ -621,7 +582,7 @@ export default function PostManager({
                     value={editingPost.author || ""}
                     onChange={(e) => setEditingPost({ ...editingPost, author: e.target.value })}
                     placeholder="Nama penulis..."
-                    className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                   />
                 </div>
 
@@ -637,18 +598,16 @@ export default function PostManager({
                         status: e.target.value as any,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-semibold"
+                    className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-semibold"
                   >
                     <option value="published">Tayang Langsung (Published)</option>
                     <option value="draft">Simpan Konsep (Draft)</option>
                   </select>
                 </div>
               </div>
-
-              {/* Headline / Featured Option */}
               <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <span className="font-bold text-[#153E75] block">
+                  <span className="font-bold text-[#0F3D2E] block">
                     Jadikan Berita Utama (Featured Headline)
                   </span>
                   <p className="text-[11px] text-[#55606D]">
@@ -659,11 +618,9 @@ export default function PostManager({
                   type="checkbox"
                   checked={!!editingPost.isFeatured}
                   onChange={(e) => setEditingPost({ ...editingPost, isFeatured: e.target.checked })}
-                  className="w-4 h-4 text-[#153E75] rounded accent-[#153E75] cursor-pointer"
+                  className="w-4 h-4 text-[#0F3D2E] rounded accent-[#0F3D2E] cursor-pointer"
                 />
               </div>
-
-              {/* Pilihan Tipe Media: Foto atau Video */}
               <div className="space-y-2 pt-2 border-t border-[#E5E2DC]">
                 <label className="block font-bold text-[#1E242B]">
                   Format Media Utama:
@@ -675,7 +632,7 @@ export default function PostManager({
                       name="mediaType"
                       checked={editingPost.mediaType !== "video"}
                       onChange={() => setEditingPost({ ...editingPost, mediaType: "image" })}
-                      className="accent-[#153E75]"
+                      className="accent-[#0F3D2E]"
                     />
                     <span>Foto / Gambar Utama</span>
                   </label>
@@ -686,7 +643,7 @@ export default function PostManager({
                       name="mediaType"
                       checked={editingPost.mediaType === "video"}
                       onChange={() => setEditingPost({ ...editingPost, mediaType: "video" })}
-                      className="accent-[#153E75]"
+                      className="accent-[#0F3D2E]"
                     />
                     <span>Video Dokumentasi (YouTube)</span>
                   </label>
@@ -703,7 +660,7 @@ export default function PostManager({
                         value={editingPost.videoUrl || ""}
                         onChange={(e) => setEditingPost({ ...editingPost, videoUrl: e.target.value })}
                         placeholder="Contoh: https://www.youtube.com/watch?v=..."
-                        className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                       />
                     </div>
 
@@ -731,8 +688,6 @@ export default function PostManager({
                   </div>
                 )}
               </div>
-
-              {/* Ringkasan Berita (Excerpt) */}
               <div className="pt-2 border-t border-[#E5E2DC]">
                 <label className="block font-bold text-[#1E242B] mb-1">
                   Ringkasan Warta (Excerpt)
@@ -742,11 +697,9 @@ export default function PostManager({
                   value={editingPost.excerpt || ""}
                   onChange={(e) => setEditingPost({ ...editingPost, excerpt: e.target.value })}
                   placeholder="Ringkasan 1-2 kalimat yang menarik untuk kartu depan beranda..."
-                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
-
-              {/* Isi Warta Lengkap */}
               <div>
                 <label className="block font-bold text-[#1E242B] mb-1">
                   Isi Warta / Berita Lengkap *
@@ -757,11 +710,9 @@ export default function PostManager({
                   value={editingPost.content || ""}
                   onChange={(e) => setEditingPost({ ...editingPost, content: e.target.value })}
                   placeholder="Tuliskan isi berita, pengumuman, atau artikel secara lengkap..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] leading-relaxed"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] leading-relaxed"
                 />
               </div>
-
-              {/* Buttons */}
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E5E2DC]">
                 <button
                   type="button"
@@ -774,7 +725,7 @@ export default function PostManager({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#153E75] hover:bg-[#0D274C] !text-white font-bold shadow-md min-h-[44px] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] !text-white font-bold shadow-md min-h-[44px] cursor-pointer"
                 >
                   {isSaving ? (
                     <>
@@ -783,7 +734,7 @@ export default function PostManager({
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
                       <span className="!text-white font-bold">Simpan &amp; Publikasikan</span>
                     </>
                   )}
@@ -794,9 +745,6 @@ export default function PostManager({
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: PRATINJAU WARTA (PREVIEW READER)                                   */}
-      {/* ========================================================================= */}
       {previewPost && (
         <div
           role="dialog"
@@ -805,7 +753,7 @@ export default function PostManager({
         >
           <div className="bg-white rounded-2xl border border-[#E5E2DC] max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#153E75] text-white">
+              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#0F3D2E] text-white">
                 {previewPost.category}
               </span>
               <button
@@ -818,7 +766,7 @@ export default function PostManager({
             </div>
 
             {previewPost.thumbnailUrl && (
-              <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#0D274C]">
+              <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#0A291E]">
                 <Image
                   src={previewPost.thumbnailUrl}
                   alt={previewPost.title}
@@ -830,7 +778,7 @@ export default function PostManager({
             )}
 
             <div className="space-y-2">
-              <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#153E75] leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#0F3D2E] leading-snug">
                 {previewPost.title}
               </h3>
               <div className="flex items-center gap-3 text-xs text-[#55606D]">
@@ -848,7 +796,7 @@ export default function PostManager({
               <button
                 type="button"
                 onClick={() => setPreviewPost(null)}
-                className="px-5 py-2 rounded-lg bg-[#153E75] !text-white text-xs font-bold min-h-[44px]"
+                className="px-5 py-2 rounded-lg bg-[#0F3D2E] !text-white text-xs font-bold min-h-[44px]"
               >
                 Tutup Pratinjau
               </button>

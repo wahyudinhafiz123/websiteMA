@@ -39,11 +39,7 @@ export default function PPDBFormManager({
   onSuccessMessage,
 }: PPDBFormManagerProps) {
   const isSuper = currentUser.role === "super_admin";
-
-  // Sub tabs: Form Builder (Kolom) vs Tampilan & Desain
   const [subTab, setSubTab] = useState<"fields" | "design" | "preview">("fields");
-
-  // Local state for fields
   const [fields, setFields] = useState<PPDBFormField[]>(
     settings.ppdb?.formFields || [
       {
@@ -98,8 +94,6 @@ export default function PPDBFormManager({
       },
     ]
   );
-
-  // Local state for form design
   const [formDesign, setFormDesign] = useState<PPDBFormDesign>(
     settings.ppdb?.formDesign || {
       formTitle: "Formulir Pendaftaran Calon Santri Baru",
@@ -109,52 +103,41 @@ export default function PPDBFormManager({
       cardBorderColor: "#E5E2DC",
       textColorTheme: "auto",
       submitButtonText: "Kirim Formulir Pendaftaran Santri Baru",
-      submitButtonColor: "#153E75",
+      submitButtonColor: "#0F3D2E",
       noticeText:
         "Pastikan nomor WhatsApp orang tua/wali aktif untuk menerima konfirmasi jadwal tes wawancara dan tes baca Al-Qur'an.",
     }
   );
-
-  // Field Editor Modal State
   const [editingField, setEditingField] = useState<Partial<PPDBFormField> | null>(null);
   const [newOptionInput, setNewOptionInput] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-
-  // Preset background colors
   const bgPresets = [
     { label: "Netral Ivory (Default)", hex: "#FAF9F6" },
     { label: "Putih Bersih", hex: "#FFFFFF" },
     { label: "Emerald Lembut", hex: "#F0FDF4" },
     { label: "Krem Klasik", hex: "#F7F3E9" },
     { label: "Abu-Abu Elegan", hex: "#F8FAFC" },
-    { label: "Hijau Tua Madrasah", hex: "#0D274C" },
+    { label: "Hijau Tua Madrasah", hex: "#0F3D2E" },
   ];
-
-  // Reorder Field Up
   const moveFieldUp = (index: number) => {
     if (index === 0) return;
     const newFields = [...fields];
     const temp = newFields[index];
     newFields[index] = newFields[index - 1];
     newFields[index - 1] = temp;
-    // update order
     newFields.forEach((f, i) => (f.order = i + 1));
     setFields(newFields);
   };
-
-  // Reorder Field Down
   const moveFieldDown = (index: number) => {
     if (index === fields.length - 1) return;
     const newFields = [...fields];
     const temp = newFields[index];
     newFields[index] = newFields[index + 1];
     newFields[index + 1] = temp;
-    // update order
     newFields.forEach((f, i) => (f.order = i + 1));
     setFields(newFields);
   };
 
-  // Open Create Field Modal
   const handleOpenAddField = () => {
     setEditingField({
       id: `field_${Date.now()}`,
@@ -171,7 +154,6 @@ export default function PPDBFormManager({
     setNewOptionInput("");
   };
 
-  // Save Field from Modal
   const handleSaveFieldModal = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingField || !editingField.label?.trim()) {
@@ -206,7 +188,6 @@ export default function PPDBFormManager({
     setEditingField(null);
   };
 
-  // Delete Field
   const handleDeleteField = (id: string, label: string) => {
     const confirm = window.confirm(`Hapus kolom pertanyaan "${label}" dari formulir PPDB?`);
     if (!confirm) return;
@@ -215,7 +196,6 @@ export default function PPDBFormManager({
     setFields(updated);
   };
 
-  // Save All Settings to Backend
   const handleSaveAll = async () => {
     setIsSaving(true);
     try {
@@ -258,14 +238,13 @@ export default function PPDBFormManager({
 
   return (
     <div className="space-y-6">
-      {/* HEADER & TOP CONTROLS */}
       <div className="bg-white p-5 sm:p-6 rounded-xl border border-[#E5E2DC] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
             <Sliders className="w-3.5 h-3.5" />
             <span>Form Builder &amp; Desain PPDB</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#153E75]">
+          <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#0F3D2E]">
             Pengaturan &amp; Kustomisasi Formulir PPDB
           </h2>
           <p className="text-xs text-[#55606D] max-w-2xl">
@@ -273,14 +252,13 @@ export default function PPDBFormManager({
           </p>
         </div>
 
-        {/* Global Save Button */}
         <div className="shrink-0 flex items-center gap-3">
           <button
             type="button"
             onClick={handleSaveAll}
             disabled={isSaving}
-            style={{ backgroundColor: "#153E75", color: "#FFFFFF" }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#0D274C] hover:opacity-90 text-white text-xs sm:text-sm font-bold shadow-md transition-all min-h-[44px] cursor-pointer"
+            style={{ backgroundColor: "#0F3D2E", color: "#FFFFFF" }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#0A291E] hover:opacity-90 text-white text-xs sm:text-sm font-bold shadow-md transition-all min-h-[44px] cursor-pointer"
           >
             {isSaving ? (
               <>
@@ -289,7 +267,7 @@ export default function PPDBFormManager({
               </>
             ) : (
               <>
-                <Save className="w-4 h-4 text-[#D4AF37]" />
+                <Save className="w-4 h-4 text-[#C5A059]" />
                 <span className="text-white font-bold">Simpan Pengaturan PPDB</span>
               </>
             )}
@@ -297,22 +275,21 @@ export default function PPDBFormManager({
         </div>
       </div>
 
-      {/* SUB TABS NAVIGATION */}
       <div className="flex items-center gap-2 border-b border-[#E5E2DC] pb-3">
         <button
           type="button"
           onClick={() => setSubTab("fields")}
           style={{
-            backgroundColor: subTab === "fields" ? "#153E75" : "#FFFFFF",
+            backgroundColor: subTab === "fields" ? "#0F3D2E" : "#FFFFFF",
             color: subTab === "fields" ? "#FFFFFF" : "#1E242B",
           }}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all min-h-[40px] border ${
             subTab === "fields"
-              ? "border-[#0D274C] shadow-sm"
-              : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+              ? "border-[#0A291E] shadow-sm"
+              : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
           }`}
         >
-          <FileText className={`w-4 h-4 ${subTab === "fields" ? "text-white" : "text-[#D4AF37]"}`} />
+          <FileText className={`w-4 h-4 ${subTab === "fields" ? "text-white" : "text-[#85641F] dark:text-[#C5A059]"}`} />
           <span className="font-bold">
             1. Kelola Kolom &amp; Pertanyaan ({fields.length} Kolom)
           </span>
@@ -322,16 +299,16 @@ export default function PPDBFormManager({
           type="button"
           onClick={() => setSubTab("design")}
           style={{
-            backgroundColor: subTab === "design" ? "#153E75" : "#FFFFFF",
+            backgroundColor: subTab === "design" ? "#0F3D2E" : "#FFFFFF",
             color: subTab === "design" ? "#FFFFFF" : "#1E242B",
           }}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all min-h-[40px] border ${
             subTab === "design"
-              ? "border-[#0D274C] shadow-sm"
-              : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+              ? "border-[#0A291E] shadow-sm"
+              : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
           }`}
         >
-          <Palette className={`w-4 h-4 ${subTab === "design" ? "text-white" : "text-[#D4AF37]"}`} />
+          <Palette className={`w-4 h-4 ${subTab === "design" ? "text-white" : "text-[#85641F] dark:text-[#C5A059]"}`} />
           <span className="font-bold">
             2. Desain &amp; Warna Latar (Background)
           </span>
@@ -341,30 +318,27 @@ export default function PPDBFormManager({
           type="button"
           onClick={() => setSubTab("preview")}
           style={{
-            backgroundColor: subTab === "preview" ? "#153E75" : "#FFFFFF",
+            backgroundColor: subTab === "preview" ? "#0F3D2E" : "#FFFFFF",
             color: subTab === "preview" ? "#FFFFFF" : "#1E242B",
           }}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all min-h-[40px] border ${
             subTab === "preview"
-              ? "border-[#0D274C] shadow-sm"
-              : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#153E75] hover:border-[#153E75]"
+              ? "border-[#0A291E] shadow-sm"
+              : "border-[#CBD5E1] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] hover:border-[#0F3D2E]"
           }`}
         >
-          <Eye className={`w-4 h-4 ${subTab === "preview" ? "text-white" : "text-[#D4AF37]"}`} />
+          <Eye className={`w-4 h-4 ${subTab === "preview" ? "text-white" : "text-[#85641F] dark:text-[#C5A059]"}`} />
           <span className="font-bold">
             3. Pratinjau Tampilan Formulir
           </span>
         </button>
       </div>
 
-      {/* ========================================================================= */}
-      {/* TAB 1: KELOLA KOLOM & PERTANYAAN (FORM BUILDER)                           */}
-      {/* ========================================================================= */}
       {subTab === "fields" && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white rounded-xl border border-[#E5E2DC]">
             <div>
-              <h3 className="text-sm font-bold font-sans text-[#153E75]">
+              <h3 className="text-sm font-bold font-sans text-[#0F3D2E]">
                 Daftar Kolom Persyaratan &amp; Pertanyaan Khusus
               </h3>
               <p className="text-[11px] text-[#55606D]">
@@ -375,15 +349,13 @@ export default function PPDBFormManager({
             <button
               type="button"
               onClick={handleOpenAddField}
-              style={{ backgroundColor: "#153E75", color: "#FFFFFF" }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#0D274C] text-white text-xs font-bold min-h-[40px] hover:opacity-90 shadow-xs cursor-pointer"
+              style={{ backgroundColor: "#0F3D2E", color: "#FFFFFF" }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#0A291E] text-white text-xs font-bold min-h-[40px] hover:opacity-90 shadow-xs cursor-pointer"
             >
-              <Plus className="w-4 h-4 text-[#D4AF37]" />
+              <Plus className="w-4 h-4 text-[#C5A059]" />
               <span className="text-white font-bold">Tambah Pertanyaan Baru</span>
             </button>
           </div>
-
-          {/* List of Dynamic Fields */}
           <div className="space-y-2.5">
             {fields.map((field, idx) => {
               const isFirst = idx === 0;
@@ -392,9 +364,8 @@ export default function PPDBFormManager({
               return (
                 <div
                   key={field.id}
-                  className="p-4 bg-white rounded-xl border border-[#E5E2DC] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#D4AF37] transition-all"
+                  className="p-4 bg-white rounded-xl border border-[#E5E2DC] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#C5A059] transition-all"
                 >
-                  {/* Left: Reorder Buttons & Index */}
                   <div className="flex items-center gap-3">
                     <div className="flex flex-col gap-1 shrink-0">
                       <button
@@ -402,7 +373,7 @@ export default function PPDBFormManager({
                         onClick={() => moveFieldUp(idx)}
                         disabled={isFirst}
                         title="Geser ke Atas"
-                        className="w-7 h-7 rounded border border-[#CBD5E1] bg-white flex items-center justify-center text-[#1E242B] hover:bg-[#F3F1EC] hover:border-[#153E75] disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="w-7 h-7 rounded border border-[#CBD5E1] bg-white flex items-center justify-center text-[#1E242B] hover:bg-[#F3F1EC] hover:border-[#0F3D2E] disabled:opacity-30 disabled:cursor-not-allowed"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -411,13 +382,13 @@ export default function PPDBFormManager({
                         onClick={() => moveFieldDown(idx)}
                         disabled={isLast}
                         title="Geser ke Bawah"
-                        className="w-7 h-7 rounded border border-[#CBD5E1] bg-white flex items-center justify-center text-[#1E242B] hover:bg-[#F3F1EC] hover:border-[#153E75] disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="w-7 h-7 rounded border border-[#CBD5E1] bg-white flex items-center justify-center text-[#1E242B] hover:bg-[#F3F1EC] hover:border-[#0F3D2E] disabled:opacity-30 disabled:cursor-not-allowed"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="w-7 h-7 rounded-full bg-[#FAF9F6] border border-[#CBD5E1] flex items-center justify-center text-xs font-bold text-[#153E75]">
+                    <div className="w-7 h-7 rounded-full bg-[#FAF9F6] border border-[#CBD5E1] flex items-center justify-center text-xs font-bold text-[#0F3D2E]">
                       {idx + 1}
                     </div>
 
@@ -438,7 +409,7 @@ export default function PPDBFormManager({
                       </div>
 
                       <div className="flex items-center gap-2 text-[11px] text-[#55606D]">
-                        <span className="font-semibold text-[#153E75] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
+                        <span className="font-semibold text-[#0F3D2E] bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">
                           {field.type === "file" && "Upload Berkas (PDF / Gambar)"}
                           {field.type === "text" && "Isi Singkat (Teks)"}
                           {field.type === "textarea" && "Paragraf Panjang"}
@@ -470,8 +441,6 @@ export default function PPDBFormManager({
                       </div>
                     </div>
                   </div>
-
-                  {/* Right Actions: Edit, Delete */}
                   <div className="flex items-center gap-2 self-end sm:self-center">
                     <button
                       type="button"
@@ -479,9 +448,9 @@ export default function PPDBFormManager({
                         setEditingField(field);
                         setNewOptionInput("");
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-[#153E75] hover:bg-[#F3F1EC] hover:border-[#153E75] text-xs font-bold shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-[#0F3D2E] hover:bg-[#F3F1EC] hover:border-[#0F3D2E] text-xs font-bold shadow-2xs"
                     >
-                      <Edit className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <Edit className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" />
                       <span>Edit</span>
                     </button>
 
@@ -511,21 +480,16 @@ export default function PPDBFormManager({
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 2: DESAIN & TAMPILAN FORMULIR (WARNA BACKGROUND DLL)                  */}
-      {/* ========================================================================= */}
       {subTab === "design" && (
         <div className="bg-white p-5 sm:p-7 rounded-xl border border-[#E5E2DC] space-y-6">
           <div className="border-b border-[#E5E2DC] pb-3">
-            <h3 className="text-base font-bold font-sans text-[#153E75]">
+            <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
               Kustomisasi Visual &amp; Tema Formulir PPDB
             </h3>
             <p className="text-xs text-[#55606D]">
               Sesuaikan warna latar belakang kartu formulir, border, serta teks petunjuk agar serasi dengan kebutuhan madrasah.
             </p>
           </div>
-
-          {/* 1. Background Color Selection */}
           <div className="space-y-3">
             <label className="block text-xs font-bold text-[#1E242B]">
               Warna Latar Belakang Kartu Formulir (Background):
@@ -541,13 +505,13 @@ export default function PPDBFormManager({
                       setFormDesign({
                         ...formDesign,
                         backgroundColor: preset.hex,
-                        textColorTheme: preset.hex === "#0D274C" ? "light" : "auto",
+                        textColorTheme: preset.hex === "#0A291E" ? "light" : "auto",
                       })
                     }
                     className={`p-3 rounded-xl border text-left transition-all relative ${
                       isSelected
-                        ? "border-[#153E75] ring-2 ring-[#153E75] shadow-sm"
-                        : "border-[#E5E2DC] hover:border-[#D4AF37]"
+                        ? "border-[#0F3D2E] ring-2 ring-[#0F3D2E] shadow-sm"
+                        : "border-[#E5E2DC] hover:border-[#C5A059]"
                     }`}
                   >
                     <div
@@ -557,7 +521,7 @@ export default function PPDBFormManager({
                       {isSelected && (
                         <Check
                           className={`w-4 h-4 ${
-                            preset.hex === "#0D274C" ? "text-white" : "text-[#153E75]"
+                            preset.hex === "#0A291E" ? "text-white" : "text-[#0F3D2E]"
                           }`}
                         />
                       )}
@@ -573,7 +537,6 @@ export default function PPDBFormManager({
               })}
             </div>
 
-            {/* Custom Hex input */}
             <div className="flex items-center gap-3 pt-2">
               <span className="text-xs font-semibold text-[#55606D]">Warna Kustom:</span>
               <div className="flex items-center gap-2">
@@ -602,8 +565,6 @@ export default function PPDBFormManager({
               </div>
             </div>
           </div>
-
-          {/* 2. Form Title & Subtitle */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E5E2DC]">
             <div>
               <label className="block text-xs font-bold text-[#1E242B] mb-1">
@@ -614,7 +575,7 @@ export default function PPDBFormManager({
                 value={formDesign.formTitle}
                 onChange={(e) => setFormDesign({ ...formDesign, formTitle: e.target.value })}
                 placeholder="Formulir Pendaftaran Calon Santri Baru"
-                className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
               />
             </div>
 
@@ -627,7 +588,7 @@ export default function PPDBFormManager({
                 value={formDesign.submitButtonText}
                 onChange={(e) => setFormDesign({ ...formDesign, submitButtonText: e.target.value })}
                 placeholder="Kirim Formulir Pendaftaran Santri Baru"
-                className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
               />
             </div>
 
@@ -640,7 +601,7 @@ export default function PPDBFormManager({
                 value={formDesign.formSubtitle}
                 onChange={(e) => setFormDesign({ ...formDesign, formSubtitle: e.target.value })}
                 placeholder="Petunjuk singkat sebelum mengisi..."
-                className="w-full px-3.5 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3.5 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
               />
             </div>
 
@@ -653,16 +614,13 @@ export default function PPDBFormManager({
                 value={formDesign.noticeText || ""}
                 onChange={(e) => setFormDesign({ ...formDesign, noticeText: e.target.value })}
                 placeholder="Pastikan nomor WhatsApp aktif untuk verifikasi..."
-                className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
               />
             </div>
           </div>
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 3: PRATINJAU FORMULIR (LIVE PREVIEW)                                  */}
-      {/* ========================================================================= */}
       {subTab === "preview" && (
         <div className="p-6 rounded-2xl border border-[#E5E2DC] bg-[#E5E2DC]/40 space-y-4">
           <div className="flex items-center justify-between">
@@ -674,13 +632,12 @@ export default function PPDBFormManager({
             </span>
           </div>
 
-          {/* Form Card Preview */}
           <div
             className="max-w-2xl mx-auto rounded-2xl border p-6 sm:p-8 shadow-md space-y-5 transition-colors"
             style={{
               backgroundColor: formDesign.backgroundColor,
               borderColor: formDesign.cardBorderColor || "#E5E2DC",
-              color: formDesign.backgroundColor === "#0D274C" ? "#FAF9F6" : "#1E242B",
+              color: formDesign.backgroundColor === "#0A291E" ? "#FAF9F6" : "#1E242B",
             }}
           >
             <div className="border-b border-black/10 pb-3">
@@ -692,13 +649,10 @@ export default function PPDBFormManager({
               </p>
             </div>
 
-            {/* Simulated Dynamic Fields */}
             <div className="space-y-4 text-xs">
               <div className="opacity-60 italic text-[11px] pb-1 border-b border-dashed border-black/10">
                 (Bagian data pokok calon santri: Nama, NISN, Asal Sekolah, Program, dsb.)
               </div>
-
-              {/* Dynamic Questions */}
               {fields.map((field) => (
                 <div key={field.id} className="space-y-1.5">
                   <label className="block font-bold">
@@ -759,21 +713,17 @@ export default function PPDBFormManager({
                   )}
                 </div>
               ))}
-
-              {/* Notice */}
               {formDesign.noticeText && (
                 <p className="text-[11px] opacity-75 pt-2 border-t border-black/10">
                   {formDesign.noticeText}
                 </p>
               )}
-
-              {/* Submit Button Preview */}
               <div className="pt-3">
                 <button
                   type="button"
                   disabled
                   className="w-full py-3 rounded-lg text-xs font-bold !text-white shadow-md text-center"
-                  style={{ backgroundColor: formDesign.submitButtonColor || "#153E75" }}
+                  style={{ backgroundColor: formDesign.submitButtonColor || "#0F3D2E" }}
                 >
                   <span className="!text-white font-bold">{formDesign.submitButtonText}</span>
                 </button>
@@ -783,9 +733,6 @@ export default function PPDBFormManager({
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: ADD / EDIT DYNAMIC FIELD                                           */}
-      {/* ========================================================================= */}
       {editingField && (
         <div
           role="dialog"
@@ -793,13 +740,12 @@ export default function PPDBFormManager({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto"
         >
           <div className="bg-white rounded-2xl border border-[#E5E2DC] max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-8 max-h-[90vh] overflow-y-auto text-xs">
-            {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
               <div className="space-y-0.5">
-                <span className="text-[10px] font-bold text-[#D4AF37] uppercase">
+                <span className="text-[10px] font-bold text-[#85641F] dark:text-[#C5A059] uppercase">
                   Konfigurasi Kolom
                 </span>
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {editingField.id?.startsWith("field_") && editingField.label
                     ? "Edit Pertanyaan Formulir"
                     : "Tambah Pertanyaan Baru"}
@@ -813,10 +759,7 @@ export default function PPDBFormManager({
                 <X className="w-5 h-5" />
               </button>
             </div>
-
-            {/* Form */}
             <form onSubmit={handleSaveFieldModal} className="space-y-4">
-              {/* Label Pertanyaan */}
               <div>
                 <label className="block font-bold text-[#1E242B] mb-1">
                   Label / Pertanyaan Kolom *
@@ -827,11 +770,9 @@ export default function PPDBFormManager({
                   value={editingField.label || ""}
                   onChange={(e) => setEditingField({ ...editingField, label: e.target.value })}
                   placeholder="Contoh: Upload Scan Kartu Keluarga, Ukuran Jubah, dsb."
-                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-medium"
+                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-medium"
                 />
               </div>
-
-              {/* Tipe Input */}
               <div>
                 <label className="block font-bold text-[#1E242B] mb-1">
                   Tipe Input Kolom (Model Google Form) *
@@ -844,7 +785,7 @@ export default function PPDBFormManager({
                       type: e.target.value as any,
                     })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-semibold text-[#153E75]"
+                  className="w-full px-3 py-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-semibold text-[#0F3D2E]"
                 >
                   <option value="file">Upload Berkas (Foto / Gambar atau Dokumen PDF)</option>
                   <option value="text">Isi Singkat (Teks Pendek)</option>
@@ -879,7 +820,7 @@ export default function PPDBFormManager({
                         }
                         className={`p-2 rounded-lg text-center font-bold text-[11px] border transition-all ${
                           editingField.allowedFileTypes === fmt.id
-                            ? "bg-[#153E75] !text-white border-[#153E75]"
+                            ? "bg-[#0F3D2E] !text-white border-[#0F3D2E]"
                             : "bg-white text-[#55606D] border-[#E5E2DC]"
                         }`}
                       >
@@ -927,8 +868,6 @@ export default function PPDBFormManager({
                       </div>
                     ))}
                   </div>
-
-                  {/* Add new option */}
                   <div className="flex items-center gap-2 pt-1">
                     <input
                       type="text"
@@ -947,15 +886,13 @@ export default function PPDBFormManager({
                         });
                         setNewOptionInput("");
                       }}
-                      className="px-3 py-1.5 rounded bg-[#153E75] text-white font-bold text-xs"
+                      className="px-3 py-1.5 rounded bg-[#0F3D2E] text-white font-bold text-xs"
                     >
                       Tambah
                     </button>
                   </div>
                 </div>
               )}
-
-              {/* Placeholder & Helper Text */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-bold text-[#1E242B] mb-1">
@@ -987,8 +924,6 @@ export default function PPDBFormManager({
                   />
                 </div>
               </div>
-
-              {/* Required Checkbox */}
               <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] flex items-center justify-between">
                 <div>
                   <span className="font-bold text-[#1E242B] block">
@@ -1004,11 +939,9 @@ export default function PPDBFormManager({
                   onChange={(e) =>
                     setEditingField({ ...editingField, required: e.target.checked })
                   }
-                  className="w-4 h-4 text-[#153E75] rounded accent-[#153E75] cursor-pointer"
+                  className="w-4 h-4 text-[#0F3D2E] rounded accent-[#0F3D2E] cursor-pointer"
                 />
               </div>
-
-              {/* Modal Buttons */}
               <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E5E2DC]">
                 <button
                   type="button"
@@ -1019,7 +952,7 @@ export default function PPDBFormManager({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#153E75] !text-white font-bold"
+                  className="px-5 py-2 rounded-lg bg-[#0F3D2E] !text-white font-bold"
                 >
                   <span className="!text-white font-bold">Simpan Kolom</span>
                 </button>

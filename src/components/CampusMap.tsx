@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
   Compass,
-  Sparkles,
   X,
   Maximize2,
 } from "lucide-react";
@@ -77,36 +76,29 @@ export default function CampusMap({
       {/* Banner Khusus Mode Pratinjau di Admin */}
       {isPreview && (
         <div className="bg-amber-500 text-slate-950 text-[11px] font-bold py-1.5 px-4 text-center tracking-wide flex items-center justify-center gap-1.5 shrink-0">
-          <Sparkles className="w-3.5 h-3.5" />
+          <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
           <span>PRATINJAU PETA LOKASI INTERAKTIF (ADMIN)</span>
         </div>
       )}
 
       {/* Header Bar Peta */}
-      <div className="p-4 sm:p-6 bg-gradient-to-r from-[#FAF9F6] via-white to-[#FAF9F6] dark:from-[#141b18] dark:via-[#18221e] dark:to-[#141b18] border-b border-[#E5E2DC] dark:border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-4 sm:p-6 bg-[#FAF9F6] dark:bg-[#141b18] border-b border-[#E5E2DC] dark:border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         
-        {/* Kolom Informasi & Animasi Pin */}
+        {/* Kolom Informasi & Animasi Pin (diminta khusus oleh user) */}
         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-          {/* Animated Pin Marker dengan Efek Sonar Pulse / Radar Wave */}
+          {/* Animated Pin Marker dengan Efek Sonar Pulse */}
           <div className="relative flex items-center justify-center shrink-0 w-12 h-12 rounded-xl bg-[#0F3D2E] text-[#C5A059] shadow-md group">
-            {/* Gelombang Sonar Radar Radiating Outwards */}
             <span
               className="absolute inset-0 rounded-xl bg-[#C5A059] opacity-75 animate-sonar-pulse pointer-events-none"
               aria-hidden="true"
             />
-            <span
-              className="absolute -inset-1 rounded-xl bg-[#0F3D2E]/25 animate-pulse pointer-events-none"
-              aria-hidden="true"
-            />
-            {/* Pin Icon with subtle bounce */}
-            <MapPin className="w-6 h-6 relative z-10 text-[#C5A059] animate-pin-bounce" />
+            <MapPin className="w-6 h-6 relative z-10 text-[#C5A059] animate-pin-bounce" aria-hidden="true" />
           </div>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-0.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#C5A059]/15 text-[#0F3D2E] dark:text-[#C5A059] border border-[#C5A059]/40 uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                <span>Peta Kampus Interaktif</span>
+              <span className="text-[11px] font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider">
+                Peta Kampus Interaktif
               </span>
               <span className="text-xs font-semibold text-[#55606D] dark:text-[#A0AEC0] truncate">
                 • {activeConfig.placeName}
@@ -194,27 +186,24 @@ export default function CampusMap({
           href={activeConfig.directUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="sm:hidden absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-[#0F3D2E]/95 backdrop-blur-xs text-white text-[11px] font-bold shadow-lg flex items-center gap-1.5 border border-[#C5A059] active:scale-95 transition-transform"
+          className="sm:hidden absolute top-3 right-3 z-20 px-3 py-2 rounded-lg bg-[#0F3D2E] text-white text-[11px] font-bold shadow-lg flex items-center gap-1.5 border border-[#C5A059] active:scale-95 transition-transform min-h-[44px]"
         >
-          <Navigation className="w-3 h-3 text-[#C5A059]" />
+          <Navigation className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
           <span>Buka di Google Maps</span>
         </a>
 
-        {/* Floating Glassmorphic Info Card di Atas Peta */}
+        {/* Floating Info Card di Atas Peta */}
         {activeConfig.showFloatingCard && showCard && (
           <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-xs p-3.5 sm:p-4 rounded-xl bg-white/95 dark:bg-[#141b18]/95 backdrop-blur-md border border-[#C5A059]/40 shadow-xl space-y-2 pointer-events-auto transition-all duration-300 z-20">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
+                <span className="inline-block w-2 h-2 rounded-full bg-emerald-600" aria-hidden="true" />
                 <span className="text-[10px] font-bold text-[#0F3D2E] dark:text-[#C5A059] uppercase tracking-wider">
                   Kampus Aktif
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 {activeConfig.coordinates && (
                   <span className="text-[10px] font-mono text-[#55606D] dark:text-[#A0AEC0]">
                     {activeConfig.coordinates}
@@ -224,11 +213,11 @@ export default function CampusMap({
                 <button
                   type="button"
                   onClick={() => setShowCard(false)}
-                  className="w-5 h-5 rounded hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center text-gray-500 transition-colors"
+                  className="w-11 h-11 -mr-2 -my-2 rounded-lg hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center text-[#55606D] dark:text-[#CBD5E1] transition-colors"
                   title="Sembunyikan kartu info"
-                  aria-label="Sembunyikan info"
+                  aria-label="Sembunyikan kartu info lokasi"
                 >
-                  <X className="w-3 h-3" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>

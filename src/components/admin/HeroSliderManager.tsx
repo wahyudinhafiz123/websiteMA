@@ -9,7 +9,7 @@ import {
   ArrowUp,
   ArrowDown,
   Clock,
-  Sparkles,
+  Layers,
   ChevronLeft,
   ChevronRight,
   X,
@@ -41,7 +41,6 @@ export default function HeroSliderManager({
   onSaveDirect,
   onNotify,
 }: HeroSliderManagerProps) {
-  // Modal Editor Slide State
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [slideTitle, setSlideTitle] = useState("");
@@ -50,8 +49,6 @@ export default function HeroSliderManager({
   const [formError, setFormError] = useState<string | null>(null);
   const [savingSlide, setSavingSlide] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-
-  // Live Mini Preview State
   const [previewIndex, setPreviewIndex] = useState(0);
 
   // Auto-advance mini preview
@@ -62,8 +59,6 @@ export default function HeroSliderManager({
     }, Math.max(3, interval) * 1000);
     return () => clearInterval(timer);
   }, [slides.length, interval]);
-
-  // Open Modal to Add Slide
   const handleOpenAdd = () => {
     setSlideTitle(`Slide Kegiatan ${slides.length + 1}`);
     setSlideCaption("");
@@ -72,8 +67,6 @@ export default function HeroSliderManager({
     setEditingIndex(null);
     setIsAdding(true);
   };
-
-  // Open Modal to Edit Slide
   const handleOpenEdit = (index: number) => {
     const target = slides[index];
     if (!target) return;
@@ -85,15 +78,12 @@ export default function HeroSliderManager({
     setIsAdding(false);
   };
 
-  // Close Modal
   const handleCloseModal = () => {
     if (savingSlide) return;
     setIsAdding(false);
     setEditingIndex(null);
     setFormError(null);
   };
-
-  // Internal helper to persist slides
   const persistChanges = async (newSlides: HeroSlideItem[], newInterval?: number) => {
     onChangeSlides(newSlides);
     if (newInterval !== undefined) {
@@ -103,8 +93,6 @@ export default function HeroSliderManager({
     if (onSaveDirect) {
       return await onSaveDirect(newSlides, newInterval ?? interval);
     }
-
-    // Direct fallback fetch if currentUser available
     if (currentUser && currentUser.role === "super_admin") {
       try {
         const res = await fetch("/api/admin/settings", {
@@ -130,8 +118,6 @@ export default function HeroSliderManager({
     }
     return true;
   };
-
-  // Save Slide (Add or Update)
   const handleSaveSlide = async () => {
     if (!slideImageUrl.trim()) {
       setFormError("Foto slide wajib diunggah atau diisi dengan tautan gambar yang valid.");
@@ -185,8 +171,6 @@ export default function HeroSliderManager({
       setSavingSlide(false);
     }
   };
-
-  // Delete Slide
   const handleDeleteSlide = async (index: number) => {
     if (slides.length <= 1) {
       alert("Minimal harus ada 1 foto slide utama di hero banner.");
@@ -208,8 +192,6 @@ export default function HeroSliderManager({
       setPreviewIndex(0);
     }
   };
-
-  // Move Slide Up
   const handleMoveUp = async (index: number) => {
     if (index === 0) return;
     const updated = [...slides];
@@ -218,8 +200,6 @@ export default function HeroSliderManager({
     updated[index - 1] = temp;
     await persistChanges(updated);
   };
-
-  // Move Slide Down
   const handleMoveDown = async (index: number) => {
     if (index >= slides.length - 1) return;
     const updated = [...slides];
@@ -228,8 +208,6 @@ export default function HeroSliderManager({
     updated[index + 1] = temp;
     await persistChanges(updated);
   };
-
-  // Change interval
   const handleSelectInterval = async (val: number) => {
     onChangeInterval(val);
     await persistChanges(slides, val);
@@ -242,8 +220,8 @@ export default function HeroSliderManager({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E2DC] pb-3">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
+            <Layers className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#85641F] dark:text-[#C5A059]">
               Rotasi Gambar Al-Qur&apos;an &amp; Banner Hero (Slider)
             </h4>
           </div>
@@ -255,25 +233,21 @@ export default function HeroSliderManager({
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-bold transition-all shadow-sm min-h-[44px] shrink-0"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-sm min-h-[44px] shrink-0"
         >
-          <Plus className="w-4 h-4 text-[#D4AF37]" />
+          <Plus className="w-4 h-4 text-[#C5A059]" />
           <span>Tambah Slide Foto</span>
         </button>
       </div>
-
-      {/* Success Notice Banner */}
       {notice && (
         <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center gap-2 animate-fade-down">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span className="font-semibold">{notice}</span>
         </div>
       )}
-
-      {/* Interval Selector */}
       <div className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-2">
         <label className="block text-xs font-bold text-[#1E242B] flex items-center gap-2">
-          <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <Clock className="w-3.5 h-3.5 text-[#C5A059]" />
           <span>Durasi Pergantian Slide Otomatis (Auto-play)</span>
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -292,8 +266,8 @@ export default function HeroSliderManager({
                 onClick={() => handleSelectInterval(item.value)}
                 className={`px-3 py-2 text-xs font-semibold rounded border transition-all min-h-[44px] text-center ${
                   isSelected
-                    ? "bg-[#153E75] text-white border-[#153E75] shadow-sm font-bold"
-                    : "bg-white text-[#1E242B] border-[#E5E2DC] hover:border-[#D4AF37]"
+                    ? "bg-[#0F3D2E] text-white border-[#0F3D2E] shadow-sm font-bold"
+                    : "bg-white text-[#1E242B] border-[#E5E2DC] hover:border-[#C5A059]"
                 }`}
               >
                 {item.label}
@@ -305,13 +279,11 @@ export default function HeroSliderManager({
           Pengunjung dapat menjeda putaran otomatis kapan saja dengan mengarahkan kursor mouse ke gambar.
         </p>
       </div>
-
-      {/* Mini Live Preview Banner */}
       {slides.length > 0 && activePreviewSlide && (
-        <div className="p-4 rounded-lg bg-[#0D274C] text-white border border-[#D4AF37]/40 space-y-3">
+        <div className="p-4 rounded-lg bg-[#0A291E] text-white border border-[#C5A059]/40 space-y-3">
           <div className="flex items-center justify-between text-xs border-b border-white/10 pb-2">
-            <span className="text-[#D4AF37] font-bold uppercase tracking-wider flex items-center gap-1.5 text-[11px]">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="text-[#C5A059] font-bold uppercase tracking-wider flex items-center gap-1.5 text-[11px]">
+              <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Pratinjau Animasi Hero Banner (Slide {previewIndex + 1} dari {slides.length}):</span>
             </span>
             <div className="flex items-center gap-1">
@@ -343,22 +315,21 @@ export default function HeroSliderManager({
                 sizes="(max-width: 640px) 100vw, 300px"
                 className="object-cover transition-all duration-700"
               />
-              <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#153E75]/90 text-[10px] font-bold text-white border border-[#D4AF37]/50">
+              <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#0F3D2E]/90 text-[10px] font-bold text-white border border-[#C5A059]/50">
                 Akreditasi B
               </div>
-              <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-mono text-[#D4AF37]">
+              <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-mono text-[#C5A059]">
                 {previewIndex + 1} / {slides.length}
               </div>
             </div>
 
             <div className="sm:col-span-7 space-y-2 text-left">
-              <div className="inline-block px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#D4AF37] text-[11px] font-bold uppercase tracking-wide">
+              <div className="inline-block px-2 py-0.5 rounded bg-[#C5A059]/20 text-[#C5A059] text-[11px] font-bold uppercase tracking-wide">
                 {activePreviewSlide.title || `Slide ${previewIndex + 1}`}
               </div>
               <p className="text-xs text-[#E5E2DC] leading-relaxed">
                 <strong className="text-white">Keterangan:</strong> {activePreviewSlide.caption}
               </p>
-              {/* Pagination Dots */}
               <div className="flex items-center gap-1.5 pt-1">
                 {slides.map((_, i) => (
                   <button
@@ -370,7 +341,7 @@ export default function HeroSliderManager({
                   >
                     <span
                       className={`h-1.5 rounded-full transition-all block ${
-                        i === previewIndex ? "w-5 bg-[#D4AF37]" : "w-1.5 bg-white/40"
+                        i === previewIndex ? "w-5 bg-[#C5A059]" : "w-1.5 bg-white/40"
                       }`}
                     />
                   </button>
@@ -381,7 +352,6 @@ export default function HeroSliderManager({
         </div>
       )}
 
-      {/* Slide Cards List */}
       <div className="space-y-3">
         <div className="flex items-center justify-between text-xs text-[#55606D] font-bold">
           <span>Daftar Slide Foto Aktif ({slides.length} Slide)</span>
@@ -393,14 +363,14 @@ export default function HeroSliderManager({
         {slides.map((slide, idx) => (
           <div
             key={slide.id || idx}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#D4AF37] transition-all shadow-xs"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs"
           >
             <div className="flex items-center gap-3 flex-1 min-w-0">
-              <span className="w-6 h-6 rounded-full bg-[#F3F1EC] text-[#153E75] font-bold text-xs flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#F3F1EC] text-[#0F3D2E] font-bold text-xs flex items-center justify-center shrink-0">
                 {idx + 1}
               </span>
 
-              <div className="w-16 h-12 rounded overflow-hidden relative shrink-0 bg-[#0D274C] border border-[#E5E2DC]">
+              <div className="w-16 h-12 rounded overflow-hidden relative shrink-0 bg-[#0A291E] border border-[#E5E2DC]">
                 <Image
                   src={slide.imageUrl}
                   alt={slide.title || "Slide"}
@@ -411,7 +381,7 @@ export default function HeroSliderManager({
               </div>
 
               <div className="flex-1 min-w-0">
-                <h5 className="text-xs font-bold text-[#153E75] truncate">
+                <h5 className="text-xs font-bold text-[#0F3D2E] truncate">
                   {slide.title || `Slide ${idx + 1}`}
                 </h5>
                 <p className="text-[11px] text-[#55606D] truncate mt-0.5">
@@ -421,14 +391,13 @@ export default function HeroSliderManager({
             </div>
 
             <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
-              {/* Order Buttons */}
               <button
                 type="button"
                 onClick={() => handleMoveUp(idx)}
                 disabled={idx === 0}
                 aria-label="Pindahkan slide ke atas"
                 title="Pindahkan ke atas"
-                className="w-8 h-8 rounded border border-[#E5E2DC] flex items-center justify-center text-[#55606D] hover:bg-[#F3F1EC] hover:text-[#153E75] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="w-8 h-8 rounded border border-[#E5E2DC] flex items-center justify-center text-[#55606D] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] disabled:opacity-30 disabled:pointer-events-none transition-colors"
               >
                 <ArrowUp className="w-3.5 h-3.5" />
               </button>
@@ -439,22 +408,20 @@ export default function HeroSliderManager({
                 disabled={idx === slides.length - 1}
                 aria-label="Pindahkan slide ke bawah"
                 title="Pindahkan ke bawah"
-                className="w-8 h-8 rounded border border-[#E5E2DC] flex items-center justify-center text-[#55606D] hover:bg-[#F3F1EC] hover:text-[#153E75] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="w-8 h-8 rounded border border-[#E5E2DC] flex items-center justify-center text-[#55606D] hover:bg-[#F3F1EC] hover:text-[#0F3D2E] disabled:opacity-30 disabled:pointer-events-none transition-colors"
               >
                 <ArrowDown className="w-3.5 h-3.5" />
               </button>
 
-              {/* Edit Button */}
               <button
                 type="button"
                 onClick={() => handleOpenEdit(idx)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#F3F1EC] hover:bg-[#E5E2DC] text-[#153E75] text-xs font-bold transition-colors min-h-[36px]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#F3F1EC] hover:bg-[#E5E2DC] text-[#0F3D2E] text-xs font-bold transition-colors min-h-[36px]"
               >
-                <Edit className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Edit className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span>Ganti Foto / Edit</span>
               </button>
 
-              {/* Delete Button */}
               <button
                 type="button"
                 onClick={() => handleDeleteSlide(idx)}
@@ -470,14 +437,13 @@ export default function HeroSliderManager({
         ))}
       </div>
 
-      {/* MODAL TAMBAH / EDIT SLIDE - NON-NESTED FORM CONTAINER */}
       {(isAdding || editingIndex !== null) && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
           <div className="bg-white rounded-lg shadow-2xl max-w-lg w-full p-6 border border-[#E5E2DC] my-8 space-y-4 animate-scale-up">
             <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
               <div className="flex items-center gap-2">
-                <ImageIcon className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <ImageIcon className="w-5 h-5 text-[#C5A059]" />
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {isAdding ? "Tambah Slide Foto Hero Baru" : "Ganti Foto / Edit Slide Hero"}
                 </h3>
               </div>
@@ -499,7 +465,6 @@ export default function HeroSliderManager({
               </div>
             )}
 
-            {/* DIV CONTAINER INSTEAD OF FORM TO PREVENT NESTED FORM ISSUES */}
             <div className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-[#1E242B] mb-1">
@@ -510,7 +475,7 @@ export default function HeroSliderManager({
                   value={slideTitle}
                   onChange={(e) => setSlideTitle(e.target.value)}
                   placeholder="Contoh: Mushaf Tahfidz Al-Qur'an / Praktikum Sains"
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
@@ -523,14 +488,12 @@ export default function HeroSliderManager({
                   value={slideCaption}
                   onChange={(e) => setSlideCaption(e.target.value)}
                   placeholder="Contoh: Dokumentasi halaqah tahfidz Al-Qur'an pagi santri di Masjid Kampus MA Ihya' As-Sunnah Singkut"
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
                 <p className="text-[11px] text-[#55606D] mt-1">
                   Teks ini tampil di bawah kartu foto hero saat slide foto ini sedang aktif.
                 </p>
               </div>
-
-              {/* Foto Slide dengan ImageUploader (Upload File atau Tautan URL) */}
               <ImageUploader
                 value={slideImageUrl}
                 onChange={(url) => setSlideImageUrl(url)}
@@ -555,16 +518,16 @@ export default function HeroSliderManager({
                   type="button"
                   onClick={handleSaveSlide}
                   disabled={savingSlide}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-bold transition-all shadow-sm min-h-[44px] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-sm min-h-[44px] disabled:opacity-50"
                 >
                   {savingSlide ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />
                       <span>Menyimpan ke Database...</span>
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
                       <span>{isAdding ? "Tambahkan & Simpan Slide" : "Simpan Perubahan Slide"}</span>
                     </>
                   )}

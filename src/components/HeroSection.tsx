@@ -3,15 +3,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
-  ArrowUpRight,
-  BookOpen,
   CheckCircle2,
   MessageCircle,
   ShieldCheck,
   Award,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
+  Camera,
 } from "lucide-react";
 import { SiteSettings, HeroSlideItem } from "@/lib/db";
 
@@ -126,16 +124,10 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
           {/* Left Editorial Text Column (7 Cols) - Pada Mobile Berada di Bawah Gambar, Tablet & Desktop Berdampingan */}
           <div className="md:col-span-7 space-y-3 sm:space-y-5 lg:space-y-6 animate-fade-up order-2 md:order-1">
             
-            {/* Eyebrow Label with Pulsing Dot */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-[#F3F1EC] border border-[#E5E2DC] text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase shadow-xs">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A059] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C5A059]"></span>
-              </span>
-              <span>
-                {(settings.eyebrowText || "").replace(/â€¢|Â€¢|Â•/g, "•") || "AKREDITASI B • MADRASAH ALIYAH BERBASIS PESANTREN"}
-              </span>
-            </div>
+            {/* Editorial Identity Kicker (Clean typographic eyebrow without decorative pulsing dot) */}
+            <p className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase">
+              {(settings.eyebrowText || "").replace(/â€¢|Â€¢|Â•/g, "•") || "AKREDITASI B • MADRASAH ALIYAH BERBASIS PESANTREN"}
+            </p>
 
             {/* Main Editorial H1 Headline */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold text-[#0F3D2E] font-editorial leading-[1.15] tracking-tight">
@@ -147,52 +139,51 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
               {settings.heroDescription}
             </p>
 
-            {/* Quick Features List (2 Baris Pas di Layar Mobile, Jarak Rapat) */}
+            {/* Quick Features List */}
             <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5 pt-0 sm:pt-2 text-xs sm:text-sm text-[#1E242B] w-full">
-              <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 rounded-lg bg-white/70 border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0F3D2E] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                 <span className="font-medium text-[11px] sm:text-xs md:text-sm leading-tight text-[#1E242B]">
                   Sanad Mutqin Tahfidz 30 Juz
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 rounded-lg bg-white/70 border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0F3D2E] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                 <span className="font-medium text-[11px] sm:text-xs md:text-sm leading-tight text-[#1E242B]">
                   Bilingual Arab &amp; Inggris Aktif
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 rounded-lg bg-white/70 border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0F3D2E] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                 <span className="font-medium text-[11px] sm:text-xs md:text-sm leading-tight text-[#1E242B]">
-                  Kurikulum Terintegrasi Kemenag
+                  Kurikulum Resmi Kemenag &amp; Pondok
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 rounded-lg bg-white/70 border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
-                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-2.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-all shadow-xs">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0F3D2E] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                 <span className="font-medium text-[11px] sm:text-xs md:text-sm leading-tight text-[#1E242B]">
                   Bimbingan PTN &amp; Timur Tengah
                 </span>
               </div>
             </div>
 
-            {/* Dual CTAs (Rapat di Mobile, Teks Terbaca Penuh) */}
+            {/* Dual CTAs */}
             <div className="pt-1 sm:pt-3 grid grid-cols-2 gap-2 sm:gap-3 w-full">
               <a
                 href="#ppdb"
                 onClick={(e) => handleClick(e, "ppdb")}
-                className="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#0F3D2E] text-white font-semibold text-[11px] sm:text-sm hover:bg-[#0A291E] hover:shadow-md hover:-translate-y-0.5 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[40px] sm:min-h-[44px] text-center w-full"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-[#0F3D2E] text-white font-semibold text-xs sm:text-sm hover:bg-[#0A291E] hover:shadow-md hover:-translate-y-0.5 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] text-center w-full"
               >
                 <span className="truncate">Informasi PPDB</span>
-                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
               </a>
 
               <a
                 href={`https://wa.me/6285384780910?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 sm:py-3 rounded-lg bg-[#25D366] text-white font-semibold text-[11px] sm:text-sm hover:bg-[#1EBE5D] hover:shadow-md hover:-translate-y-0.5 transition-all focus-visible:ring-2 focus-visible:ring-white min-h-[40px] sm:min-h-[44px] text-center w-full"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-[#157A3D] text-white font-semibold text-xs sm:text-sm hover:bg-[#106130] hover:shadow-md hover:-translate-y-0.5 transition-all focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] text-center w-full"
               >
-                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white text-[#25D366] shrink-0" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
                 <span className="truncate">Konsultasi WhatsApp</span>
               </a>
             </div>
@@ -241,6 +232,7 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                           fill
                           sizes="(max-width: 1024px) 100vw, 40vw"
                           priority={idx === 0}
+                          fetchPriority={idx === 0 ? "high" : "auto"}
                           className={`object-cover transition-transform duration-[6000ms] ease-out ${
                             isActive ? "scale-105" : "scale-100"
                           }`}
@@ -250,14 +242,14 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                   })}
                   
                   {/* Floating Trust Badge Top Left */}
-                  <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F3D2E]/90 backdrop-blur-md text-white text-[11px] font-bold border border-[#C5A059]/60 shadow-md">
+                  <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0F3D2E]/95 text-white text-[11px] font-bold border border-[#C5A059]/60 shadow-md">
                     <Award className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
                     <span>Akreditasi B (Kemenag RI)</span>
                   </div>
 
                   {/* Slide Counter Badge Top Right */}
                   {slides.length > 1 && (
-                    <div className="absolute top-3 right-3 z-20 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0A291E]/80 backdrop-blur-md text-white text-[10px] font-semibold border border-white/20 shadow-md">
+                    <div className="absolute top-3 right-3 z-20 flex items-center gap-1 px-2.5 py-1 rounded bg-[#0A291E]/90 text-white text-[10px] font-semibold border border-white/20 shadow-md">
                       <span className="text-[#C5A059] font-bold">{activeSlide + 1}</span>
                       <span className="text-white/60">/</span>
                       <span>{slides.length}</span>
@@ -271,24 +263,24 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                         type="button"
                         onClick={handlePrevSlide}
                         aria-label="Slide foto sebelumnya"
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0A291E]/75 hover:bg-[#0F3D2E] text-white flex items-center justify-center border border-white/20 transition-all opacity-80 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] hover:scale-105 shadow-md"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0A291E]/85 hover:bg-[#0F3D2E] text-white flex items-center justify-center border border-white/20 transition-all opacity-80 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] hover:scale-105 shadow-md"
                       >
-                        <ChevronLeft className="w-5 h-5 text-[#FAF9F6]" />
+                        <ChevronLeft className="w-5 h-5 text-[#FAF9F6]" aria-hidden="true" />
                       </button>
 
                       <button
                         type="button"
                         onClick={handleNextSlide}
                         aria-label="Slide foto berikutnya"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0A291E]/75 hover:bg-[#0F3D2E] text-white flex items-center justify-center border border-white/20 transition-all opacity-80 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] hover:scale-105 shadow-md"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0A291E]/85 hover:bg-[#0F3D2E] text-white flex items-center justify-center border border-white/20 transition-all opacity-80 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] hover:scale-105 shadow-md"
                       >
-                        <ChevronRight className="w-5 h-5 text-[#FAF9F6]" />
+                        <ChevronRight className="w-5 h-5 text-[#FAF9F6]" aria-hidden="true" />
                       </button>
                     </>
                   )}
 
                   {/* Floating Security Badge Bottom Overlay */}
-                  <div className="absolute bottom-12 inset-x-3 z-20 p-3 rounded-lg bg-[#0A291E]/85 backdrop-blur-md text-white border border-white/20 shadow-lg text-left">
+                  <div className="absolute bottom-12 inset-x-3 z-20 p-3 rounded-lg bg-[#0A291E]/95 text-white border border-white/20 shadow-lg text-left">
                     <div className="flex items-center gap-2 mb-1">
                       <ShieldCheck className="w-4 h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
                       <span className="text-xs font-bold text-[#FAF9F6] tracking-wide">
@@ -311,7 +303,7 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                             type="button"
                             onClick={() => setActiveSlide(idx)}
                             aria-label={`Buka slide foto ${idx + 1}: ${s.title || "Dokumentasi"}`}
-                            className="p-1 min-h-[44px] flex items-center justify-center focus-visible:outline-none"
+                            className="p-1 min-h-[44px] min-w-[28px] flex items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                           >
                             <span
                               className={`h-1.5 rounded-full transition-all duration-300 block ${
@@ -334,7 +326,7 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
               {/* Dynamic Photo Caption Note with Slide Info (Desktop & Tablet) */}
               <div className="mt-3 hidden md:flex items-start gap-2 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded border border-[#E5E2DC] transition-all duration-300">
                 <span className="font-semibold text-[#0F3D2E] shrink-0 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
+                  <Camera className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                   <span>Dokumentasi:</span>
                 </span>
                 <span className="text-[#1E242B] font-medium transition-opacity duration-300">

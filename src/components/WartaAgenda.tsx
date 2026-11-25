@@ -6,16 +6,10 @@ import Link from "next/link";
 import {
   Calendar,
   Clock,
-  ArrowRight,
   X,
   BookOpen,
   Film,
   Play,
-  Pause,
-  Image as ImageIcon,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
   Eye,
 } from "lucide-react";
 import { Post, Agenda } from "@/lib/db";
@@ -205,7 +199,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
         {/* Section Heading & Category Filter: Jarak Rapat di Mobile */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 pb-3 sm:pb-6 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
               Publikasi dan Informasi Terkini
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -272,7 +266,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                           {featuredPost.category}
                         </span>
                         {featuredPost.mediaType === "video" && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-[#C5A059] text-[#0A291E] shadow-sm animate-badge-pulse">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-bold bg-[#C5A059] text-[#0A291E] shadow-sm">
                             <Film className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Video</span>
                           </span>
@@ -295,19 +289,19 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                           <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
                           <span>{featuredPost.publishedAt}</span>
                         </span>
-                        <span className="text-[#C5A059] shrink-0 font-bold">•</span>
+                        <span className="text-[#85641F] dark:text-[#C5A059] shrink-0 font-bold">•</span>
                         <span className="inline-flex items-center gap-1 shrink-0">
                           <Clock className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
                           <span>{featuredPost.readTime}</span>
                         </span>
-                        <span className="text-[#C5A059] shrink-0 font-bold">•</span>
+                        <span className="text-[#85641F] dark:text-[#C5A059] shrink-0 font-bold">•</span>
                         <span className="truncate shrink min-w-0">
                           <span className="sm:hidden">Humas MA</span>
                           <span className="hidden sm:inline">Oleh: {featuredPost.author}</span>
                         </span>
                       </div>
 
-                      <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] leading-snug group-hover:text-[#B38E46] transition-colors">
+                      <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] leading-snug group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] transition-colors">
                         {featuredPost.title}
                       </h3>
 
@@ -317,11 +311,11 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
 
                       <div className="pt-2">
                         <button
+                          type="button"
                           onClick={() => setActivePost(featuredPost)}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D2E] hover:text-[#C5A059] focus-visible:ring-2 focus-visible:ring-[#C5A059] py-1"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-[#C5A059] py-2 min-h-[44px]"
                         >
                           <span>{featuredPost.mediaType === "video" ? "Tonton Video & Baca Ulasan" : "Baca Warta Lengkap"}</span>
-                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -364,17 +358,10 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                     </div>
 
                     <div className="space-y-1 min-w-0 flex-1">
-                      <span className="text-[10px] font-bold text-[#C5A059] uppercase tracking-wider block">
+                      <span className="text-[10px] font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block">
                         {agenda.category}
                       </span>
-                      <h4
-                        onClick={() => {
-                          if (typeof window !== "undefined" && window.innerWidth < 640) {
-                            setSelectedAgenda(agenda);
-                          }
-                        }}
-                        className="text-sm font-normal text-black leading-snug line-clamp-2 cursor-pointer sm:cursor-default"
-                      >
+                      <h4 className="text-sm font-semibold text-[#1E242B] dark:text-[#FAF9F6] leading-snug line-clamp-2">
                         {agenda.title}
                       </h4>
                       <p className="text-xs text-[#55606D] line-clamp-2 hidden sm:block">
@@ -385,15 +372,15 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                       </p>
                     </div>
 
-                    {/* Ikon Mata di Sebelah Kanan untuk Mode Mobile */}
+                    {/* Tombol Lihat Detail Agenda */}
                     <button
                       type="button"
                       onClick={() => setSelectedAgenda(agenda)}
-                      className="sm:hidden self-center p-1.5 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] text-[#0F3D2E] hover:text-[#C5A059] transition-all shrink-0 shadow-2xs min-w-[32px] min-h-[32px] flex items-center justify-center"
+                      className="sm:hidden self-center p-2 rounded-lg bg-white border border-[#E5E2DC] hover:border-[#C5A059] text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] transition-all shrink-0 shadow-2xs min-w-[44px] min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                       title="Lihat selengkapnya"
                       aria-label={`Lihat selengkapnya: ${agenda.title}`}
                     >
-                      <Eye className="w-4 h-4 text-black hover:text-[#C5A059]" />
+                      <Eye className="w-4 h-4 text-[#0F3D2E] dark:text-[#C5A059]" aria-hidden="true" />
                     </button>
                   </div>
                 );
@@ -410,24 +397,21 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                     onNavigate("kalender");
                   }
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded text-xs font-bold text-white bg-[#0F3D2E] hover:bg-[#0A291E] border border-[#0F3D2E] hover:border-[#C5A059] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 min-h-[44px] group"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded text-xs font-bold text-white bg-[#0F3D2E] hover:bg-[#0A291E] border border-[#0F3D2E] hover:border-[#C5A059] transition-all shadow-sm min-h-[44px]"
               >
                 <Calendar className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
                 <span>Lihat Yang Lain</span>
-                <ArrowRight className="w-4 h-4 text-[#C5A059] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>
           </aside>
 
         </div>
 
-        {/* Row 2: Supporting News Carousel / Slide Bergulir (Jarak Rapat di Mobile) */}
+        {/* Row 2: Supporting News Carousel */}
         {supportingPosts.length > 0 && (
           <div className="space-y-2 sm:space-y-4 pt-3 sm:pt-6 lg:pt-8 border-t border-[#E5E2DC]">
-            {/* Header: Rata Tengah Penuh di Mode Desktop dan Mobile */}
             <div className="text-center max-w-xl mx-auto space-y-1.5 px-4">
               <div className="inline-flex items-center justify-center gap-2 mx-auto">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D2E]">
                   Warta Terkait Lainnya
                 </h3>
@@ -436,7 +420,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                 </span>
               </div>
               <p className="text-[11px] text-[#55606D] text-center">
-                Geser ke samping atau nikmati tayangan slide warta madrasah yang bergulir otomatis.
+                Geser ke samping atau pilih indeks slide di bawah untuk membaca warta madrasah lainnya.
               </p>
             </div>
 
@@ -472,15 +456,14 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                         sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover img-zoom group-hover:scale-105 transition-transform duration-500 ease-out"
                         onError={(e) => {
-                          (e.target as any).src =
-                            "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80";
+                          (e.target as any).src = "/images/hero-santri-halaqah.jpg";
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
                       {/* Overlaid Badges */}
                       <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                        <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#0F3D2E]/90 text-white backdrop-blur-xs border border-white/20 shadow-xs">
+                        <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#0F3D2E] text-white border border-white/20 shadow-xs">
                           {post.category}
                         </span>
                         {post.mediaType === "video" && (
@@ -523,12 +506,11 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                     <button
                       type="button"
                       onClick={() => setActivePost(post)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F3D2E] group-hover:text-[#C5A059] transition-colors min-h-[44px]"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F3D2E] group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] underline-offset-4 hover:underline transition-colors min-h-[44px]"
                     >
                       <span>
                         {post.mediaType === "video" ? "Tonton Video" : "Baca Selengkapnya"}
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#C5A059] group-hover:translate-x-1 transition-transform duration-200" />
                     </button>
                     <span className="text-[11px] text-[#55606D]">
                       {post.readTime}
@@ -551,7 +533,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                       setTimeout(() => setIsHovered(false), 3000);
                     }}
                     aria-label={`Buka slide warta ${dotIdx + 1}`}
-                    className="min-h-[32px] sm:min-h-[44px] min-w-[20px] sm:min-w-[24px] flex items-center justify-center group focus:outline-none"
+                    className="min-h-[44px] min-w-[32px] flex items-center justify-center group rounded-full focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                   >
                     <span
                       className={`h-2 rounded-full transition-all duration-300 ${
@@ -573,7 +555,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
             {/* Header Mini & Link Kalender */}
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F3D2E]">
-                <Calendar className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+                <Calendar className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                 <span>Agenda Terdekat</span>
                 <span className="text-[10px] font-semibold text-[#55606D] bg-[#F3F1EC] px-1.5 py-0.5 rounded">
                   Semester Ganjil
@@ -587,10 +569,9 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                     onNavigate("kalender");
                   }
                 }}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F3D2E] hover:text-[#C5A059]"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] underline-offset-4 hover:underline min-h-[44px]"
               >
                 <span>Lihat Semua</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
               </Link>
             </div>
 
@@ -611,7 +592,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                         key={`${agenda.id}-${idx}`}
                         type="button"
                         onClick={() => setSelectedAgenda(agenda)}
-                        className="inline-flex items-center gap-2 px-3 py-1 mr-3 rounded-lg bg-white/10 hover:bg-[#C5A059] hover:text-[#0A291E] transition-all text-xs border border-white/10 text-white shrink-0 group/item text-left focus:outline-none"
+                        className="inline-flex items-center gap-2 px-3 py-2 mr-3 rounded-lg bg-white/10 hover:bg-[#C5A059] hover:text-[#0A291E] transition-all text-xs border border-white/10 text-white shrink-0 group/item text-left min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                       >
                         <span className="font-bold text-[#C5A059] group-hover/item:text-[#0A291E] text-[10px] bg-[#0A291E] group-hover/item:bg-white/90 px-1.5 py-0.5 rounded uppercase shrink-0">
                           {day} {month}
@@ -748,11 +729,11 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                   </span>
                 </div>
                 <div>
-                  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[#F3F1EC] text-[#C5A059] uppercase tracking-wider">
+                  <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[#F3F1EC] text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider">
                     {selectedAgenda.category}
                   </span>
                   <div className="flex items-center gap-1.5 text-xs text-[#55606D] mt-0.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                     <span>
                       {selectedAgenda.startDate} {selectedAgenda.endDate ? `- ${selectedAgenda.endDate}` : ""}
                     </span>
@@ -763,10 +744,10 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
               <button
                 type="button"
                 onClick={() => setSelectedAgenda(null)}
-                className="p-1.5 text-[#55606D] hover:text-[#1E242B] rounded-full hover:bg-[#F3F1EC] transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
+                className="p-2 text-[#55606D] hover:text-[#1E242B] rounded-full hover:bg-[#F3F1EC] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
                 aria-label="Tutup jendela detail agenda"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -777,7 +758,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
 
               {selectedAgenda.location && (
                 <div className="flex items-center gap-2 text-xs text-[#0F3D2E] bg-[#FAF9F6] p-2.5 rounded border border-[#E5E2DC]">
-                  <span className="font-bold text-[#C5A059]">Lokasi:</span>
+                  <span className="font-bold text-[#85641F] dark:text-[#C5A059]">Lokasi:</span>
                   <span>{selectedAgenda.location}</span>
                 </div>
               )}
@@ -791,7 +772,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
               <button
                 type="button"
                 onClick={() => setSelectedAgenda(null)}
-                className="px-4 py-2 rounded text-xs font-semibold text-[#55606D] hover:bg-[#F3F1EC] transition-colors min-h-[38px]"
+                className="px-4 py-2 rounded text-xs font-semibold text-[#55606D] hover:bg-[#F3F1EC] transition-colors min-h-[44px]"
               >
                 Tutup
               </button>
@@ -804,10 +785,9 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                   }
                   setSelectedAgenda(null);
                 }}
-                className="px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] flex items-center gap-1.5 min-h-[38px]"
+                className="px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] flex items-center gap-1.5 min-h-[44px]"
               >
                 <span>Lihat Semua Agenda</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#C5A059]" />
               </Link>
             </div>
           </div>

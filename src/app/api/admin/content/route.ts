@@ -23,6 +23,7 @@ export async function GET() {
         posts: db.posts,
         ppdbApplications: db.ppdbApplications,
         feedbackMessages: db.feedbackMessages || [],
+        activityLogs: db.activityLogs || [],
       },
     });
   } catch (error) {
@@ -62,8 +63,6 @@ export async function POST(req: NextRequest) {
 
     const db = getDatabase();
     const adminName = userEmail || "Administrator";
-
-    // 1. Action: Bulk update section (e.g. for studentStats or settings or reordered list)
     if (action === "update_section") {
       if (section === "studentStats" || section === "settings") {
         (db as any)[section] = { ...(db as any)[section], ...body.data };
@@ -96,8 +95,6 @@ export async function POST(req: NextRequest) {
         data: (db as any)[section],
       });
     }
-
-    // 2. Action: Save (Create or Update) single item
     if (action === "save_item") {
       if (!item) {
         return NextResponse.json(
@@ -150,8 +147,6 @@ export async function POST(req: NextRequest) {
         list: (db as any)[section],
       });
     }
-
-    // 3. Action: Delete single item
     if (action === "delete_item") {
       const targetId = body.id || body.itemId;
       if (!targetId) {

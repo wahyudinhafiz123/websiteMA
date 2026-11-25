@@ -27,8 +27,8 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold text-[#C5A059] uppercase tracking-wider mb-1">
-              <Camera className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider mb-1">
+              <Camera className="w-4 h-4" aria-hidden="true" />
               <span>Dokumentasi Visual</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -59,10 +59,12 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {filteredItems.map((item) => (
-            <div
+            <button
               key={item.id}
+              type="button"
               onClick={() => setPreviewItem(item)}
-              className="group relative aspect-[4/3] rounded-lg overflow-hidden bg-[#0A291E] border border-[#E5E2DC] shadow-sm cursor-pointer focus-within:ring-2 focus-within:ring-[#C5A059] card-lift"
+              aria-label={`Lihat foto: ${item.title}`}
+              className="group relative text-left aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0A291E] border border-[#E5E2DC] shadow-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-[#C5A059] card-lift"
             >
               <Image
                 src={item.imageUrl}
@@ -86,11 +88,11 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
               </div>
 
               <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="p-1.5 rounded-full bg-white/20 backdrop-blur-md text-white">
-                  <Eye className="w-4 h-4" />
+                <div className="p-1.5 rounded-full bg-black/60 text-white">
+                  <Eye className="w-4 h-4" aria-hidden="true" />
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -114,7 +116,7 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
           >
             <div className="flex items-center justify-between pb-2 border-b border-[#E5E2DC]">
               <div>
-                <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider">
                   {previewItem.category}
                 </span>
                 <h3 className="text-lg font-bold font-editorial text-[#0F3D2E]">

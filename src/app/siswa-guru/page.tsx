@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { Users, Award, GraduationCap, Clock, Sparkles } from "lucide-react";
+import { Users, Award, GraduationCap, Clock, Trophy } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -79,9 +79,9 @@ export default function SiswaGuruPage() {
           </a>
           <a
             href="#ekstrakurikuler"
-            className="px-3 py-1.5 rounded-full bg-[#FAF9F6] hover:bg-[#0F3D2E] text-[#0F3D2E] hover:text-[#C5A059] border border-[#E5E2DC] transition-all shrink-0 flex items-center gap-1.5 min-h-[32px]"
+            className="px-3 py-1.5 rounded-full bg-[#FAF9F6] hover:bg-[#0F3D2E] text-[#0F3D2E] hover:text-[#C5A059] border border-[#E5E2DC] transition-all shrink-0 flex items-center gap-1.5 min-h-[44px]"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Ekstrakurikuler</span>
           </a>
         </div>

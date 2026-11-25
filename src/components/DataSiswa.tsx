@@ -18,8 +18,8 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-bold text-[#0F3D2E] tracking-wider uppercase mb-2 border border-[#E5E2DC]">
-              <Users className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
+              <Users className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Data &amp; Statistik Santri</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -113,7 +113,7 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
                 {stats.maleStudents} Putra
               </span>
               <span className="text-xs text-[#55606D]">•</span>
-              <span className="text-xl font-bold font-editorial text-[#C5A059]">
+              <span className="text-xl font-bold font-editorial text-[#85641F] dark:text-[#C5A059]">
                 {stats.femaleStudents} Putri
               </span>
             </div>
@@ -133,7 +133,7 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
               <span className="text-xs text-[#55606D]">Kelas Representatif</span>
             </div>
             <p className="text-[11px] text-[#55606D] border-t border-[#E5E2DC] pt-2">
-              Rata-rata 28 santri per kelas (kondusif &amp; fokus).
+              Rata-rata {stats.totalClasses > 0 ? Math.round(stats.totalStudents / stats.totalClasses) : 0} santri per kelas (kondusif &amp; fokus).
             </p>
           </div>
 
@@ -143,9 +143,9 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
             </span>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-bold font-editorial text-[#0F3D2E] font-mono">
-                {stats.tahfidzAchievements[0]?.count || 38}
+                {stats.tahfidzAchievements[0]?.count ?? 0}
               </span>
-              <span className="text-xs text-[#C5A059] font-bold">Santri Al-Hafizh</span>
+              <span className="text-xs text-[#85641F] dark:text-[#C5A059] font-bold">Santri Al-Hafizh</span>
             </div>
             <p className="text-[11px] text-[#55606D] border-t border-[#E5E2DC] pt-2">
               Tuntas tasmi&apos; 30 juz sekali duduk dan lulus sanad.
@@ -155,8 +155,6 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
 
         {/* Tab Content Display */}
         <div className="bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
-          
-          {/* TAB 1: KELAS & ROMBEL */}
           {activeTab === "classes" && (
             <div className="space-y-6">
               <div className="max-w-2xl">
@@ -203,8 +201,6 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
               </div>
             </div>
           )}
-
-          {/* TAB 2: CAPAIAN TAHFIDZ */}
           {activeTab === "tahfidz" && (
             <div className="space-y-6">
               <div className="max-w-2xl">
@@ -241,8 +237,6 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
               </div>
             </div>
           )}
-
-          {/* TAB 3: PEMINATAN PROGRAM */}
           {activeTab === "programs" && (
             <div className="space-y-6">
               <div className="max-w-2xl">
@@ -277,8 +271,6 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
               </div>
             </div>
           )}
-
-          {/* TAB 4: ASAL DAERAH */}
           {activeTab === "regions" && (
             <div className="space-y-6">
               <div className="max-w-2xl">

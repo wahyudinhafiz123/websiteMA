@@ -18,7 +18,6 @@ import {
   Link as LinkIcon,
   FileText,
   AlertCircle,
-  Sparkles,
   Info,
 } from "lucide-react";
 import { Agenda, AdminUser, SiteSettings } from "@/lib/db";
@@ -41,13 +40,9 @@ export default function CalendarManager({
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState("Semua");
   const [filterSemester, setFilterSemester] = useState("Semua");
-
-  // State Editor Agenda (Tambah / Edit)
   const [editingAgenda, setEditingAgenda] = useState<Partial<Agenda> | null>(null);
   const [savingAgenda, setSavingAgenda] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-
-  // Form Fields Agenda
   const [formTitle, setFormTitle] = useState("");
   const [formCategory, setFormCategory] = useState<Agenda["category"]>("Akademik");
   const [formSemester, setFormSemester] = useState<"Ganjil" | "Genap">("Ganjil");
@@ -56,16 +51,12 @@ export default function CalendarManager({
   const [formEndDate, setFormEndDate] = useState("");
   const [formLocation, setFormLocation] = useState("");
   const [formDescription, setFormDescription] = useState("");
-
-  // State Modal Pengaturan Kalender & PDF
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [savingConfig, setSavingConfig] = useState(false);
   const [uploadingPdf, setUploadingPdf] = useState(false);
   const [pdfUploadError, setPdfUploadError] = useState<string | null>(null);
   const [pdfInputMode, setPdfInputMode] = useState<"link" | "upload">("upload");
   const pdfFileInputRef = useRef<HTMLInputElement>(null);
-
-  // Form Fields Config
   const [cfgAcademicYear, setCfgAcademicYear] = useState(
     settings.academicCalendar?.academicYear || "2026/2027"
   );
@@ -86,8 +77,6 @@ export default function CalendarManager({
     settings.academicCalendar?.notice ||
       "Jadwal kegiatan dapat mengalami penyesuaian mengikuti arahan resmi Kanwil Kementerian Agama Provinsi Jambi dan ketetapan musyawarah dewan asatidz madrasah."
   );
-
-  // Filter Agendas
   const filteredAgendas = agendas.filter((item) => {
     if (filterCategory !== "Semua" && item.category !== filterCategory) return false;
     if (filterSemester !== "Semua" && item.semester !== filterSemester) return false;
@@ -208,8 +197,6 @@ export default function CalendarManager({
       setDeletingId(null);
     }
   };
-
-  // Upload PDF Handler
   const handlePdfUpload = async (file: File) => {
     if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
       setPdfUploadError("Hanya berkas berformat PDF (.pdf) yang diperbolehkan.");
@@ -250,8 +237,6 @@ export default function CalendarManager({
       setUploadingPdf(false);
     }
   };
-
-  // Save Settings Config
   const handleSaveConfig = async (e: React.FormEvent) => {
     e.preventDefault();
     setSavingConfig(true);
@@ -295,14 +280,13 @@ export default function CalendarManager({
 
   return (
     <div className="space-y-6">
-      {/* HEADER SECTION */}
       <div className="bg-white p-6 rounded-lg border border-[#E5E2DC] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1 rounded bg-[#153E75] text-[#D4AF37]">
+            <span className="p-1 rounded bg-[#0F3D2E] text-[#C5A059]">
               <CalendarDays className="w-4 h-4" aria-hidden="true" />
             </span>
-            <h2 className="text-lg font-bold font-sans text-[#153E75]">
+            <h2 className="text-lg font-bold font-sans text-[#0F3D2E]">
               Kelola Kalender Akademik &amp; Agenda Pesantren
             </h2>
           </div>
@@ -315,27 +299,25 @@ export default function CalendarManager({
           <button
             type="button"
             onClick={() => setShowConfigModal(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#153E75] text-xs font-semibold hover:border-[#D4AF37] transition-all min-h-[44px]"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#0F3D2E] text-xs font-semibold hover:border-[#C5A059] transition-all min-h-[44px]"
           >
-            <FileText className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+            <FileText className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
             <span>Pengaturan Dokumen &amp; Semester</span>
           </button>
 
           <button
             type="button"
             onClick={() => openEditor()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] shadow-sm transition-all min-h-[44px]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] shadow-sm transition-all min-h-[44px]"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+            <Plus className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
             <span>Tambah Agenda Baru</span>
           </button>
         </div>
       </div>
 
-      {/* FILTER & PENCARIAN */}
       <div className="bg-white p-4 rounded-lg border border-[#E5E2DC] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          {/* Semester Filter */}
           <div className="flex items-center gap-1 p-0.5 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-xs">
             {["Semua", "Ganjil", "Genap"].map((sem) => (
               <button
@@ -344,20 +326,18 @@ export default function CalendarManager({
                 onClick={() => setFilterSemester(sem)}
                 className={`px-2.5 py-1 rounded text-xs font-bold transition-all min-h-[34px] ${
                   filterSemester === sem
-                    ? "bg-[#153E75] text-white"
-                    : "text-[#55606D] hover:text-[#153E75]"
+                    ? "bg-[#0F3D2E] text-white"
+                    : "text-[#55606D] hover:text-[#0F3D2E]"
                 }`}
               >
                 {sem === "Semua" ? "Semua Semester" : `Sem. ${sem}`}
               </button>
             ))}
           </div>
-
-          {/* Kategori Dropdown */}
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-semibold text-[#1E242B] focus:outline-none focus:border-[#D4AF37] min-h-[38px]"
+            className="px-3 py-1.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] font-semibold text-[#1E242B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] min-h-[38px]"
           >
             <option value="Semua">Semua Kategori</option>
             <option value="Akademik">Akademik &amp; KBM</option>
@@ -367,8 +347,6 @@ export default function CalendarManager({
             <option value="Libur">Libur Santri</option>
           </select>
         </div>
-
-        {/* Input Search */}
         <div className="relative w-full sm:w-64">
           <Search className="w-3.5 h-3.5 text-[#55606D] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -376,16 +354,15 @@ export default function CalendarManager({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari kegiatan, tanggal..."
-            className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] min-h-[44px]"
+            className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] min-h-[44px]"
           />
         </div>
       </div>
 
-      {/* TABEL DAFTAR AGENDA */}
       <div className="bg-white rounded-lg border border-[#E5E2DC] shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs divide-y divide-[#E5E2DC]">
-            <thead className="bg-[#FAF9F6] text-[#153E75] font-bold">
+            <thead className="bg-[#FAF9F6] text-[#0F3D2E] font-bold">
               <tr>
                 <th className="px-4 py-3 w-12 text-center">No</th>
                 <th className="px-4 py-3 w-48">Tanggal &amp; Rentang</th>
@@ -409,7 +386,7 @@ export default function CalendarManager({
                     <td className="px-4 py-3 text-center text-[#55606D] font-mono">
                       {idx + 1}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-[#153E75] whitespace-nowrap">
+                    <td className="px-4 py-3 font-semibold text-[#0F3D2E] whitespace-nowrap">
                       {agenda.startDate}
                       {agenda.endDate ? ` s.d. ${agenda.endDate}` : ""}
                     </td>
@@ -437,7 +414,7 @@ export default function CalendarManager({
                         <button
                           type="button"
                           onClick={() => openEditor(agenda)}
-                          className="p-1.5 rounded hover:bg-[#FAF9F6] text-[#153E75] hover:text-[#D4AF37] transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
+                          className="p-1.5 rounded hover:bg-[#FAF9F6] text-[#0F3D2E] hover:text-[#C5A059] transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center"
                           title="Edit agenda"
                         >
                           <Edit className="w-4 h-4" />
@@ -465,14 +442,13 @@ export default function CalendarManager({
         </div>
       </div>
 
-      {/* MODAL 1: FORM TAMBAH / EDIT AGENDA */}
       {editingAgenda && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-2xl max-w-lg w-full p-6 space-y-5 animate-scale-up my-8">
             <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <Calendar className="w-5 h-5 text-[#C5A059]" />
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {editingAgenda.id ? "Edit Agenda Kalender" : "Tambah Agenda Baru"}
                 </h3>
               </div>
@@ -496,7 +472,7 @@ export default function CalendarManager({
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="Contoh: Penilaian Akhir Semester (PAS) Ganjil"
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
@@ -508,7 +484,7 @@ export default function CalendarManager({
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value as Agenda["category"])}
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                   >
                     <option value="Akademik">Akademik &amp; KBM</option>
                     <option value="Ujian">Ujian &amp; Evaluasi</option>
@@ -526,7 +502,7 @@ export default function CalendarManager({
                   <select
                     value={formSemester}
                     onChange={(e) => setFormSemester(e.target.value as "Ganjil" | "Genap")}
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                   >
                     <option value="Ganjil">Semester Ganjil</option>
                     <option value="Genap">Semester Genap</option>
@@ -545,7 +521,7 @@ export default function CalendarManager({
                     value={formStartDate}
                     onChange={(e) => setFormStartDate(e.target.value)}
                     placeholder="Contoh: 1 Desember 2026"
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                   />
                 </div>
 
@@ -558,7 +534,7 @@ export default function CalendarManager({
                     value={formEndDate}
                     onChange={(e) => setFormEndDate(e.target.value)}
                     placeholder="Contoh: 12 Desember 2026"
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                   />
                 </div>
               </div>
@@ -572,7 +548,7 @@ export default function CalendarManager({
                   value={formLocation}
                   onChange={(e) => setFormLocation(e.target.value)}
                   placeholder="Contoh: Gedung Belajar Ibnu Sina & Ruang CBT"
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
@@ -585,7 +561,7 @@ export default function CalendarManager({
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Tuliskan keterangan detail kegiatan untuk wali santri..."
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
@@ -600,12 +576,12 @@ export default function CalendarManager({
                 <button
                   type="submit"
                   disabled={savingAgenda}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] min-h-[44px]"
                 >
                   {savingAgenda ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
                   )}
                   <span>Simpan Agenda</span>
                 </button>
@@ -615,14 +591,13 @@ export default function CalendarManager({
         </div>
       )}
 
-      {/* MODAL 2: PENGATURAN KALENDER AKADEMIK & DOKUMEN PDF */}
       {showConfigModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-2xl max-w-lg w-full p-6 space-y-5 animate-scale-up my-8">
             <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <FileText className="w-5 h-5 text-[#C5A059]" />
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   Pengaturan Dokumen &amp; Info Kalender
                 </h3>
               </div>
@@ -647,7 +622,7 @@ export default function CalendarManager({
                     value={cfgAcademicYear}
                     onChange={(e) => setCfgAcademicYear(e.target.value)}
                     placeholder="Contoh: 2026/2027"
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37] font-bold"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] font-bold"
                   />
                 </div>
 
@@ -658,7 +633,7 @@ export default function CalendarManager({
                   <select
                     value={cfgActiveSemester}
                     onChange={(e) => setCfgActiveSemester(e.target.value as any)}
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                   >
                     <option value="Ganjil">Semester Ganjil</option>
                     <option value="Genap">Semester Genap</option>
@@ -675,11 +650,10 @@ export default function CalendarManager({
                   rows={2}
                   value={cfgDescription}
                   onChange={(e) => setCfgDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
-              {/* DOKUMEN PDF KALENDER DENGAN 2 CARA (LINK ATAU UPLOAD) */}
               <div className="space-y-2 p-3.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#1E242B]">
@@ -691,7 +665,7 @@ export default function CalendarManager({
                       onClick={() => setPdfInputMode("upload")}
                       className={`px-2.5 py-1 rounded font-semibold transition-all ${
                         pdfInputMode === "upload"
-                          ? "bg-[#153E75] text-white"
+                          ? "bg-[#0F3D2E] text-white"
                           : "bg-white text-[#55606D] border border-[#E5E2DC]"
                       }`}
                     >
@@ -702,7 +676,7 @@ export default function CalendarManager({
                       onClick={() => setPdfInputMode("link")}
                       className={`px-2.5 py-1 rounded font-semibold transition-all ${
                         pdfInputMode === "link"
-                          ? "bg-[#153E75] text-white"
+                          ? "bg-[#0F3D2E] text-white"
                           : "bg-white text-[#55606D] border border-[#E5E2DC]"
                       }`}
                     >
@@ -726,10 +700,10 @@ export default function CalendarManager({
 
                     <div
                       onClick={() => pdfFileInputRef.current?.click()}
-                      className="border-2 border-dashed border-[#D4AF37]/50 hover:border-[#D4AF37] bg-white p-4 rounded-lg text-center cursor-pointer transition-colors space-y-1"
+                      className="border-2 border-dashed border-[#C5A059]/50 hover:border-[#C5A059] bg-white p-4 rounded-lg text-center cursor-pointer transition-colors space-y-1"
                     >
-                      <UploadCloud className="w-6 h-6 text-[#D4AF37] mx-auto" />
-                      <span className="text-xs font-bold text-[#153E75] block">
+                      <UploadCloud className="w-6 h-6 text-[#C5A059] mx-auto" />
+                      <span className="text-xs font-bold text-[#0F3D2E] block">
                         {uploadingPdf
                           ? "Sedang mengunggah berkas PDF..."
                           : "Klik untuk memilih berkas PDF dari komputer"}
@@ -752,14 +726,12 @@ export default function CalendarManager({
                       value={cfgPdfUrl}
                       onChange={(e) => setCfgPdfUrl(e.target.value)}
                       placeholder="https://... atau /docs/kalender.pdf"
-                      className="w-full px-3 py-2 text-xs rounded bg-white border border-[#E5E2DC] font-mono focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full px-3 py-2 text-xs rounded bg-white border border-[#E5E2DC] font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                     />
                   </div>
                 )}
-
-                {/* Tautan aktif saat ini */}
                 {cfgPdfUrl && (
-                  <div className="flex items-center justify-between text-[11px] text-[#153E75] bg-white p-2 rounded border border-[#E5E2DC]">
+                  <div className="flex items-center justify-between text-[11px] text-[#0F3D2E] bg-white p-2 rounded border border-[#E5E2DC]">
                     <span className="truncate max-w-[280px]">
                       Tautan Aktif: <strong>{cfgPdfUrl}</strong>
                     </span>
@@ -767,7 +739,7 @@ export default function CalendarManager({
                       href={cfgPdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#D4AF37] hover:underline font-bold shrink-0 ml-2"
+                      className="text-[#0F3D2E] hover:text-[#85641F] dark:text-[#C5A059] hover:underline font-bold shrink-0 ml-2"
                     >
                       Uji Buka
                     </a>
@@ -783,7 +755,7 @@ export default function CalendarManager({
                   rows={2}
                   value={cfgNotice}
                   onChange={(e) => setCfgNotice(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
               </div>
 
@@ -798,12 +770,12 @@ export default function CalendarManager({
                 <button
                   type="submit"
                   disabled={savingConfig}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] min-h-[44px]"
                 >
                   {savingConfig ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#C5A059]" />
                   )}
                   <span>Simpan Pengaturan</span>
                 </button>

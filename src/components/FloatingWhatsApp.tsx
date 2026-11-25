@@ -29,11 +29,9 @@ export default function FloatingWhatsApp({
         rel="noopener noreferrer"
         title="Tanya Admin via WhatsApp"
         aria-label="Tanya Admin via WhatsApp"
-        className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-white border-2 border-white group"
+        className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#157A3D] hover:bg-[#106130] text-white shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#C5A059] border-2 border-white group"
       >
-        <span className="animate-ping absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-white opacity-80" />
-        <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#0F3D2E] border border-white" />
-        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-[#25D366]" aria-hidden="true" />
+        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" aria-hidden="true" />
       </a>
     </aside>
   );

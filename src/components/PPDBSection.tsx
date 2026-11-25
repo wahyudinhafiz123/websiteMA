@@ -284,7 +284,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase border border-[#E5E2DC]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
             <span>Penerimaan Peserta Didik Baru (PPDB)</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -341,8 +340,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
             </button>
           </div>
         </div>
-
-        {/* TAB 1: FORMULIR PENDAFTARAN */}
         {activeTab === "form" && (
           <div
             className="max-w-3xl mx-auto border rounded-2xl p-6 sm:p-10 shadow-sm animate-fade-up transition-colors"
@@ -376,7 +373,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                   </div>
                   <div className="flex justify-between text-xs">
                     <span className="text-[#55606D]">Pilihan Program:</span>
-                    <span className="font-semibold text-[#C5A059]">{formSuccess.program}</span>
+                    <span className="font-semibold text-[#85641F] dark:text-[#C5A059]">{formSuccess.program}</span>
                   </div>
                 </div>
 
@@ -435,11 +432,9 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder="Contoh: Muhammad Zaki Al-Fatih"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
-
-                  {/* NISN */}
                   <div>
                     <label className="block text-xs font-bold mb-1">
                       NISN (10 Digit Angka) *
@@ -452,7 +447,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.nisn}
                       onChange={(e) => setFormData({ ...formData, nisn: e.target.value })}
                       placeholder="Contoh: 0098123456"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none font-mono text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] font-mono text-[#1E242B]"
                     />
                   </div>
 
@@ -469,7 +464,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                           gender: e.target.value as "Laki-laki" | "Perempuan",
                         })
                       }
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     >
                       <option value="Laki-laki">Laki-laki (Santriwan)</option>
                       <option value="Perempuan">Perempuan (Santriwati)</option>
@@ -487,7 +482,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.birthPlace}
                       onChange={(e) => setFormData({ ...formData, birthPlace: e.target.value })}
                       placeholder="Contoh: Sarolangun"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
 
@@ -501,7 +496,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       required
                       value={formData.birthDate}
                       onChange={(e) => setFormData({ ...formData, birthDate: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
 
@@ -516,7 +511,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.originSchool}
                       onChange={(e) => setFormData({ ...formData, originSchool: e.target.value })}
                       placeholder="Contoh: MTs Negeri 1 Sarolangun"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
 
@@ -533,7 +528,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                           programChoice: e.target.value as any,
                         })
                       }
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none font-semibold text-[#0F3D2E]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] font-semibold text-[#0F3D2E]"
                     >
                       <option value="Takhassus Tahfidz Al-Qur'an">
                         Takhassus Tahfidz Al-Qur&apos;an (Target 30 Juz Bersanad)
@@ -558,7 +553,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.parentName}
                       onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
                       placeholder="Contoh: H. Hendra Wijaya"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
 
@@ -573,7 +568,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.parentPhone}
                       onChange={(e) => setFormData({ ...formData, parentPhone: e.target.value })}
                       placeholder="Contoh: 081274556677"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
 
@@ -588,12 +583,10 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                       value={formData.address}
                       onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                       placeholder="Jalan, RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten, Provinsi"
-                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                      className="w-full px-3.5 py-2.5 text-sm rounded bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                     />
                   </div>
                 </div>
-
-                {/* DYNAMIC FORM FIELDS (MODEL GOOGLE FORM: UPLOAD BERKAS, PILIHAN, ISI SINGKAT) */}
                 {formFields.length > 0 && (
                   <div className="pt-6 border-t border-black/10 space-y-4">
                     <div className="space-y-0.5">
@@ -625,8 +618,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                             <label className="block text-xs font-bold mb-1">
                               {field.label} {field.required && <span className="text-rose-600">*</span>}
                             </label>
-
-                            {/* TIPE 1: FILE UPLOAD (PDF ATAU GAMBAR) */}
                             {field.type === "file" && (
                               <div className="p-4 rounded-xl border border-dashed border-black/20 bg-white/50 space-y-2">
                                 {answer ? (
@@ -704,8 +695,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                 )}
                               </div>
                             )}
-
-                            {/* TIPE 2: ISI SINGKAT (TEXT) */}
                             {field.type === "text" && (
                               <input
                                 type="text"
@@ -715,11 +704,9 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                   setCustomAnswers({ ...customAnswers, [field.id]: e.target.value })
                                 }
                                 placeholder={field.placeholder || "Jawaban singkat..."}
-                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                               />
                             )}
-
-                            {/* TIPE 3: ANGKA (NUMBER) */}
                             {field.type === "number" && (
                               <input
                                 type="number"
@@ -729,11 +716,9 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                   setCustomAnswers({ ...customAnswers, [field.id]: e.target.value })
                                 }
                                 placeholder={field.placeholder || "0"}
-                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                               />
                             )}
-
-                            {/* TIPE 4: PARAGRAF (TEXTAREA) */}
                             {field.type === "textarea" && (
                               <textarea
                                 rows={3}
@@ -743,11 +728,9 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                   setCustomAnswers({ ...customAnswers, [field.id]: e.target.value })
                                 }
                                 placeholder={field.placeholder || "Tuliskan keterangan..."}
-                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none text-[#1E242B]"
+                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] text-[#1E242B]"
                               />
                             )}
-
-                            {/* TIPE 5: PILIHAN DROPDOWN (SELECT) */}
                             {field.type === "select" && (
                               <select
                                 required={field.required}
@@ -755,7 +738,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                 onChange={(e) =>
                                   setCustomAnswers({ ...customAnswers, [field.id]: e.target.value })
                                 }
-                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none font-medium text-[#1E242B]"
+                                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-white border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] font-medium text-[#1E242B]"
                               >
                                 <option value="">-- Pilih Salah Satu --</option>
                                 {field.options?.map((opt) => (
@@ -765,8 +748,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                 ))}
                               </select>
                             )}
-
-                            {/* TIPE 6: PILIHAN GANDA (RADIO) */}
                             {field.type === "radio" && (
                               <div className="space-y-1.5 pt-1">
                                 {field.options?.map((opt) => (
@@ -789,8 +770,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                                 ))}
                               </div>
                             )}
-
-                            {/* TIPE 7: KOTAK CENTANG (CHECKBOX) */}
                             {field.type === "checkbox" && (
                               <div className="space-y-1.5 pt-1">
                                 {field.options?.map((opt) => {
@@ -875,8 +854,6 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
             )}
           </div>
         )}
-
-        {/* TAB 2: CEK STATUS PENDAFTARAN (3 STATES: Empty, Loading, Found/Error) */}
         {activeTab === "check" && (
           <div className="max-w-2xl mx-auto space-y-6 animate-fade-up">
             <div className="bg-[#FAF9F6] border border-[#E5E2DC] rounded-xl p-6 sm:p-8 space-y-4">
@@ -895,7 +872,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Ketik No. Registrasi atau NISN..."
-                  className="flex-1 px-4 py-2.5 rounded bg-white border border-[#E5E2DC] text-sm focus:border-[#C5A059] focus:outline-none min-h-[44px]"
+                  className="flex-1 px-4 py-2.5 rounded bg-white border border-[#E5E2DC] text-sm focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                 />
                 <button
                   type="submit"
@@ -1039,13 +1016,11 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
             )}
           </div>
         )}
-
-        {/* TAB 3: SYARAT & ALUR SELEKSI */}
         {activeTab === "info" && (
           <div className="max-w-4xl mx-auto space-y-8 animate-fade-up">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-[#FAF9F6] p-6 rounded-lg border border-[#E5E2DC] space-y-2 card-lift">
-                <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block">
                   Informasi Gelombang
                 </span>
                 <h4 className="text-base font-bold font-editorial text-[#0F3D2E]">
@@ -1057,7 +1032,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
               </div>
 
               <div className="bg-[#FAF9F6] p-6 rounded-lg border border-[#E5E2DC] space-y-2">
-                <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block">
                   Infaq Pendaftaran
                 </span>
                 <h4 className="text-base font-bold font-editorial text-[#0F3D2E]">
@@ -1069,7 +1044,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
               </div>
 
               <div className="bg-[#FAF9F6] p-6 rounded-lg border border-[#E5E2DC] space-y-2">
-                <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block">
                   Kuota Penerimaan
                 </span>
                 <h4 className="text-base font-bold font-editorial text-[#0F3D2E]">

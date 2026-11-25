@@ -49,9 +49,9 @@ export default function PageBanner({
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white border border-[#E5E2DC] hover:border-[#C5A059] text-[#0F3D2E] font-semibold transition-all shadow-2xs hover:shadow-xs min-h-[36px]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white border border-[#E5E2DC] hover:border-[#C5A059] text-[#0F3D2E] font-semibold transition-all shadow-2xs hover:shadow-xs min-h-[44px]"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#C5A059]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
             <span className="hidden sm:inline">Kembali ke Beranda Utama</span>
             <span className="sm:hidden">Beranda</span>
           </Link>
@@ -59,7 +59,7 @@ export default function PageBanner({
       </div>
 
       {/* Hero Page Title */}
-      <div className="py-8 sm:py-12 px-4 sm:px-8 relative overflow-hidden bg-radial-[at_top_right] from-[#C5A059]/10 via-transparent to-transparent">
+      <div className="py-8 sm:py-12 px-4 sm:px-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#0F3D2E] text-white text-xs font-bold tracking-wider uppercase shadow-xs">
             {Icon && <Icon className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />}

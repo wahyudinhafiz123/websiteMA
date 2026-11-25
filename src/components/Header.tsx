@@ -9,14 +9,13 @@ import {
   Search,
   Menu,
   X,
-  ArrowUpRight,
   ChevronDown,
   Award,
   BookOpen,
   Users,
   GraduationCap,
   Clock,
-  Sparkles,
+  Trophy,
   Volume2,
 } from "lucide-react";
 
@@ -84,7 +83,7 @@ export default function Header({
     { id: "prestasi", href: "/siswa-guru#prestasi", label: "Prestasi", desc: "Kelulusan alumni & beasiswa", icon: Award },
     { id: "data-siswa", href: "/siswa-guru#data-siswa", label: "Data Siswa", desc: "Statistik & demografi santri", icon: GraduationCap },
     { id: "jadwal-santri", href: "/siswa-guru#jadwal-santri", label: "Kegiatan 24 Jam", desc: "Rutinitas ibadah & asrama", icon: Clock },
-    { id: "ekstrakurikuler", href: "/siswa-guru#ekstrakurikuler", label: "Ekstrakurikuler", desc: "Panahan, sains, thifan, dll", icon: Sparkles },
+    { id: "ekstrakurikuler", href: "/siswa-guru#ekstrakurikuler", label: "Ekstrakurikuler", desc: "Panahan, sains, thifan, dll", icon: Trophy },
   ];
 
   const isProfilActive = ["profil", "akademik"].includes(activeSection || "");
@@ -206,8 +205,6 @@ export default function Header({
             >
               Berita
             </Link>
-
-            {/* DROPDOWN MENU: PROFIL */}
             <div
               ref={profilDropdownRef}
               className="relative"
@@ -239,7 +236,7 @@ export default function Header({
                   aria-label="Sub-menu Profil"
                   className="absolute top-full left-0 w-64 bg-white rounded-lg border border-[#E5E2DC] shadow-xl py-2 z-50 animate-fade-down space-y-0.5"
                 >
-                  <div className="px-3 py-1.5 border-b border-[#E5E2DC] text-[10px] font-bold text-[#C5A059] uppercase tracking-wider">
+                  <div className="px-3 py-1.5 border-b border-[#E5E2DC] text-[10px] font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider">
                     Menu Profil Madrasah
                   </div>
 
@@ -285,8 +282,6 @@ export default function Header({
                 </div>
               )}
             </div>
-
-            {/* MENU: SISWA & GURU (DENGAN DROPDOWN SUB-MENU) */}
             <div
               ref={dropdownRef}
               className="relative"
@@ -318,7 +313,7 @@ export default function Header({
                   aria-label="Sub-menu Siswa dan Guru"
                   className="absolute top-full left-0 w-64 bg-white rounded-lg border border-[#E5E2DC] shadow-xl py-2 z-50 animate-fade-down space-y-0.5"
                 >
-                  <div className="px-3 py-1.5 border-b border-[#E5E2DC] text-[10px] font-bold text-[#C5A059] uppercase tracking-wider">
+                  <div className="px-3 py-1.5 border-b border-[#E5E2DC] text-[10px] font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider">
                     Menu Siswa &amp; Guru
                   </div>
 
@@ -409,14 +404,13 @@ export default function Header({
           <div className="hidden md:flex items-center gap-2 lg:gap-3">
             <Link
               href="/ppdb"
-              className={`inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3 py-2 lg:px-5 lg:py-2.5 rounded text-xs lg:text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[38px] lg:min-h-[44px] ${
+              className={`inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 py-2 lg:px-5 lg:py-2.5 rounded text-xs lg:text-sm font-semibold transition-all shadow-sm focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px] ${
                 activeSection === "ppdb"
                   ? "bg-[#C5A059] text-[#0A291E] border border-[#C5A059]"
                   : "text-white bg-[#0F3D2E] hover:bg-[#0A291E] border border-[#0F3D2E]"
               }`}
             >
               <span><span className="hidden xl:inline">Daftar </span>PPDB Online</span>
-              <ArrowUpRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#C5A059]" aria-hidden="true" />
             </Link>
             <ThemeToggle />
           </div>
@@ -436,8 +430,6 @@ export default function Header({
           </div>
         </div>
       </div>
-
-      {/* RUNNING TEXT (TEKS PENGUMUMAN BERJALAN DI BAWAH NAVBAR) */}
       {isRunningTextEnabled && (
         <div
           className="bg-[#0A291E] text-white border-t border-[#C5A059]/40 border-b border-[#0F3D2E] py-2 overflow-hidden shadow-xs select-none"
@@ -447,10 +439,6 @@ export default function Header({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
             {/* Badge Label Kiri */}
             <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#0F3D2E] border border-[#C5A059]/60 text-[#C5A059] text-[10px] sm:text-xs font-bold tracking-wider uppercase shrink-0 z-10 shadow-xs">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C5A059] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C5A059]"></span>
-              </span>
               <Volume2 className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
               <span>{runningText?.label || "Info Terkini"}</span>
             </div>
@@ -536,13 +524,13 @@ export default function Header({
 
               {/* Sub-menu Profil Baru Muncul Ketika Diklik */}
               {mobileProfilOpen && (
-                <div className="pl-3 pr-1 py-1 space-y-1 mt-1 border-l-2 border-[#C5A059]/40 ml-3 animate-fade-down">
+                <div className="pl-4 pr-1 py-1 space-y-1 mt-1 ml-2 animate-fade-down">
                   <Link
                     href="/profil"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded text-xs text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC] font-semibold transition-colors min-h-[38px]"
+                    className="flex items-center gap-2 px-3 py-2 rounded text-xs text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC] font-semibold transition-colors min-h-[44px]"
                   >
-                    <Award className="w-3.5 h-3.5 text-[#C5A059]" />
+                    <Award className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                     <span>Semua Profil &amp; Kalam Mudir</span>
                   </Link>
                   {profilItems.map((sub) => {
@@ -553,13 +541,13 @@ export default function Header({
                         key={sub.id}
                         href={sub.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors min-h-[38px] ${
+                        className={`flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors min-h-[44px] ${
                           isSubActive
                             ? "bg-[#0F3D2E] text-white font-bold"
                             : "text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC]"
                         }`}
                       >
-                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#55606D]"}`} />
+                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#55606D]"}`} aria-hidden="true" />
                         <span>{sub.label}</span>
                       </Link>
                     );
@@ -590,13 +578,13 @@ export default function Header({
 
               {/* Sub-menu Siswa & Guru Baru Muncul Ketika Diklik */}
               {mobileSiswaGuruOpen && (
-                <div className="pl-3 pr-1 py-1 space-y-1 mt-1 border-l-2 border-[#C5A059]/40 ml-3 animate-fade-down">
+                <div className="pl-4 pr-1 py-1 space-y-1 mt-1 ml-2 animate-fade-down">
                   <Link
                     href="/siswa-guru"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded text-xs text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC] font-semibold transition-colors min-h-[38px]"
+                    className="flex items-center gap-2 px-3 py-2 rounded text-xs text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC] font-semibold transition-colors min-h-[44px]"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#C5A059]" />
+                    <Users className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                     <span>Semua Siswa &amp; Guru</span>
                   </Link>
                   {siswaGuruItems.map((sub) => {
@@ -607,13 +595,13 @@ export default function Header({
                         key={sub.id}
                         href={sub.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors min-h-[38px] ${
+                        className={`flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors min-h-[44px] ${
                           isSubActive
                             ? "bg-[#0F3D2E] text-white font-bold"
                             : "text-[#55606D] hover:text-[#0F3D2E] hover:bg-[#F3F1EC]"
                         }`}
                       >
-                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#55606D]"}`} />
+                        <SubIcon className={`w-3.5 h-3.5 ${isSubActive ? "text-[#C5A059]" : "text-[#55606D]"}`} aria-hidden="true" />
                         <span>{sub.label}</span>
                       </Link>
                     );
@@ -655,10 +643,10 @@ export default function Header({
             <Link
               href="/ppdb"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-left px-3 py-2.5 rounded text-[#C5A059] font-semibold hover:bg-[#F3F1EC] flex items-center justify-between min-h-[44px]"
+              className="w-full text-left px-3 py-2.5 rounded text-[#85641F] dark:text-[#C5A059] font-semibold hover:bg-[#F3F1EC] flex items-center justify-between min-h-[44px]"
             >
               <span>Cek Status Pendaftaran</span>
-              <Search className="w-4 h-4" />
+              <Search className="w-4 h-4" aria-hidden="true" />
             </Link>
           </nav>
 
@@ -675,7 +663,6 @@ export default function Header({
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded font-semibold text-white bg-[#0F3D2E] hover:bg-[#0A291E] min-h-[44px]"
             >
               <span>Daftar PPDB Online</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C5A059]" />
             </Link>
           </div>
         </div>

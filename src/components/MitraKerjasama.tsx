@@ -315,9 +315,8 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
                   setSelectedPartner(partner);
                 }
               }}
-              className="group relative flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-lg bg-white dark:bg-[#0D274C] border border-[#E5E2DC] hover:border-[#C5A059] shadow-2xs hover:shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer shrink-0 w-[180px] sm:w-[210px]"
+              className="group relative flex items-center gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-lg bg-white dark:bg-[#131a17] border border-[#E5E2DC] hover:border-[#C5A059] shadow-2xs hover:shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer shrink-0 w-[180px] sm:w-[210px]"
             >
-              {/* Emblem Logo Ringkas & Proporsional */}
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-[#FAF9F6] border border-[#E5E2DC] group-hover:border-[#C5A059] transition-all shrink-0 flex items-center justify-center p-0.5 overflow-hidden [&>svg]:w-full [&>svg]:h-full">
                 {partner.logoUrl ? (
                   <div className="w-full h-full relative rounded overflow-hidden bg-white shrink-0 flex items-center justify-center">
@@ -334,9 +333,8 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
                 )}
               </div>
 
-              {/* Teks Identitas Logo Simpel & Rapi */}
               <div className="min-w-0 flex-1 text-left">
-                <h4 className="text-xs sm:text-sm font-bold font-editorial text-[#0F3D2E] dark:text-white group-hover:text-[#B38E46] transition-colors leading-snug truncate">
+                <h4 className="text-xs sm:text-sm font-bold font-editorial text-[#0F3D2E] dark:text-white group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] transition-colors leading-snug truncate">
                   {partner.name}
                 </h4>
                 <p className="text-[10px] text-[#55606D] truncate leading-tight mt-0.5 font-medium">
@@ -348,7 +346,6 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
         </div>
       </div>
 
-      {/* Modal Detail Informasi Mitra Saat Diklik (Tema Putih Biru) */}
       {selectedPartner && (
         <div
           role="dialog"
@@ -361,10 +358,10 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
           }}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#0D274C] rounded-2xl border border-blue-200 dark:border-blue-700/80 shadow-2xl p-6 space-y-5 text-center relative"
+            className="w-full max-w-md bg-white dark:bg-[#131a17] rounded-2xl border border-[#E5E2DC] shadow-2xl p-6 space-y-5 text-center relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mx-auto w-16 h-16 rounded-2xl bg-blue-50/80 dark:bg-[#153E75]/50 border border-blue-100 dark:border-blue-700/60 flex items-center justify-center shadow-sm overflow-hidden">
+            <div className="mx-auto w-16 h-16 rounded-2xl bg-[#FAF9F6] border border-[#E5E2DC] flex items-center justify-center shadow-sm overflow-hidden">
               {selectedPartner.logoUrl ? (
                 <div className="w-14 h-14 relative rounded-xl overflow-hidden bg-white flex items-center justify-center">
                   <Image
@@ -381,23 +378,23 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
             </div>
 
             <div className="space-y-1 text-center">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-700 text-[#153E75] dark:text-sky-300 inline-block">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF9F6] border border-[#C5A059]/40 text-[#85641F] dark:text-[#C5A059] inline-block">
                 {selectedPartner.category}
               </span>
-              <h4 id="partner-modal-title" className="text-lg sm:text-xl font-bold font-editorial text-[#153E75] dark:text-white">
+              <h4 id="partner-modal-title" className="text-lg sm:text-xl font-bold font-editorial text-[#0F3D2E] dark:text-white">
                 {selectedPartner.fullName}
               </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+              <p className="text-xs text-[#55606D] font-medium">
                 {selectedPartner.location}
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-blue-50/60 dark:bg-[#153E75]/30 border border-blue-100 dark:border-blue-800 text-xs text-slate-800 dark:text-slate-100 text-center leading-relaxed">
+            <div className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] text-xs text-[#1E242B] text-center leading-relaxed">
               {selectedPartner.description}
             </div>
 
             <div className="flex items-center justify-center gap-2">
-              <span className="text-xs font-bold text-[#153E75] dark:text-white bg-blue-100 dark:bg-blue-900/80 px-3 py-1.5 rounded-lg border border-blue-300/60 dark:border-blue-700/60">
+              <span className="text-xs font-bold text-[#0F3D2E] dark:text-white bg-[#FAF9F6] px-3 py-1.5 rounded-lg border border-[#E5E2DC]">
                 Fasilitas: {selectedPartner.badge}
               </span>
             </div>
@@ -406,7 +403,7 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
               <button
                 type="button"
                 onClick={() => setSelectedPartner(null)}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#153E75] hover:bg-[#0D274C] dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-sm min-h-[44px]"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-sm min-h-[44px] cursor-pointer"
               >
                 Tutup Informasi Mitra
               </button>

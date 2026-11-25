@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   Building,
   GraduationCap,
-  Sparkles,
 } from "lucide-react";
 import { PartnerItem, AdminUser } from "@/lib/db";
 import ImageUploader from "@/components/admin/ImageUploader";
@@ -63,7 +62,6 @@ export default function PartnerManager({
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  // Form states
   const [formName, setFormName] = useState("");
   const [formFullName, setFormFullName] = useState("");
   const [formLocation, setFormLocation] = useState("");
@@ -215,14 +213,13 @@ export default function PartnerManager({
 
   return (
     <div className="space-y-6">
-      {/* Top Header Card */}
       <div className="p-6 rounded-xl bg-white border border-[#E5E2DC] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#153E75]">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[#0F3D2E]">
               <Handshake className="w-4 h-4" />
             </div>
-            <h2 className="text-xl font-bold font-sans text-[#153E75]">
+            <h2 className="text-xl font-bold font-sans text-[#0F3D2E]">
               Kelola Mitra Kerjasama Perguruan Tinggi &amp; Lembaga
             </h2>
           </div>
@@ -234,14 +231,13 @@ export default function PartnerManager({
         <button
           type="button"
           onClick={() => openEditor()}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-bold transition-all shadow-xs shrink-0 min-h-[44px]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-xs shrink-0 min-h-[44px]"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Mitra Baru</span>
         </button>
       </div>
 
-      {/* Filter and Search Bar */}
       <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-[#55606D] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -250,7 +246,7 @@ export default function PartnerManager({
             placeholder="Cari nama kampus, lokasi, atau jalur beasiswa..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E5E2DC] text-xs focus:outline-none focus:ring-2 focus:ring-[#153E75] bg-white min-h-[40px]"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E5E2DC] text-xs focus:outline-none focus:ring-2 focus:ring-[#0F3D2E] bg-white min-h-[40px]"
           />
         </div>
 
@@ -262,7 +258,7 @@ export default function PartnerManager({
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors min-h-[36px] ${
                 selectedCategory === cat
-                  ? "bg-[#153E75] text-white"
+                  ? "bg-[#0F3D2E] text-white"
                   : "bg-slate-100 text-[#55606D] hover:bg-slate-200"
               }`}
             >
@@ -272,7 +268,6 @@ export default function PartnerManager({
         </div>
       </div>
 
-      {/* Partner Items Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredPartners.map((item) => (
           <div
@@ -282,7 +277,6 @@ export default function PartnerManager({
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  {/* Logo or Emblem Display */}
                   <div className="w-12 h-12 rounded-xl bg-blue-50/80 border border-blue-200 flex items-center justify-center relative overflow-hidden shrink-0 shadow-xs">
                     {item.logoUrl ? (
                       <Image
@@ -293,7 +287,7 @@ export default function PartnerManager({
                         className="object-contain p-1"
                       />
                     ) : (
-                      <span className="text-xs font-bold text-[#153E75]">
+                      <span className="text-xs font-bold text-[#0F3D2E]">
                         {item.emblemText || "MITRA"}
                       </span>
                     )}
@@ -303,14 +297,14 @@ export default function PartnerManager({
                     <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 block truncate">
                       {item.category}
                     </span>
-                    <h3 className="text-sm font-bold font-sans text-[#153E75] leading-tight truncate">
+                    <h3 className="text-sm font-bold font-sans text-[#0F3D2E] leading-tight truncate">
                       {item.name}
                     </h3>
                     <p className="text-[11px] text-[#55606D] truncate">{item.location}</p>
                   </div>
                 </div>
 
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#153E75] border border-blue-200 shrink-0">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#0F3D2E] border border-blue-200 shrink-0">
                   {item.badge}
                 </span>
               </div>
@@ -330,7 +324,7 @@ export default function PartnerManager({
               <button
                 type="button"
                 onClick={() => openEditor(item)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#153E75] text-xs font-semibold transition-colors min-h-[36px]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0F3D2E] text-xs font-semibold transition-colors min-h-[36px]"
               >
                 <Edit className="w-3.5 h-3.5" />
                 <span>Sunting</span>
@@ -363,7 +357,7 @@ export default function PartnerManager({
             <button
               type="button"
               onClick={() => openEditor()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#153E75] text-white text-xs font-bold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F3D2E] text-white text-xs font-bold"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah Mitra Sekarang</span>
@@ -372,7 +366,6 @@ export default function PartnerManager({
         )}
       </div>
 
-      {/* Modal Editor Form */}
       {editingItem && (
         <div
           role="dialog"
@@ -386,11 +379,11 @@ export default function PartnerManager({
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#153E75] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0F3D2E] flex items-center justify-center font-bold">
                   <Handshake className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#153E75]">
+                  <h3 className="text-base font-bold text-[#0F3D2E]">
                     {editingItem.id ? "Sunting Mitra Kerjasama" : "Tambah Mitra Kerjasama Baru"}
                   </h3>
                   <p className="text-[11px] text-slate-500">
@@ -419,7 +412,7 @@ export default function PartnerManager({
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
                     placeholder="Contoh: Univ. Islam Madinah"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none"
                   />
                 </div>
 
@@ -430,7 +423,7 @@ export default function PartnerManager({
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none bg-white"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none bg-white"
                   >
                     {CATEGORY_OPTIONS.map((c) => (
                       <option key={c} value={c}>
@@ -450,7 +443,7 @@ export default function PartnerManager({
                   value={formFullName}
                   onChange={(e) => setFormFullName(e.target.value)}
                   placeholder="Contoh: Islamic University of Madinah"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none"
                 />
               </div>
 
@@ -465,7 +458,7 @@ export default function PartnerManager({
                     value={formLocation}
                     onChange={(e) => setFormLocation(e.target.value)}
                     placeholder="Contoh: Madinah Al-Munawwarah, Arab Saudi"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none"
                   />
                 </div>
 
@@ -479,7 +472,7 @@ export default function PartnerManager({
                     value={formBadge}
                     onChange={(e) => setFormBadge(e.target.value)}
                     placeholder="Contoh: Beasiswa Penuh S1"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -493,13 +486,11 @@ export default function PartnerManager({
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Jelaskan rincian jalur beasiswa, kurikulum muadalah, atau bimbingan tembus perguruan tinggi ini..."
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none"
                 />
               </div>
-
-              {/* Logo Settings */}
               <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-100 space-y-4">
-                <span className="text-xs font-bold text-[#153E75] block">
+                <span className="text-xs font-bold text-[#0F3D2E] block">
                   Pengaturan Logo / Lambang Mitra
                 </span>
 
@@ -525,7 +516,7 @@ export default function PartnerManager({
                     <select
                       value={formEmblemType}
                       onChange={(e) => setFormEmblemType(e.target.value as any)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none bg-white"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none bg-white"
                     >
                       {EMBLEM_PRESETS.map((p) => (
                         <option key={p.type} value={p.type}>
@@ -544,7 +535,7 @@ export default function PartnerManager({
                       value={formEmblemText}
                       onChange={(e) => setFormEmblemText(e.target.value)}
                       placeholder="Contoh: UIM / UI / AZHAR"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#153E75] focus:outline-none"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0F3D2E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -561,7 +552,7 @@ export default function PartnerManager({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-bold transition-all min-h-[40px]"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all min-h-[40px]"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{editingItem.id ? "Simpan Perubahan" : "Tambahkan Mitra"}</span>

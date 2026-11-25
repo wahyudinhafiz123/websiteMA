@@ -17,7 +17,7 @@ import {
   MessageCircle,
   Check,
   RefreshCw,
-  Sparkles,
+  MessageSquareText,
 } from "lucide-react";
 import { AdminUser, FeedbackMessage } from "@/lib/db";
 
@@ -34,7 +34,6 @@ export default function FeedbackManager({
   onReload,
   onNotify,
 }: FeedbackManagerProps) {
-  // State
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "unreplied" | "replied" | "unread">("all");
   const [selectedMessage, setSelectedMessage] = useState<FeedbackMessage | null>(null);
@@ -44,8 +43,6 @@ export default function FeedbackManager({
   const [isDeleting, setIsDeleting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
-
-  // Quick reply templates
   const quickTemplates = [
     {
       title: "Info PPDB & Asrama",
@@ -72,20 +69,15 @@ export default function FeedbackManager({
     return clean;
   };
 
-  // Metrics
   const totalCount = feedbackMessages.length;
   const unrepliedCount = feedbackMessages.filter((m) => m.status !== "replied").length;
   const repliedCount = feedbackMessages.filter((m) => m.status === "replied").length;
   const unreadCount = feedbackMessages.filter((m) => m.status === "unread").length;
-
-  // Filter messages
   const filteredMessages = feedbackMessages.filter((item) => {
-    // Status Filter
     if (statusFilter === "unreplied" && item.status === "replied") return false;
     if (statusFilter === "replied" && item.status !== "replied") return false;
     if (statusFilter === "unread" && item.status !== "unread") return false;
 
-    // Search Query
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -96,8 +88,6 @@ export default function FeedbackManager({
       (item.replyMessage && item.replyMessage.toLowerCase().includes(q))
     );
   });
-
-  // Open Message Detail Modal
   const handleOpenDetail = (item: FeedbackMessage) => {
     setSelectedMessage(item);
     setReplyText(item.replyMessage || "");
@@ -132,8 +122,6 @@ export default function FeedbackManager({
       console.error("Gagal memperbarui status pesan:", err);
     }
   };
-
-  // Save Response / Reply
   const handleSaveReply = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedMessage) return;
@@ -191,8 +179,6 @@ export default function FeedbackManager({
       setIsSaving(false);
     }
   };
-
-  // Delete Message
   const handleDeleteMessage = async (id: string) => {
     setIsDeleting(true);
     try {
@@ -229,12 +215,11 @@ export default function FeedbackManager({
 
   return (
     <div className="space-y-6">
-      {/* Top Banner / Metrics */}
       <div className="bg-white p-6 rounded-xl border border-[#E5E2DC] shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E5E2DC]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#153E75]/10 text-[#153E75]">
+              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#0F3D2E]/10 text-[#0F3D2E]">
                 Layanan Publik &amp; Konsultasi
               </span>
               {unreadCount > 0 && (
@@ -243,7 +228,7 @@ export default function FeedbackManager({
                 </span>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#153E75] mt-1">
+            <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#0F3D2E] mt-1">
               Pesan, Saran, dan Jawaban Konsultasi
             </h2>
             <p className="text-xs text-[#55606D] mt-1 max-w-2xl">
@@ -255,27 +240,25 @@ export default function FeedbackManager({
             <button
               type="button"
               onClick={() => onReload()}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-white text-xs font-semibold text-[#153E75] transition-colors min-h-[44px]"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-white text-xs font-semibold text-[#0F3D2E] transition-colors min-h-[44px]"
             >
-              <RefreshCw className="w-4 h-4 text-[#D4AF37]" />
+              <RefreshCw className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" />
               <span>Muat Ulang</span>
             </button>
           </div>
         </div>
-
-        {/* 3 Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6">
           <div className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] flex items-center justify-between">
             <div>
               <span className="text-[11px] font-semibold text-[#55606D] block">
                 Total Pesan Masuk
               </span>
-              <span className="text-2xl font-bold font-sans text-[#153E75]">
+              <span className="text-2xl font-bold font-sans text-[#0F3D2E]">
                 {totalCount}
               </span>
             </div>
-            <div className="w-10 h-10 rounded-lg bg-white border border-[#E5E2DC] flex items-center justify-center text-[#153E75]">
-              <MessageSquare className="w-5 h-5 text-[#D4AF37]" />
+            <div className="w-10 h-10 rounded-lg bg-white border border-[#E5E2DC] flex items-center justify-center text-[#0F3D2E]">
+              <MessageSquare className="w-5 h-5 text-[#85641F] dark:text-[#C5A059]" />
             </div>
           </div>
 
@@ -309,9 +292,7 @@ export default function FeedbackManager({
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
       <div className="bg-white p-4 rounded-xl border border-[#E5E2DC] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
-        {/* Search Input */}
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-[#55606D] absolute left-3 top-3.5" />
           <input
@@ -319,19 +300,18 @@ export default function FeedbackManager({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari berdasarkan nama pengirim, email, nomor WA, subjek, atau isi saran..."
-            className="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+            className="w-full pl-9 pr-3.5 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
           />
         </div>
 
-        {/* Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setStatusFilter("all")}
             className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors min-h-[44px] ${
               statusFilter === "all"
-                ? "bg-[#153E75] text-white"
-                : "bg-[#FAF9F6] text-[#55606D] hover:bg-[#F3F1EC] hover:text-[#153E75]"
+                ? "bg-[#0F3D2E] text-white"
+                : "bg-[#FAF9F6] text-[#55606D] hover:bg-[#F3F1EC] hover:text-[#0F3D2E]"
             }`}
           >
             Semua ({totalCount})
@@ -372,15 +352,14 @@ export default function FeedbackManager({
         </div>
       </div>
 
-      {/* Message List */}
       <div className="space-y-3">
         {filteredMessages.length === 0 ? (
           /* Empty State */
           <div className="bg-white p-12 rounded-xl border border-[#E5E2DC] text-center space-y-3">
             <div className="w-12 h-12 rounded-full bg-[#FAF9F6] border border-[#E5E2DC] text-[#55606D] flex items-center justify-center mx-auto">
-              <MessageSquare className="w-6 h-6 text-[#D4AF37]" />
+              <MessageSquare className="w-6 h-6 text-[#85641F] dark:text-[#C5A059]" />
             </div>
-            <h3 className="text-base font-bold font-sans text-[#153E75]">
+            <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
               Tidak Ada Pesan Ditemukan
             </h3>
             <p className="text-xs text-[#55606D] max-w-md mx-auto">
@@ -392,7 +371,7 @@ export default function FeedbackManager({
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="px-4 py-2 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-white text-xs font-semibold text-[#153E75] min-h-[44px]"
+                className="px-4 py-2 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-white text-xs font-semibold text-[#0F3D2E] min-h-[44px]"
               >
                 Reset Pencarian
               </button>
@@ -410,33 +389,28 @@ export default function FeedbackManager({
                 className={`bg-white rounded-xl border transition-all p-5 shadow-xs ${
                   isUnread
                     ? "border-blue-300 ring-2 ring-blue-100 bg-blue-50/20"
-                    : "border-[#E5E2DC] hover:border-[#D4AF37]/60"
+                    : "border-[#E5E2DC] hover:border-[#C5A059]/60"
                 }`}
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                  {/* Left: Sender & Message */}
                   <div className="space-y-2 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-sm text-[#153E75]">
+                      <span className="font-bold text-sm text-[#0F3D2E]">
                         {item.name}
                       </span>
-
-                      {/* Contact Badge */}
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-mono bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B]">
                         {hasPhone ? (
                           <>
-                            <Phone className="w-3 h-3 text-[#D4AF37]" />
+                            <Phone className="w-3 h-3 text-[#85641F] dark:text-[#C5A059]" />
                             <span>{item.contact}</span>
                           </>
                         ) : (
                           <>
-                            <Mail className="w-3 h-3 text-[#D4AF37]" />
+                            <Mail className="w-3 h-3 text-[#85641F] dark:text-[#C5A059]" />
                             <span>{item.contact}</span>
                           </>
                         )}
                       </span>
-
-                      {/* Status Badges */}
                       {isReplied ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                           <Check className="w-3 h-3" />
@@ -459,18 +433,14 @@ export default function FeedbackManager({
                       </span>
                     </div>
 
-                    {/* Subject */}
                     <h4 className="text-xs font-bold text-[#1E242B] flex items-center gap-1.5">
-                      <span className="text-[#D4AF37]">Topik:</span>
+                      <span className="text-[#85641F] dark:text-[#C5A059]">Topik:</span>
                       <span>{item.subject}</span>
                     </h4>
 
-                    {/* Message Body */}
                     <p className="text-xs text-[#55606D] leading-relaxed line-clamp-3 bg-[#FAF9F6] p-3 rounded-lg border border-[#E5E2DC]">
                       {item.message}
                     </p>
-
-                    {/* Reply Preview if Available */}
                     {isReplied && item.replyMessage && (
                       <div className="bg-emerald-50/70 p-3 rounded-lg border border-emerald-200 space-y-1">
                         <div className="flex items-center justify-between text-[11px] text-emerald-900 font-bold">
@@ -489,19 +459,17 @@ export default function FeedbackManager({
                     )}
                   </div>
 
-                  {/* Right: Actions */}
                   <div className="flex flex-row lg:flex-col items-center lg:items-end gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-[#E5E2DC]">
                     <button
                       type="button"
                       onClick={() => handleOpenDetail(item)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-semibold transition-colors min-h-[44px]"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-semibold transition-colors min-h-[44px]"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      <MessageSquare className="w-3.5 h-3.5 text-[#C5A059]" />
                       <span>{isReplied ? "Lihat & Edit Jawaban" : "Buka & Beri Jawaban"}</span>
                     </button>
 
                     <div className="flex items-center gap-1.5">
-                      {/* Direct WhatsApp link */}
                       {hasPhone && (
                         <a
                           href={`https://wa.me/${getCleanPhone(item.contact)}?text=Assalamu%27alaikum%20${encodeURIComponent(item.name)}%2C%20kami%20dari%20Sekretariat%20MA%20Ihya%27%20As-Sunnah%20Singkut%20menanggapi%20pertanyaan%20Anda%20mengenai%3A%20${encodeURIComponent(item.subject)}.`}
@@ -514,20 +482,17 @@ export default function FeedbackManager({
                           <span>WhatsApp</span>
                         </a>
                       )}
-
-                      {/* Direct Email link */}
                       {isEmail(item.contact) && (
                         <a
                           href={`mailto:${item.contact}?subject=Tanggapan%20MA%20Ihya%27%20As-Sunnah%3A%20${encodeURIComponent(item.subject)}`}
-                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-semibold transition-colors min-h-[44px]"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-semibold transition-colors min-h-[44px]"
                           title="Kirim Surel Langsung"
                         >
-                          <Mail className="w-3.5 h-3.5 text-[#D4AF37]" />
+                          <Mail className="w-3.5 h-3.5 text-[#C5A059]" />
                           <span>Email</span>
                         </a>
                       )}
 
-                      {/* Delete button */}
                       <button
                         type="button"
                         onClick={() => setDeleteConfirmId(item.id)}
@@ -546,18 +511,16 @@ export default function FeedbackManager({
         )}
       </div>
 
-      {/* MODAL 1: DETAIL PESAN & FORM JAWABAN */}
       {selectedMessage && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-2xl w-full border border-[#E5E2DC] shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
             <div className="p-5 border-b border-[#E5E2DC] bg-[#FAF9F6] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#153E75] text-[#D4AF37] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#0F3D2E] text-[#C5A059] flex items-center justify-center">
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base font-sans text-[#153E75]">
+                  <h3 className="font-bold text-base font-sans text-[#0F3D2E]">
                     Detail Pesan &amp; Tanggapan Resmi
                   </h3>
                   <span className="text-[11px] text-[#55606D] block">
@@ -575,8 +538,6 @@ export default function FeedbackManager({
                 <X className="w-5 h-5" />
               </button>
             </div>
-
-            {/* Modal Body */}
             <div className="p-6 space-y-6 overflow-y-auto flex-1">
               {errorMessage && (
                 <div className="p-3.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
@@ -584,13 +545,11 @@ export default function FeedbackManager({
                   <span>{errorMessage}</span>
                 </div>
               )}
-
-              {/* Sender Information Card */}
               <div className="bg-[#FAF9F6] p-4 rounded-xl border border-[#E5E2DC] space-y-2.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-[#55606D] block text-[11px]">Nama Pengirim:</span>
-                    <span className="font-bold text-[#153E75] text-sm">{selectedMessage.name}</span>
+                    <span className="font-bold text-[#0F3D2E] text-sm">{selectedMessage.name}</span>
                   </div>
                   <div>
                     <span className="text-[#55606D] block text-[11px]">Kontak Aktif:</span>
@@ -627,8 +586,6 @@ export default function FeedbackManager({
                     {selectedMessage.message}
                   </div>
                 </div>
-
-                {/* Direct Action Hub */}
                 <div className="pt-2 flex flex-wrap items-center gap-2">
                   {!isEmail(selectedMessage.contact) ? (
                     <a
@@ -644,29 +601,25 @@ export default function FeedbackManager({
                   ) : (
                     <a
                       href={`mailto:${selectedMessage.contact}?subject=Tanggapan%20MA%20Ihya%27%20As-Sunnah%3A%20${encodeURIComponent(selectedMessage.subject)}`}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-semibold transition-colors min-h-[44px]"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-semibold transition-colors min-h-[44px]"
                     >
-                      <Mail className="w-4 h-4 text-[#D4AF37]" />
+                      <Mail className="w-4 h-4 text-[#C5A059]" />
                       <span>Kirim Surel Langsung via Email Client</span>
                       <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                     </a>
                   )}
                 </div>
               </div>
-
-              {/* Form Input Jawaban / Tanggapan */}
               <form onSubmit={handleSaveReply} className="space-y-4">
                 <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#153E75]">
+                    <MessageSquareText className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#0F3D2E]">
                       Tulis Tanggapan atau Jawaban Resmi
                     </h4>
                   </div>
                   <span className="text-[11px] text-[#55606D]">Tersimpan di Sistem</span>
                 </div>
-
-                {/* Quick Templates */}
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-semibold text-[#55606D] block">
                     Gunakan Templat Jawaban Cepat (1-Klik):
@@ -677,15 +630,13 @@ export default function FeedbackManager({
                         key={idx}
                         type="button"
                         onClick={() => setReplyText(tmpl.text)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-emerald-50 hover:border-emerald-300 text-[11px] text-[#153E75] font-medium transition-colors min-h-[38px] text-left"
+                        className="px-2.5 py-1.5 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-emerald-50 hover:border-emerald-300 text-[11px] text-[#0F3D2E] font-medium transition-colors min-h-[38px] text-left"
                       >
                         + {tmpl.title}
                       </button>
                     ))}
                   </div>
                 </div>
-
-                {/* Textarea */}
                 <div>
                   <label htmlFor="reply-textarea" className="block text-xs font-bold text-[#1E242B] mb-1">
                     Isi Catatan Tanggapan / Jawaban:
@@ -697,11 +648,9 @@ export default function FeedbackManager({
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder="Tuliskan jawaban lengkap yang telah atau akan disampaikan kepada pengirim saran..."
-                    className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#D4AF37] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                   />
                 </div>
-
-                {/* Status Toggle */}
                 <div className="flex items-center gap-4 text-xs">
                   <span className="font-bold text-[#1E242B]">Perbarui Status:</span>
                   <label className="flex items-center gap-2 cursor-pointer">
@@ -710,7 +659,7 @@ export default function FeedbackManager({
                       name="status"
                       checked={replyStatus === "replied"}
                       onChange={() => setReplyStatus("replied")}
-                      className="accent-[#153E75]"
+                      className="accent-[#0F3D2E]"
                     />
                     <span className="font-semibold text-emerald-800">Tandai Sudah Dijawab (Replied)</span>
                   </label>
@@ -720,13 +669,11 @@ export default function FeedbackManager({
                       name="status"
                       checked={replyStatus === "read"}
                       onChange={() => setReplyStatus("read")}
-                      className="accent-[#153E75]"
+                      className="accent-[#0F3D2E]"
                     />
                     <span className="font-semibold text-[#55606D]">Cukup Tandai Telah Dibaca</span>
                   </label>
                 </div>
-
-                {/* Submit Action */}
                 <div className="pt-2 flex items-center justify-end gap-3 border-t border-[#E5E2DC]">
                   <button
                     type="button"
@@ -739,16 +686,16 @@ export default function FeedbackManager({
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="inline-flex items-center gap-2 px-6 py-2 rounded-lg bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-semibold disabled:opacity-60 transition-colors min-h-[44px]"
+                    className="inline-flex items-center gap-2 px-6 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-semibold disabled:opacity-60 transition-colors min-h-[44px]"
                   >
                     {isSaving ? (
                       <>
-                        <Loader2 className="w-4 h-4 text-[#D4AF37] animate-spin" />
+                        <Loader2 className="w-4 h-4 text-[#C5A059] animate-spin" />
                         <span>Menyimpan Jawaban...</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-4 h-4 text-[#D4AF37]" />
+                        <Send className="w-4 h-4 text-[#C5A059]" />
                         <span>Simpan Jawaban Resmi</span>
                       </>
                     )}
@@ -760,7 +707,6 @@ export default function FeedbackManager({
         </div>
       )}
 
-      {/* MODAL 2: CONFIRM DELETE */}
       {deleteConfirmId && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full border border-[#E5E2DC] shadow-2xl p-6 space-y-4">
@@ -769,7 +715,7 @@ export default function FeedbackManager({
             </div>
 
             <div className="text-center space-y-1">
-              <h3 className="font-bold text-base font-sans text-[#153E75]">
+              <h3 className="font-bold text-base font-sans text-[#0F3D2E]">
                 Konfirmasi Hapus Pesan
               </h3>
               <p className="text-xs text-[#55606D]">

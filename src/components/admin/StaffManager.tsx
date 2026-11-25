@@ -34,7 +34,6 @@ export default function StaffManager({
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  // Form states
   const [formName, setFormName] = useState("");
   const [formNip, setFormNip] = useState("");
   const [formPosition, setFormPosition] = useState("");
@@ -61,7 +60,7 @@ export default function StaffManager({
       setFormDept("Dewan Asatidz");
       setFormSubject("Pendidikan Agama Islam");
       setFormEducation("S1 Pendidikan Agama Islam");
-      setFormPhotoUrl("https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80");
+      setFormPhotoUrl("/images/hero-santri-halaqah.jpg");
     }
   };
 
@@ -158,10 +157,9 @@ export default function StaffManager({
 
   return (
     <div className="space-y-6">
-      {/* Header Toolbar */}
       <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold font-sans text-[#153E75]">
+          <h2 className="text-lg font-bold font-sans text-[#0F3D2E]">
             Kelola Guru &amp; Tenaga Kependidikan (GTK)
           </h2>
           <p className="text-xs text-[#55606D] mt-0.5">
@@ -177,29 +175,28 @@ export default function StaffManager({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama atau mapel..."
-              className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+              className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
             />
           </div>
 
           <button
             type="button"
             onClick={() => openEditor()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] transition-all min-h-[44px] shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] transition-all min-h-[44px] shrink-0"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37]" />
+            <Plus className="w-4 h-4 text-[#C5A059]" />
             <span>Tambah Guru / Staf</span>
           </button>
         </div>
       </div>
 
-      {/* Grid Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredStaff.map((staff) => (
           <div
             key={staff.id}
-            className="bg-white p-4 rounded-lg border border-[#E5E2DC] flex items-start gap-4 hover:border-[#D4AF37] transition-all"
+            className="bg-white p-4 rounded-lg border border-[#E5E2DC] flex items-start gap-4 hover:border-[#C5A059] transition-all"
           >
-            <div className="relative w-16 h-20 rounded bg-[#0D274C] shrink-0 overflow-hidden border border-[#E5E2DC]">
+            <div className="relative w-16 h-20 rounded bg-[#0A291E] shrink-0 overflow-hidden border border-[#E5E2DC]">
               <Image
                 src={staff.photoUrl}
                 alt={staff.fullName}
@@ -209,10 +206,10 @@ export default function StaffManager({
             </div>
 
             <div className="flex-1 min-w-0 space-y-1">
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#F3F1EC] text-[#153E75] border border-[#E5E2DC] inline-block">
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] inline-block">
                 {staff.department}
               </span>
-              <h3 className="text-sm font-bold text-[#153E75] truncate">
+              <h3 className="text-sm font-bold text-[#0F3D2E] truncate">
                 {staff.fullName}
               </h3>
               <p className="text-xs text-[#1E242B] font-medium truncate">
@@ -229,7 +226,7 @@ export default function StaffManager({
                 <button
                   type="button"
                   onClick={() => openEditor(staff)}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-[#FAF9F6] text-[#153E75] hover:bg-[#F3F1EC] border border-[#E5E2DC] min-h-[36px]"
+                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-[#FAF9F6] text-[#0F3D2E] hover:bg-[#F3F1EC] border border-[#E5E2DC] min-h-[36px]"
                 >
                   Edit
                 </button>
@@ -247,7 +244,6 @@ export default function StaffManager({
         ))}
       </div>
 
-      {/* MODAL EDITOR */}
       {editingItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200"
@@ -257,8 +253,8 @@ export default function StaffManager({
           <div className="bg-white rounded-lg border border-[#E5E2DC] max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative">
             <div className="flex items-center justify-between pb-4 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <Users className="w-5 h-5 text-[#C5A059]" />
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {editingItem.id ? "Edit Data Pendidik" : "Tambah Pendidik Baru"}
                 </h3>
               </div>
@@ -282,7 +278,7 @@ export default function StaffManager({
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Contoh: Ustadz Ahmad Fauzi, M.Ag."
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                 />
               </div>
 
@@ -296,7 +292,7 @@ export default function StaffManager({
                     value={formNip}
                     onChange={(e) => setFormNip(e.target.value)}
                     placeholder="198405..."
-                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   />
                 </div>
 
@@ -307,7 +303,7 @@ export default function StaffManager({
                   <select
                     value={formDept}
                     onChange={(e) => setFormDept(e.target.value as any)}
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   >
                     <option value="Pimpinan">Pimpinan</option>
                     <option value="Dewan Asatidz">Dewan Asatidz</option>
@@ -326,7 +322,7 @@ export default function StaffManager({
                     value={formPosition}
                     onChange={(e) => setFormPosition(e.target.value)}
                     placeholder="Kepala Madrasah / Waka Kurikulum"
-                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   />
                 </div>
 
@@ -340,7 +336,7 @@ export default function StaffManager({
                     value={formSubject}
                     onChange={(e) => setFormSubject(e.target.value)}
                     placeholder="Bahasa Arab / Fiqih / Fisika"
-                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   />
                 </div>
               </div>
@@ -354,7 +350,7 @@ export default function StaffManager({
                   value={formEducation}
                   onChange={(e) => setFormEducation(e.target.value)}
                   placeholder="S1 Universitas Islam Madinah / S2 UIN"
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                 />
               </div>
 
@@ -380,9 +376,9 @@ export default function StaffManager({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#153E75] text-white hover:bg-[#0D274C] text-xs font-bold min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0F3D2E] text-white hover:bg-[#0A291E] text-xs font-bold min-h-[44px]"
                 >
-                  {saving && <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />}
+                  {saving && <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />}
                   <span>{editingItem.id ? "Simpan Perubahan" : "Tambahkan Pendidik"}</span>
                 </button>
               </div>

@@ -139,7 +139,6 @@ export default function FacilityManager({
     }
   };
 
-  // Form states
   const [formName, setFormName] = useState("");
   const [formCategory, setFormCategory] = useState("Ibadah");
   const [formCapacity, setFormCapacity] = useState("");
@@ -162,7 +161,7 @@ export default function FacilityManager({
       setFormCategory("Ibadah");
       setFormCapacity("Kapasitas 1.000 Jama'ah");
       setFormDescription("");
-      setFormImageUrl("https://images.unsplash.com/photo-1757314026273-8218e3bb11f0?auto=format&fit=crop&w=800&q=80");
+      setFormImageUrl("/images/gallery/lab-sains.jpg");
       setFormFeatures("Spesifikasi standar pesantren\nLingkungan bersih dan terawat\nPendingin dan sound system jernih");
     }
   };
@@ -270,11 +269,11 @@ export default function FacilityManager({
       <div className="bg-white p-5 rounded-xl border border-[#E5E2DC] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5E2DC]/70">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#153E75]">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#0F3D2E]">
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold font-sans text-[#153E75]">
+              <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                 4 Metrik Sorotan &amp; Ringkasan Fasilitas (Gambar 2)
               </h3>
               <p className="text-[11px] text-[#55606D]">
@@ -295,20 +294,18 @@ export default function FacilityManager({
               </>
             ) : (
               <>
-                <Edit className="w-3.5 h-3.5 text-[#153E75]" />
+                <Edit className="w-3.5 h-3.5 text-[#0F3D2E]" />
                 <span>Ubah 4 Metrik Sorotan</span>
               </>
             )}
           </button>
         </div>
-
-        {/* Live Preview of 4 Metric Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="p-3.5 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-0.5">
             <span className="text-[10px] font-bold text-[#55606D] uppercase tracking-wider block truncate">
               {areaLabel}
             </span>
-            <p className="text-xl font-bold font-sans text-[#153E75] truncate">{areaValue}</p>
+            <p className="text-xl font-bold font-sans text-[#0F3D2E] truncate">{areaValue}</p>
             <p className="text-[10px] text-[#55606D] truncate">{areaDesc}</p>
           </div>
 
@@ -316,7 +313,7 @@ export default function FacilityManager({
             <span className="text-[10px] font-bold text-[#55606D] uppercase tracking-wider block truncate">
               {mosqueLabel}
             </span>
-            <p className="text-xl font-bold font-sans text-[#153E75] truncate">{mosqueValue}</p>
+            <p className="text-xl font-bold font-sans text-[#0F3D2E] truncate">{mosqueValue}</p>
             <p className="text-[10px] text-[#55606D] truncate">{mosqueDesc}</p>
           </div>
 
@@ -324,7 +321,7 @@ export default function FacilityManager({
             <span className="text-[10px] font-bold text-[#55606D] uppercase tracking-wider block truncate">
               {dormLabel}
             </span>
-            <p className="text-xl font-bold font-sans text-[#153E75] truncate">{dormValue}</p>
+            <p className="text-xl font-bold font-sans text-[#0F3D2E] truncate">{dormValue}</p>
             <p className="text-[10px] text-[#55606D] truncate">{dormDesc}</p>
           </div>
 
@@ -332,18 +329,15 @@ export default function FacilityManager({
             <span className="text-[10px] font-bold text-[#55606D] uppercase tracking-wider block truncate">
               {labLabel}
             </span>
-            <p className="text-xl font-bold font-sans text-[#153E75] truncate">{labValue}</p>
+            <p className="text-xl font-bold font-sans text-[#0F3D2E] truncate">{labValue}</p>
             <p className="text-[10px] text-[#55606D] truncate">{labDesc}</p>
           </div>
         </div>
-
-        {/* Form Inputs (shown when metricsOpen is true) */}
         {metricsOpen && (
           <form onSubmit={handleSaveMetrics} className="pt-4 border-t border-[#E5E2DC]/80 space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Metrik 1 */}
               <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
-                <span className="text-xs font-bold text-[#153E75] block">
+                <span className="text-xs font-bold text-[#0F3D2E] block">
                   Metrik 1 (Luas Area)
                 </span>
                 <div>
@@ -374,10 +368,8 @@ export default function FacilityManager({
                   />
                 </div>
               </div>
-
-              {/* Metrik 2 */}
               <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
-                <span className="text-xs font-bold text-[#153E75] block">
+                <span className="text-xs font-bold text-[#0F3D2E] block">
                   Metrik 2 (Kapasitas Masjid)
                 </span>
                 <div>
@@ -408,10 +400,8 @@ export default function FacilityManager({
                   />
                 </div>
               </div>
-
-              {/* Metrik 3 */}
               <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
-                <span className="text-xs font-bold text-[#153E75] block">
+                <span className="text-xs font-bold text-[#0F3D2E] block">
                   Metrik 3 (Daya Tampung Asrama)
                 </span>
                 <div>
@@ -442,10 +432,8 @@ export default function FacilityManager({
                   />
                 </div>
               </div>
-
-              {/* Metrik 4 */}
               <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 space-y-2">
-                <span className="text-xs font-bold text-[#153E75] block">
+                <span className="text-xs font-bold text-[#0F3D2E] block">
                   Metrik 4 (Laboratorium & CBT)
                 </span>
                 <div>
@@ -477,8 +465,6 @@ export default function FacilityManager({
                 </div>
               </div>
             </div>
-
-            {/* Tombol Kunjungan WhatsApp */}
             <div className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-[11px] font-medium text-slate-600 block">Teks Tombol Kunjungan</label>
@@ -511,12 +497,12 @@ export default function FacilityManager({
               <button
                 type="submit"
                 disabled={metricsSaving}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#153E75] hover:bg-[#0D274C] text-white text-xs font-bold transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all"
               >
                 {metricsSaving ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Save className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Save className="w-3.5 h-3.5 text-[#C5A059]" />
                 )}
                 <span>Simpan 4 Metrik Fasilitas</span>
               </button>
@@ -525,10 +511,9 @@ export default function FacilityManager({
         )}
       </div>
 
-      {/* Header Toolbar */}
       <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold font-sans text-[#153E75]">
+          <h2 className="text-lg font-bold font-sans text-[#0F3D2E]">
             Kelola Sarana &amp; Fasilitas Kampus
           </h2>
           <p className="text-xs text-[#55606D] mt-0.5">
@@ -544,33 +529,32 @@ export default function FacilityManager({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari fasilitas..."
-              className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+              className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
             />
           </div>
 
           <button
             type="button"
             onClick={() => openEditor()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] transition-all min-h-[44px] shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] transition-all min-h-[44px] shrink-0"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37]" />
+            <Plus className="w-4 h-4 text-[#C5A059]" />
             <span>Tambah Fasilitas</span>
           </button>
         </div>
       </div>
 
-      {/* Facilities Cards Grid */}
       {filteredFacilities.length === 0 ? (
         <div className="bg-white p-12 text-center rounded-lg border border-[#E5E2DC] space-y-3">
           <Building2 className="w-10 h-10 text-[#55606D] mx-auto opacity-50" />
-          <h3 className="text-sm font-bold text-[#153E75]">Tidak Ada Data Fasilitas</h3>
+          <h3 className="text-sm font-bold text-[#0F3D2E]">Tidak Ada Data Fasilitas</h3>
           <p className="text-xs text-[#55606D]">
             Silakan tambahkan sarana fasilitas baru atau sesuaikan kata kunci pencarian.
           </p>
           <button
             type="button"
             onClick={() => openEditor()}
-            className="px-4 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] min-h-[44px]"
+            className="px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] min-h-[44px]"
           >
             Tambah Fasilitas Pertama
           </button>
@@ -582,10 +566,10 @@ export default function FacilityManager({
             return (
               <div
                 key={fac.id}
-                className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden flex flex-col justify-between hover:border-[#D4AF37] transition-all shadow-xs"
+                className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden flex flex-col justify-between hover:border-[#C5A059] transition-all shadow-xs"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full bg-[#0D274C]">
+                  <div className="relative aspect-[16/10] w-full bg-[#0A291E]">
                     {fac.imageUrl ? (
                       <Image
                         src={fac.imageUrl}
@@ -600,19 +584,19 @@ export default function FacilityManager({
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#153E75] text-[10px] font-bold text-white uppercase border border-white/20">
+                    <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#0F3D2E] text-[10px] font-bold text-white uppercase border border-white/20">
                       {fac.category}
                     </span>
                     {fac.capacity && (
                       <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-black/60 text-[10px] font-medium text-white backdrop-blur-xs flex items-center gap-1">
-                        <Users className="w-3 h-3 text-[#D4AF37]" />
+                        <Users className="w-3 h-3 text-[#C5A059]" />
                         <span>{fac.capacity}</span>
                       </span>
                     )}
                   </div>
 
                   <div className="p-4 space-y-2">
-                    <h3 className="text-base font-bold font-sans text-[#153E75] leading-snug">
+                    <h3 className="text-base font-bold font-sans text-[#0F3D2E] leading-snug">
                       {fac.name}
                     </h3>
                     <p className="text-xs text-[#55606D] line-clamp-2 leading-relaxed">
@@ -627,7 +611,7 @@ export default function FacilityManager({
                         <ul className="text-xs text-[#1E242B] space-y-0.5">
                           {feats.slice(0, 2).map((feat, idx) => (
                             <li key={idx} className="flex items-center gap-1.5 truncate">
-                              <CheckCircle2 className="w-3 h-3 text-[#153E75] shrink-0" />
+                              <CheckCircle2 className="w-3 h-3 text-[#0F3D2E] shrink-0" />
                               <span className="truncate">{feat}</span>
                             </li>
                           ))}
@@ -643,9 +627,9 @@ export default function FacilityManager({
                   <button
                     type="button"
                     onClick={() => openEditor(fac)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#FAF9F6] hover:bg-[#F3F1EC] text-[#153E75] border border-[#E5E2DC] text-xs font-semibold min-h-[44px]"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#FAF9F6] hover:bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] text-xs font-semibold min-h-[44px]"
                   >
-                    <Edit className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <Edit className="w-3.5 h-3.5 text-[#C5A059]" />
                     <span>Edit Data</span>
                   </button>
 
@@ -669,7 +653,6 @@ export default function FacilityManager({
         </div>
       )}
 
-      {/* MODAL EDITOR */}
       {editingItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200"
@@ -679,8 +662,8 @@ export default function FacilityManager({
           <div className="bg-white rounded-lg border border-[#E5E2DC] max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative p-6">
             <div className="flex items-center justify-between pb-4 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <Building2 className="w-5 h-5 text-[#C5A059]" />
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {editingItem.id ? "Edit Fasilitas Kampus" : "Tambah Fasilitas Baru"}
                 </h3>
               </div>
@@ -704,7 +687,7 @@ export default function FacilityManager({
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Contoh: Masjid Jami' Pesantren"
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                 />
               </div>
 
@@ -716,7 +699,7 @@ export default function FacilityManager({
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   >
                     <option value="Ibadah">Ibadah</option>
                     <option value="Hunian">Hunian</option>
@@ -736,7 +719,7 @@ export default function FacilityManager({
                     value={formCapacity}
                     onChange={(e) => setFormCapacity(e.target.value)}
                     placeholder="Contoh: 1.000 Santri & Jama'ah"
-                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   />
                 </div>
               </div>
@@ -763,7 +746,7 @@ export default function FacilityManager({
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Jelaskan peran dan fungsi sarana ini bagi proses belajar dan ibadah santri..."
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 />
               </div>
 
@@ -776,7 +759,7 @@ export default function FacilityManager({
                   value={formFeatures}
                   onChange={(e) => setFormFeatures(e.target.value)}
                   placeholder="Kapasitas 1.000 Jama'ah&#10;Karpet Tebal Nyaman&#10;Sound System Akustik"
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none font-mono"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] font-mono"
                 />
                 <span className="text-[11px] text-[#55606D] block mt-1">
                   Setiap baris baru akan dijadikan butir centang spesifikasi pada kartu dan jendela detail di landing page.
@@ -794,9 +777,9 @@ export default function FacilityManager({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#153E75] text-white hover:bg-[#0D274C] text-xs font-bold min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0F3D2E] text-white hover:bg-[#0A291E] text-xs font-bold min-h-[44px]"
                 >
-                  {saving && <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />}
+                  {saving && <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />}
                   <span>{editingItem.id ? "Simpan Perubahan" : "Tambahkan Fasilitas"}</span>
                 </button>
               </div>

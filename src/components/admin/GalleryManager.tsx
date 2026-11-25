@@ -33,7 +33,6 @@ export default function GalleryManager({
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  // Form states
   const [formTitle, setFormTitle] = useState("");
   const [formCategory, setFormCategory] = useState<GalleryItem["category"]>("Halaqah & Ibadah");
   const [formImageUrl, setFormImageUrl] = useState("");
@@ -52,7 +51,7 @@ export default function GalleryManager({
       setEditingItem({ id: "" });
       setFormTitle("");
       setFormCategory("Halaqah & Ibadah");
-      setFormImageUrl("https://images.unsplash.com/photo-1596125160970-6f02eeba00d3?auto=format&fit=crop&w=800&q=80");
+      setFormImageUrl("/images/hero-santri.jpg");
       setFormCaption("Dokumentasi kegiatan santri di lingkungan kampus.");
       setFormDate("November 2026");
     }
@@ -147,10 +146,9 @@ export default function GalleryManager({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold font-sans text-[#153E75]">
+          <h2 className="text-lg font-bold font-sans text-[#0F3D2E]">
             Kelola Galeri Dokumentasi Santri
           </h2>
           <p className="text-xs text-[#55606D] mt-0.5">
@@ -166,30 +164,29 @@ export default function GalleryManager({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari foto..."
-              className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+              className="w-full pl-8 pr-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
             />
           </div>
 
           <button
             type="button"
             onClick={() => openEditor()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#153E75] text-white text-xs font-semibold hover:bg-[#0D274C] transition-all min-h-[44px] shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0F3D2E] text-white text-xs font-semibold hover:bg-[#0A291E] transition-all min-h-[44px] shrink-0"
           >
-            <Plus className="w-4 h-4 text-[#D4AF37]" />
+            <Plus className="w-4 h-4 text-[#C5A059]" />
             <span>Tambah Foto Galeri</span>
           </button>
         </div>
       </div>
 
-      {/* Grid Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredItems.map((item) => (
           <div
             key={item.id}
-            className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden flex flex-col justify-between hover:border-[#D4AF37] transition-all shadow-xs"
+            className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden flex flex-col justify-between hover:border-[#C5A059] transition-all shadow-xs"
           >
             <div>
-              <div className="relative aspect-[16/10] w-full bg-[#0D274C]">
+              <div className="relative aspect-[16/10] w-full bg-[#0A291E]">
                 <Image
                   src={item.imageUrl}
                   alt={item.title}
@@ -198,20 +195,20 @@ export default function GalleryManager({
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#153E75] text-[10px] font-bold text-white uppercase border border-white/20">
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-[#0F3D2E] text-[10px] font-bold text-white uppercase border border-white/20">
                   {item.category}
                 </span>
               </div>
 
               <div className="p-4 space-y-2">
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {item.title}
                 </h3>
                 <p className="text-xs text-[#55606D] line-clamp-2 leading-relaxed">
                   {item.caption}
                 </p>
                 <div className="pt-2 border-t border-[#E5E2DC] flex items-center gap-1 text-[11px] text-[#55606D]">
-                  <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
                   <span>{item.date}</span>
                 </div>
               </div>
@@ -221,9 +218,9 @@ export default function GalleryManager({
               <button
                 type="button"
                 onClick={() => openEditor(item)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#FAF9F6] hover:bg-[#F3F1EC] text-[#153E75] border border-[#E5E2DC] text-xs font-semibold min-h-[44px]"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-[#FAF9F6] hover:bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] text-xs font-semibold min-h-[44px]"
               >
-                <Edit className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Edit className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span>Edit Foto</span>
               </button>
 
@@ -245,7 +242,6 @@ export default function GalleryManager({
         ))}
       </div>
 
-      {/* MODAL EDITOR */}
       {editingItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200"
@@ -255,8 +251,8 @@ export default function GalleryManager({
           <div className="bg-white rounded-lg border border-[#E5E2DC] max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative">
             <div className="flex items-center justify-between pb-4 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
-                <ImageIcon className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-base font-bold font-sans text-[#153E75]">
+                <ImageIcon className="w-5 h-5 text-[#C5A059]" />
+                <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
                   {editingItem.id ? "Edit Foto Galeri" : "Tambah Foto Dokumentasi Baru"}
                 </h3>
               </div>
@@ -280,7 +276,7 @@ export default function GalleryManager({
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="Contoh: Halaqah Tahfidz Subuh di Masjid Jami'"
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                 />
               </div>
 
@@ -292,7 +288,7 @@ export default function GalleryManager({
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value as any)}
-                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   >
                     <option value="Halaqah & Ibadah">Halaqah &amp; Ibadah</option>
                     <option value="Akademik & Sains">Akademik &amp; Sains</option>
@@ -310,7 +306,7 @@ export default function GalleryManager({
                     value={formDate}
                     onChange={(e) => setFormDate(e.target.value)}
                     placeholder="November 2026"
-                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   />
                 </div>
               </div>
@@ -336,7 +332,7 @@ export default function GalleryManager({
                   value={formCaption}
                   onChange={(e) => setFormCaption(e.target.value)}
                   placeholder="Penjelasan suasana dan kegiatan yang terekam..."
-                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#D4AF37] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                 />
               </div>
 
@@ -351,9 +347,9 @@ export default function GalleryManager({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#153E75] text-white hover:bg-[#0D274C] text-xs font-bold min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0F3D2E] text-white hover:bg-[#0A291E] text-xs font-bold min-h-[44px]"
                 >
-                  {saving && <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />}
+                  {saving && <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />}
                   <span>{editingItem.id ? "Simpan Perubahan" : "Tambahkan Foto"}</span>
                 </button>
               </div>

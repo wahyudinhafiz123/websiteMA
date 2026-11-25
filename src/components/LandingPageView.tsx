@@ -39,7 +39,7 @@ import {
   X,
   Layers,
   ArrowRight,
-  Sparkles,
+  Trophy,
 } from "lucide-react";
 
 interface LandingPageViewProps {
@@ -115,7 +115,7 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
     },
     "data-siswa": {
       title: "Data & Statistik Kependudukan Santri",
-      subtitle: "Rekapitulasi 486 santri mukim, distribusi kelas X-XII, dan capaian tahfidz",
+      subtitle: "Rekapitulasi data santri mukim, distribusi kelas X-XII, dan capaian tahfidz",
       icon: GraduationCap,
       badge: "Data Siswa",
       group: "Siswa & Guru",
@@ -130,7 +130,7 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
     ekstrakurikuler: {
       title: "Kegiatan Ekstrakurikuler Santri Pesantren",
       subtitle: "Panahan sunnah, bela diri thifan, klub riset KSM, muhadharah 3 bahasa, dan kaligrafi",
-      icon: Sparkles,
+      icon: Trophy,
       badge: "Ekstrakurikuler",
       group: "Siswa & Guru",
     },
@@ -293,8 +293,6 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
             />
           </>
         )}
-
-        {/* STATE B: TAMPILKAN BAGIAN TERTENTU (SESUAI NAVIGASI) */}
         {activeSection && currentMeta && (
           <div id="section-viewer" className="animate-fade-up">
             {/* Header Konfirmasi Bagian Aktif */}
@@ -401,8 +399,6 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
             </div>
           </div>
         )}
-
-        {/* STATE C: TAMPILKAN SELURUH HALAMAN */}
         {showAll && (
           <div className="animate-fade-up">
             {/* Banner Mode Seluruh Halaman */}

@@ -60,7 +60,7 @@ export default function KontakSection({ settings }: KontakSectionProps) {
         
         {/* Section Heading */}
         <div className="max-w-3xl">
-          <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block mb-1">
+          <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
             Informasi dan Layanan Publik
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -201,7 +201,7 @@ export default function KontakSection({ settings }: KontakSectionProps) {
                       value={msgName}
                       onChange={(e) => setMsgName(e.target.value)}
                       placeholder="Nama Anda"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                     />
                   </div>
 
@@ -216,7 +216,7 @@ export default function KontakSection({ settings }: KontakSectionProps) {
                       value={msgContact}
                       onChange={(e) => setMsgContact(e.target.value)}
                       placeholder="contoh: 08123456789 atau nama@email.com"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -232,7 +232,7 @@ export default function KontakSection({ settings }: KontakSectionProps) {
                     value={msgSubject}
                     onChange={(e) => setMsgSubject(e.target.value)}
                     placeholder="Contoh: Konsultasi Jalur Takhassus Tahfidz"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
                   />
                 </div>
 
@@ -247,7 +247,7 @@ export default function KontakSection({ settings }: KontakSectionProps) {
                     value={msgText}
                     onChange={(e) => setMsgText(e.target.value)}
                     placeholder="Tuliskan pertanyaan atau hal yang ingin Anda konsultasikan..."
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                   />
                 </div>
 

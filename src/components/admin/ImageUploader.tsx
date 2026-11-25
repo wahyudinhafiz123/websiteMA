@@ -34,7 +34,6 @@ export default function ImageUploader({
   aspectClass = "aspect-[16/10]",
   description,
 }: ImageUploaderProps) {
-  // Mode input: "url" atau "file"
   const [mode, setMode] = useState<"url" | "file">(
     value && value.startsWith("/uploads/") ? "file" : "url"
   );
@@ -44,7 +43,6 @@ export default function ImageUploader({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = async (file: File) => {
-    // Validasi ukuran client-side
     const maxBytes = maxSizeMb * 1024 * 1024;
     if (file.size > maxBytes) {
       setUploadError(
@@ -105,13 +103,10 @@ export default function ImageUploader({
 
   return (
     <div className="space-y-3">
-      {/* Header Label & Mode Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <label className="block text-xs font-bold text-[#1E242B]">
           {label} *
         </label>
-
-        {/* Tab Switcher: Link URL vs Upload File */}
         <div className="inline-flex items-center rounded-md bg-[#FAF9F6] border border-[#E5E2DC] p-0.5">
           <button
             type="button"
@@ -121,8 +116,8 @@ export default function ImageUploader({
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded transition-all min-h-[36px] ${
               mode === "url"
-                ? "bg-[#153E75] text-white shadow-xs"
-                : "text-[#55606D] hover:text-[#153E75]"
+                ? "bg-[#0F3D2E] text-white shadow-xs"
+                : "text-[#55606D] hover:text-[#0F3D2E]"
             }`}
           >
             <LinkIcon className="w-3.5 h-3.5" />
@@ -137,8 +132,8 @@ export default function ImageUploader({
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded transition-all min-h-[36px] ${
               mode === "file"
-                ? "bg-[#153E75] text-white shadow-xs"
-                : "text-[#55606D] hover:text-[#153E75]"
+                ? "bg-[#0F3D2E] text-white shadow-xs"
+                : "text-[#55606D] hover:text-[#0F3D2E]"
             }`}
           >
             <UploadCloud className="w-3.5 h-3.5" />
@@ -150,11 +145,9 @@ export default function ImageUploader({
       {description && (
         <p className="text-[11px] text-[#55606D] -mt-1">{description}</p>
       )}
-
-      {/* Box Ketentuan Ukuran Gambar */}
       <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-1 text-xs">
-        <div className="flex items-center gap-1.5 font-bold text-[#153E75]">
-          <Info className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+        <div className="flex items-center gap-1.5 font-bold text-[#0F3D2E]">
+          <Info className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] shrink-0" />
           <span>Ketentuan Ukuran &amp; Format Gambar:</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-[#55606D] pt-1">
@@ -176,8 +169,6 @@ export default function ImageUploader({
           </div>
         </div>
       </div>
-
-      {/* Input Sesuai Mode */}
       {mode === "url" ? (
         <div className="space-y-1.5">
           <div className="relative">
@@ -187,8 +178,8 @@ export default function ImageUploader({
               required={!value}
               value={value}
               onChange={(e) => onChange(e.target.value)}
-              placeholder="https://images.unsplash.com/... atau /images/..."
-              className="w-full pl-9 pr-8 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#D4AF37] focus:outline-none min-h-[44px]"
+              placeholder="/images/kegiatan/foto.jpg atau https://..."
+              className="w-full pl-9 pr-8 py-2.5 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] text-[#1E242B] focus:border-[#C5A059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] min-h-[44px]"
             />
             {value && (
               <button
@@ -202,7 +193,7 @@ export default function ImageUploader({
             )}
           </div>
           <span className="text-[10px] text-[#55606D] block">
-            Tempelkan alamat URL gambar eksternal (Unsplash, CDN lembaga, atau hosting web).
+            Tempelkan alamat URL gambar resmi madrasah, CDN lembaga, atau hosting web.
           </span>
         </div>
       ) : (
@@ -223,24 +214,24 @@ export default function ImageUploader({
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-lg p-5 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
               dragActive
-                ? "border-[#D4AF37] bg-[#FAF9F6]"
-                : "border-[#E5E2DC] hover:border-[#153E75] hover:bg-[#FAF9F6]"
+                ? "border-[#C5A059] bg-[#FAF9F6]"
+                : "border-[#E5E2DC] hover:border-[#0F3D2E] hover:bg-[#FAF9F6]"
             }`}
           >
             {uploading ? (
               <div className="py-2 flex flex-col items-center gap-2">
-                <Loader2 className="w-7 h-7 text-[#D4AF37] animate-spin" />
-                <span className="text-xs font-semibold text-[#153E75]">
+                <Loader2 className="w-7 h-7 text-[#85641F] dark:text-[#C5A059] animate-spin" />
+                <span className="text-xs font-semibold text-[#0F3D2E]">
                   Sedang mengunggah berkas gambar ke server...
                 </span>
               </div>
             ) : (
               <>
-                <div className="w-10 h-10 rounded-full bg-[#F3F1EC] flex items-center justify-center text-[#153E75]">
-                  <UploadCloud className="w-5 h-5 text-[#D4AF37]" />
+                <div className="w-10 h-10 rounded-full bg-[#F3F1EC] flex items-center justify-center text-[#0F3D2E]">
+                  <UploadCloud className="w-5 h-5 text-[#85641F] dark:text-[#C5A059]" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-[#153E75] block">
+                  <span className="text-xs font-bold text-[#0F3D2E] block">
                     Klik untuk memilih berkas dari komputer Anda
                   </span>
                   <span className="text-[11px] text-[#55606D] block mt-0.5">
@@ -262,11 +253,9 @@ export default function ImageUploader({
           )}
         </div>
       )}
-
-      {/* Live Preview Area */}
       {value && (
         <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-xs font-bold text-[#153E75]">
+          <div className="flex items-center justify-between text-xs font-bold text-[#0F3D2E]">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
               <span>Pratinjau Foto Terpilih:</span>
@@ -281,7 +270,7 @@ export default function ImageUploader({
           </div>
 
           <div
-            className={`relative w-full ${aspectClass} rounded-lg overflow-hidden border border-[#E5E2DC] bg-[#0D274C] shadow-xs`}
+            className={`relative w-full ${aspectClass} rounded-lg overflow-hidden border border-[#E5E2DC] bg-[#0A291E] shadow-xs`}
           >
             <Image
               src={value}
@@ -289,8 +278,7 @@ export default function ImageUploader({
               fill
               className="object-cover"
               onError={(e) => {
-                (e.target as any).src =
-                  "https://images.unsplash.com/photo-1757314026273-8218e3bb11f0?auto=format&fit=crop&w=800&q=80";
+                (e.target as any).src = "/images/hero-santri.jpg";
               }}
             />
             <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-mono backdrop-blur-xs truncate max-w-[90%]">

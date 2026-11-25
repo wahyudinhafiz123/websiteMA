@@ -67,12 +67,12 @@ export default function ThemeToggle({
     }
   };
 
-  // Placeholder while mounting to avoid layout shift
+  // Placeholder prevents layout shift while reading client theme preference
   if (!mounted) {
     if (variant === "admin-sidebar") {
       return (
         <div
-          className={`w-full h-11 rounded-lg border border-[#D4AF37]/20 bg-[#153E75]/40 animate-pulse ${className}`}
+          className={`w-full h-11 rounded-lg border border-[#C5A059]/25 bg-[#0F3D2E]/50 animate-pulse ${className}`}
           aria-hidden="true"
         />
       );
@@ -85,7 +85,6 @@ export default function ThemeToggle({
     );
   }
 
-  // Variant 1: Admin Sidebar (Tailored specifically for the CMS Sidebar)
   if (variant === "admin-sidebar") {
     return (
       <button
@@ -93,17 +92,17 @@ export default function ThemeToggle({
         onClick={toggleTheme}
         aria-label={isDark ? "Beralih ke mode terang panel admin" : "Beralih ke mode gelap panel admin"}
         title={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
-        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-all min-h-[44px] cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-all min-h-[44px] cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
           isDark
-            ? "bg-[#153E75]/80 hover:bg-[#153E75] border border-[#D4AF37]/50 text-[#FAF9F6]"
-            : "bg-[#153E75]/60 hover:bg-[#153E75] border border-[#D4AF37]/30 text-[#FAF9F6]"
+            ? "bg-[#0F3D2E] hover:bg-[#1E5642] border border-[#C5A059]/50 text-[#FAF9F6]"
+            : "bg-[#0F3D2E]/80 hover:bg-[#0F3D2E] border border-[#C5A059]/35 text-[#FAF9F6]"
         } ${className}`}
       >
         <div className="flex items-center gap-2.5">
           {isDark ? (
-            <Sun className="w-4 h-4 text-[#D4AF37] shrink-0 transition-transform duration-300 hover:rotate-45" />
+            <Sun className="w-4 h-4 text-[#C5A059] shrink-0" />
           ) : (
-            <Moon className="w-4 h-4 text-[#D4AF37] shrink-0 transition-transform duration-300 hover:-rotate-12" />
+            <Moon className="w-4 h-4 text-[#C5A059] shrink-0" />
           )}
           <span className="text-xs font-semibold">
             {isDark ? "Mode Terang" : "Mode Gelap"}
@@ -112,8 +111,8 @@ export default function ThemeToggle({
         <span
           className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ${
             isDark
-              ? "bg-[#D4AF37] text-[#0D274C]"
-              : "bg-white/15 text-[#D4AF37] border border-[#D4AF37]/40"
+              ? "bg-[#C5A059] text-[#0A291E]"
+              : "bg-white/15 text-[#C5A059] border border-[#C5A059]/40"
           }`}
         >
           {isDark ? "Aktif: Gelap" : "Aktif: Terang"}
@@ -122,7 +121,6 @@ export default function ThemeToggle({
     );
   }
 
-  // Variant 2: Admin Top Header & Mobile Bar
   if (variant === "admin-header") {
     return (
       <button
@@ -130,12 +128,12 @@ export default function ThemeToggle({
         onClick={toggleTheme}
         aria-label={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
         title={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
-        className={`inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[#E5E2DC] bg-white text-[#153E75] hover:bg-[#FAF9F6] hover:border-[#D4AF37] transition-all min-h-[44px] min-w-[44px] shadow-xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${className}`}
+        className={`inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[#E5E2DC] bg-white text-[#0F3D2E] hover:bg-[#FAF9F6] hover:border-[#C5A059] transition-all min-h-[44px] min-w-[44px] shadow-xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#C5A059] ${className}`}
       >
         {isDark ? (
-          <Sun className="w-4 h-4 text-[#D4AF37] shrink-0 transition-transform duration-300 hover:rotate-45" />
+          <Sun className="w-4 h-4 text-[#C5A059] shrink-0" />
         ) : (
-          <Moon className="w-4 h-4 text-[#153E75] shrink-0 transition-transform duration-300 hover:-rotate-12" />
+          <Moon className="w-4 h-4 text-[#0F3D2E] shrink-0" />
         )}
         <span className="text-xs font-bold hidden sm:inline">
           {isDark ? "Mode Terang" : "Mode Gelap"}
@@ -144,7 +142,6 @@ export default function ThemeToggle({
     );
   }
 
-  // Variant 3: Login Screen
   if (variant === "login") {
     return (
       <button
@@ -152,19 +149,18 @@ export default function ThemeToggle({
         onClick={toggleTheme}
         aria-label={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
         title={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
-        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#E5E2DC] bg-white text-[#153E75] hover:border-[#D4AF37] hover:bg-[#FAF9F6] text-xs font-bold transition-all min-h-[44px] shadow-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${className}`}
+        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#E5E2DC] bg-white text-[#0F3D2E] hover:border-[#C5A059] hover:bg-[#FAF9F6] text-xs font-bold transition-all min-h-[44px] shadow-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-[#C5A059] ${className}`}
       >
         {isDark ? (
-          <Sun className="w-4 h-4 text-[#D4AF37] shrink-0" />
+          <Sun className="w-4 h-4 text-[#C5A059] shrink-0" />
         ) : (
-          <Moon className="w-4 h-4 text-[#153E75] shrink-0" />
+          <Moon className="w-4 h-4 text-[#0F3D2E] shrink-0" />
         )}
         <span>{isDark ? "Mode Terang" : "Mode Gelap"}</span>
       </button>
     );
   }
 
-  // Variant 4: Default (Public Website)
   return (
     <button
       type="button"

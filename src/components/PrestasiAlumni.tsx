@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { GraduationCap, Award, MapPin, BookOpen, Globe, CheckCircle2, TrendingUp, Sparkles, Building2 } from "lucide-react";
+import { GraduationCap, Award, MapPin, BookOpen, Globe, CheckCircle2, TrendingUp, Building2 } from "lucide-react";
 import { AlumniRecord } from "@/lib/db";
 
 interface PrestasiAlumniProps {
@@ -40,8 +40,8 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-white text-xs font-bold text-[#0F3D2E] tracking-wider uppercase mb-2 border border-[#E5E2DC]">
-              <Award className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
+              <Award className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Bimbingan Studi Lanjut &amp; Prestasi Alumni</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -124,8 +124,8 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
           </div>
 
           <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] flex items-start gap-3.5 shadow-xs card-lift">
-            <div className="w-10 h-10 rounded bg-[#C5A059]/15 flex items-center justify-center text-[#C5A059] shrink-0">
-              <Sparkles className="w-5 h-5 text-[#C5A059]" />
+            <div className="w-10 h-10 rounded bg-[#0F3D2E]/10 flex items-center justify-center text-[#85641F] dark:text-[#C5A059] shrink-0">
+              <Award className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#0F3D2E]">Jalur SNBP &amp; Mandiri PTN</h3>
@@ -169,14 +169,14 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold tracking-wider text-[#C5A059] uppercase block font-mono">
+                      <span className="text-[10px] font-bold tracking-wider text-[#85641F] dark:text-[#C5A059] uppercase block font-mono">
                         {alum.graduationYear}
                       </span>
                       <h4 className="text-base font-bold text-[#0F3D2E] font-editorial leading-tight">
                         {alum.name}
                       </h4>
                       <div className="flex items-center gap-1 text-[11px] text-[#55606D] mt-0.5">
-                        <MapPin className="w-3 h-3 text-[#C5A059]" />
+                        <MapPin className="w-3 h-3 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                         <span>{alum.originCity}</span>
                       </div>
                     </div>
@@ -200,8 +200,8 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-[#E5E2DC] flex items-center justify-between text-[11px] text-[#55606D]">
-                  <span className="font-semibold text-[#C5A059]">{alum.category}</span>
-                  <span className="text-stone-400">Jalur Penerimaan Resmi</span>
+                  <span className="font-semibold text-[#85641F] dark:text-[#C5A059]">{alum.category}</span>
+                  <span className="text-[#55606D]">Jalur Penerimaan Resmi</span>
                 </div>
               </div>
             ))}

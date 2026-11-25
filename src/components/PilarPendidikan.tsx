@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { BookOpen, Languages, Scroll, Atom, ArrowRight, Check } from "lucide-react";
+import { BookOpen, Languages, Scroll, Atom, ChevronRight, Check } from "lucide-react";
 
 interface Pillar {
   id: string;
@@ -71,7 +71,7 @@ export default function PilarPendidikan() {
       title: "Olimpiade Sains dan Persiapan PTN / Luar Negeri",
       subtitle: "Integrasi Kurikulum Kemenag & Riset Terpadu",
       description:
-        "Pembinaan bakat akademik modern santri pada bidang Matematika, Fisika, Biologi, Kimia, Ekonomi, dan Geografi. Dilengkapi laboratorium representatif untuk riset sains terintegrasi keislaman.",
+        "Pembinaan bakat akademik modern santri pada bidang Matematika, Fisika, Biologi, Kimia, Ekonomi, dan Geografi. Dilengkapi laboratorium representatif untuk riset sains madrasah.",
       points: [
         "Klub Sains dan Pembinaan Khusus Kompetisi Sains Madrasah (KSM)",
         "Laboratorium Terpadu Komputer (CBT) dan IPA",
@@ -91,12 +91,11 @@ export default function PilarPendidikan() {
     <section id="akademik" className="py-6 sm:py-10 lg:py-16 bg-white border-b border-[#E5E2DC]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 lg:space-y-10">
         
-        {/* Section Header: Jarak Atas Bawah Rapat & Font Sesuai */}
+        {/* Section Header */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded bg-[#F3F1EC] text-[10px] sm:text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase mb-1.5 sm:mb-2.5 border border-[#E5E2DC]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]" />
-            <span>Pilar Pendidikan MA Ihya&apos; As-Sunnah</span>
-          </div>
+          <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase block mb-1.5">
+            Pilar Pendidikan MA Ihya&apos; As-Sunnah
+          </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
             Integrasi Kokoh Antara Khazanah Diniyah dan Sains Modern
           </h2>
@@ -108,7 +107,7 @@ export default function PilarPendidikan() {
         {/* Tab & Content Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
           
-          {/* Tab Button List (5 Cols) - Setiap Nomor Hanya 1 Baris Ringkas */}
+          {/* Tab Button List (5 Cols) */}
           <div className="md:col-span-5 space-y-1.5 sm:space-y-2.5" role="tablist" aria-label="Pilihan pilar pendidikan">
             {pillars.map((pillar) => {
               const isActive = pillar.id === activeTab;
@@ -119,7 +118,7 @@ export default function PilarPendidikan() {
                   aria-selected={isActive}
                   aria-controls={`panel-${pillar.id}`}
                   onClick={() => setActiveTab(pillar.id)}
-                  className={`w-full text-left px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg border transition-all flex items-center justify-between gap-2.5 min-h-[38px] sm:min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                  className={`w-full text-left px-3 py-2.5 sm:px-4 sm:py-2.5 rounded-lg border transition-all flex items-center justify-between gap-2.5 min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
                     isActive
                       ? "bg-[#0F3D2E] text-white border-[#0F3D2E] shadow-xs"
                       : "bg-[#FAF9F6] text-[#1E242B] border-[#E5E2DC] hover:bg-[#F3F1EC]"
@@ -141,9 +140,9 @@ export default function PilarPendidikan() {
                       {pillar.title}
                     </h3>
                   </div>
-                  <ArrowRight
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                      isActive ? "text-[#C5A059] translate-x-0.5" : "text-[#55606D]/40"
+                  <ChevronRight
+                    className={`w-4 h-4 shrink-0 transition-transform ${
+                      isActive ? "text-[#C5A059] translate-x-0.5" : "text-[#55606D]/50"
                     }`}
                     aria-hidden="true"
                   />
@@ -165,7 +164,7 @@ export default function PilarPendidikan() {
                 <IconComponent className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] sm:text-xs font-bold text-[#C5A059] uppercase tracking-wider block">
+                <span className="text-[10px] sm:text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block">
                   Pilar {selectedPillar.num}
                 </span>
                 <h3 className="text-base sm:text-xl lg:text-2xl font-bold font-editorial text-[#0F3D2E] truncate">
@@ -211,10 +210,9 @@ export default function PilarPendidikan() {
             <div className="pt-1">
               <a
                 href="#ppdb"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D2E] hover:text-[#C5A059] transition-colors py-1.5"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] underline underline-offset-4 transition-colors py-2 min-h-[44px]"
               >
                 <span>Daftar santri baru untuk program ini</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
 

@@ -26,7 +26,7 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div>
-            <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
               Sumber Daya Manusia & Pendidik
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -84,18 +84,18 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
                   <h3 className="text-base font-bold font-editorial text-[#0F3D2E] leading-snug">
                     {person.fullName}
                   </h3>
-                  <p className="text-xs font-semibold text-[#C5A059] mt-0.5">
+                  <p className="text-xs font-semibold text-[#85641F] dark:text-[#C5A059] mt-0.5">
                     {person.position}
                   </p>
                 </div>
 
                 <div className="pt-2 border-t border-[#E5E2DC] space-y-1 text-xs text-[#55606D]">
                   <div className="flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
+                    <BookOpen className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                     <span className="truncate">{person.subjectTaught}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <GraduationCap className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
+                    <GraduationCap className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                     <span className="truncate">{person.education}</span>
                   </div>
                   <div className="text-[10px] text-[#55606D] font-mono pt-1">

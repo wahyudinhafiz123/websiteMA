@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Sparkles, Calendar, User, Trophy, ChevronRight, X, CheckCircle2 } from "lucide-react";
+import { Calendar, User, Trophy, ChevronRight, X, CheckCircle2 } from "lucide-react";
 import { ExtracurricularItem } from "@/lib/db";
 
 interface EkstrakurikulerSectionProps {
@@ -33,8 +33,8 @@ export default function EkstrakurikulerSection({ items }: EkstrakurikulerSection
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-white text-xs font-bold text-[#0F3D2E] tracking-wider uppercase mb-2 border border-[#E5E2DC]">
-              <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
+              <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Pengembangan Bakat &amp; Minat Santri</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -81,14 +81,14 @@ export default function EkstrakurikulerSection({ items }: EkstrakurikulerSection
                     className="object-cover img-zoom"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0F3D2E]/90 text-[10px] font-bold text-white tracking-wide uppercase backdrop-blur-xs border border-white/20">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0F3D2E] text-[10px] font-bold text-white tracking-wide uppercase border border-white/20">
                     {item.category}
                   </span>
                 </div>
 
                 {/* Content */}
                 <div className="p-5 space-y-3">
-                  <h3 className="text-lg font-bold font-editorial text-[#0F3D2E] group-hover:text-[#B38E46] transition-colors">
+                  <h3 className="text-lg font-bold font-editorial text-[#0F3D2E] group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] transition-colors">
                     {item.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#55606D] leading-relaxed line-clamp-2">

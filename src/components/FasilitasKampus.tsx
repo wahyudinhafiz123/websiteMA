@@ -59,8 +59,8 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E5E2DC]">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-bold text-[#0F3D2E] tracking-wider uppercase mb-3 border border-[#E5E2DC]">
-                <Building2 className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-2">
+                <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Sarana &amp; Prasarana Kampus Terpadu</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E] tracking-tight">
@@ -252,7 +252,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
 
                     {/* Content */}
                     <div className="p-5 space-y-3">
-                      <h3 className="text-lg font-bold font-editorial text-[#0F3D2E] group-hover:text-[#B38E46] transition-colors">
+                      <h3 className="text-lg font-bold font-editorial text-[#0F3D2E] group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] transition-colors">
                         {fac.name}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#55606D] leading-relaxed line-clamp-2">
@@ -289,7 +289,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
         )}
 
         {/* Campus Survey Invitation Banner */}
-        <div className="rounded-xl bg-gradient-to-r from-[#0F3D2E] to-[#0A291E] p-6 sm:p-8 text-white border border-[#C5A059]/40 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-xl bg-[#0F3D2E] p-6 sm:p-8 text-white border border-[#C5A059]/40 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl text-center md:text-left">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#C5A059] text-[#0A291E] uppercase">
               <Compass className="w-3.5 h-3.5" />

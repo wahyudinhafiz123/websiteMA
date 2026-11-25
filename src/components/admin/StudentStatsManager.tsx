@@ -25,12 +25,10 @@ export default function StudentStatsManager({
   onReload,
   onNotify,
 }: StudentStatsManagerProps) {
-  const [totalStudents, setTotalStudents] = useState(stats.totalStudents || 486);
-  const [maleStudents, setMaleStudents] = useState(stats.maleStudents || 274);
-  const [femaleStudents, setFemaleStudents] = useState(stats.femaleStudents || 212);
-  const [totalClasses, setTotalClasses] = useState(stats.totalClasses || 17);
-
-  // Tahfidz counts
+  const [totalStudents, setTotalStudents] = useState(stats.totalStudents ?? 0);
+  const [maleStudents, setMaleStudents] = useState(stats.maleStudents ?? 0);
+  const [femaleStudents, setFemaleStudents] = useState(stats.femaleStudents ?? 0);
+  const [totalClasses, setTotalClasses] = useState(stats.totalClasses ?? 0);
   const [tahfidzList, setTahfidzList] = useState(stats.tahfidzAchievements || []);
   const [classList, setClassList] = useState(stats.classDistribution || []);
 
@@ -110,10 +108,9 @@ export default function StudentStatsManager({
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      {/* Header */}
       <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold font-sans text-[#153E75]">
+          <h2 className="text-lg font-bold font-sans text-[#0F3D2E]">
             Kelola Data Santri &amp; Statistik Kependudukan
           </h2>
           <p className="text-xs text-[#55606D] mt-0.5">
@@ -124,18 +121,16 @@ export default function StudentStatsManager({
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#153E75] text-white text-xs font-bold hover:bg-[#0D274C] transition-all min-h-[44px] shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#0F3D2E] text-white text-xs font-bold hover:bg-[#0A291E] transition-all min-h-[44px] shrink-0"
         >
           {saving ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#D4AF37]" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#C5A059]" />
           ) : (
-            <Save className="w-4 h-4 text-[#D4AF37]" />
+            <Save className="w-4 h-4 text-[#C5A059]" />
           )}
           <span>Simpan Seluruh Statistik</span>
         </button>
       </div>
-
-      {/* Ringkasan Angka Utama */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-lg border border-[#E5E2DC] space-y-1">
           <label className="text-xs font-bold text-[#55606D] uppercase block">
@@ -146,7 +141,7 @@ export default function StudentStatsManager({
             min="0"
             value={totalStudents}
             onChange={(e) => setTotalStudents(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#153E75] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
+            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#0F3D2E] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
           />
           <span className="text-[10px] text-[#55606D]">Santri mukim putra &amp; putri</span>
         </div>
@@ -160,7 +155,7 @@ export default function StudentStatsManager({
             min="0"
             value={maleStudents}
             onChange={(e) => setMaleStudents(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#153E75] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
+            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#0F3D2E] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
           />
           <span className="text-[10px] text-[#55606D]">Asrama mukim putra</span>
         </div>
@@ -174,7 +169,7 @@ export default function StudentStatsManager({
             min="0"
             value={femaleStudents}
             onChange={(e) => setFemaleStudents(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#153E75] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
+            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#0F3D2E] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
           />
           <span className="text-[10px] text-[#55606D]">Asrama mukim putri terpisah</span>
         </div>
@@ -188,17 +183,15 @@ export default function StudentStatsManager({
             min="1"
             value={totalClasses}
             onChange={(e) => setTotalClasses(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#153E75] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
+            className="w-full px-3 py-2 text-xl font-bold font-sans text-[#0F3D2E] rounded bg-[#FAF9F6] border border-[#E5E2DC] min-h-[44px]"
           />
           <span className="text-[10px] text-[#55606D]">Total ruang kelas aktif</span>
         </div>
       </div>
-
-      {/* Capaian Tahfidz Santri */}
       <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] space-y-4">
         <div className="flex items-center gap-2 pb-3 border-b border-[#E5E2DC]">
-          <Award className="w-5 h-5 text-[#D4AF37]" />
-          <h3 className="text-base font-bold font-sans text-[#153E75]">
+          <Award className="w-5 h-5 text-[#C5A059]" />
+          <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
             Sebaran Capaian Hafalan Tahfidz Al-Qur&apos;an
           </h3>
         </div>
@@ -210,8 +203,8 @@ export default function StudentStatsManager({
               className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-2"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#153E75]">{item.range}</span>
-                <span className="text-[11px] font-bold text-[#D4AF37]">
+                <span className="text-xs font-bold text-[#0F3D2E]">{item.range}</span>
+                <span className="text-[11px] font-bold text-[#85641F] dark:text-[#C5A059]">
                   {item.percentage}%
                 </span>
               </div>
@@ -225,7 +218,7 @@ export default function StudentStatsManager({
                     min="0"
                     value={item.count}
                     onChange={(e) => handleTahfidzCountChange(idx, Number(e.target.value))}
-                    className="w-full px-3 py-1.5 text-xs rounded bg-white border border-[#E5E2DC] font-bold text-[#153E75] min-h-[44px]"
+                    className="w-full px-3 py-1.5 text-xs rounded bg-white border border-[#E5E2DC] font-bold text-[#0F3D2E] min-h-[44px]"
                   />
                 </div>
               </div>
@@ -234,12 +227,10 @@ export default function StudentStatsManager({
           ))}
         </div>
       </div>
-
-      {/* Distribusi Kelas X, XI, XII */}
       <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] space-y-4">
         <div className="flex items-center gap-2 pb-3 border-b border-[#E5E2DC]">
-          <BookOpen className="w-5 h-5 text-[#D4AF37]" />
-          <h3 className="text-base font-bold font-sans text-[#153E75]">
+          <BookOpen className="w-5 h-5 text-[#C5A059]" />
+          <h3 className="text-base font-bold font-sans text-[#0F3D2E]">
             Distribusi Santri Per Jenjang Tingkat Kelas
           </h3>
         </div>
@@ -250,7 +241,7 @@ export default function StudentStatsManager({
               key={idx}
               className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-3"
             >
-              <span className="text-xs font-bold text-[#153E75] block">{cls.level}</span>
+              <span className="text-xs font-bold text-[#0F3D2E] block">{cls.level}</span>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <label className="text-[10px] text-[#55606D] block mb-0.5">Putra</label>
@@ -273,7 +264,7 @@ export default function StudentStatsManager({
                   />
                 </div>
               </div>
-              <div className="text-[11px] font-bold text-[#153E75] pt-2 border-t border-[#E5E2DC] flex justify-between">
+              <div className="text-[11px] font-bold text-[#0F3D2E] pt-2 border-t border-[#E5E2DC] flex justify-between">
                 <span>Total Jenjang:</span>
                 <span>{cls.total} Santri</span>
               </div>

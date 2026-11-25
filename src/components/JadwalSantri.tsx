@@ -46,8 +46,8 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-bold text-[#0F3D2E] tracking-wider uppercase mb-2 border border-[#E5E2DC]">
-              <Clock className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
+              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Rutinitas Harian Pesantren</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
@@ -99,7 +99,7 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold font-editorial text-[#0F3D2E] group-hover:text-[#B38E46] transition-colors pt-1">
+                <h3 className="text-base font-bold font-editorial text-[#0F3D2E] group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] transition-colors pt-1">
                   {item.activity}
                 </h3>
 
@@ -110,10 +110,10 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
 
               <div className="pt-2 border-t border-[#E5E2DC] flex items-center justify-between text-xs text-[#55606D]">
                 <div className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
                   <span>{item.location}</span>
                 </div>
-                <span className="text-[10px] text-[#C5A059] font-bold">Terjadwal Setiap Hari</span>
+                <span className="text-[10px] text-[#85641F] dark:text-[#C5A059] font-bold">Terjadwal Setiap Hari</span>
               </div>
             </div>
           ))}

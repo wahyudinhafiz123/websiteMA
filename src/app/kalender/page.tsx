@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Kalender Akademik & Agenda Pesantren | MA Ihya' As-Sunnah Singkut",
   description:
-    "Jadwal resmi pembelajaran kurikulum terintegrasi Kemenag, pembinaan tahfidz 30 juz, ujian semester, kegiatan kepesantrenan, dan kalender libur santri MA Ihya' As-Sunnah Singkut.",
+    "Jadwal resmi pembelajaran kurikulum resmi Kemenag dan pesantren, pembinaan tahfidz 30 juz, ujian semester, kegiatan kepesantrenan, dan kalender libur santri MA Ihya' As-Sunnah Singkut.",
 };
 
 export default function KalenderPage() {
@@ -58,8 +58,6 @@ export default function KalenderPage() {
           </Link>
         </div>
       </div>
-
-      {/* MAIN CONTENT: KALENDER AKADEMIK */}
       <main id="main-content" className="flex-1">
         <KalenderAkademik agendas={db.agendas} settings={db.settings} />
       </main>

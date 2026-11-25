@@ -11,7 +11,7 @@ import {
   Download,
   BookOpen,
   Award,
-  Sparkles,
+  Moon,
   FileText,
   AlertCircle,
   CheckCircle2,
@@ -139,7 +139,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
     { id: "Semua", label: "Semua Kategori", icon: CalendarDays },
     { id: "Akademik", label: "Akademik & KBM", icon: BookOpen },
     { id: "Ujian", label: "Ujian & Evaluasi", icon: Award },
-    { id: "Kepesantrenan", label: "Kepesantrenan", icon: Sparkles },
+    { id: "Kepesantrenan", label: "Kepesantrenan", icon: Moon },
     { id: "PPDB", label: "PPDB Santri", icon: FileText },
     { id: "Libur", label: "Libur Santri", icon: Clock },
   ];
@@ -191,8 +191,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
       darkBg: "dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60",
     },
   };
-
-  // Filter agendas based on semester, category, and search query
   const filteredAgendas = useMemo(() => {
     return agendas.filter((item) => {
       // Semester filter
@@ -417,9 +415,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
   return (
     <div className="py-8 sm:py-12 bg-[#FAF9F6] text-[#1E242B] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-
-        {/* HERO HEADER SECTION */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#0F3D2E] via-[#0A291E] to-[#0c110f] text-white p-6 sm:p-10 border border-[#C5A059]/40 shadow-xl relative overflow-hidden">
+        <div className="rounded-2xl bg-[#0F3D2E] text-white p-6 sm:p-10 border border-[#C5A059]/40 shadow-xl relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-10 pointer-events-none"
             style={{
@@ -497,8 +493,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         </div>
-
-        {/* STATS OVERVIEW CARDS */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
@@ -530,7 +524,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
 
           <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-teal-50 text-teal-800 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 text-teal-700" aria-hidden="true" />
+              <Moon className="w-5 h-5 text-teal-700" aria-hidden="true" />
             </div>
             <div>
               <span className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] block leading-none">
@@ -556,8 +550,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         </div>
-
-        {/* KONTROL FILTER & PENCARIAN (FONT PUTIH PADA TOMBOL AKTIF) */}
         <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#E5E2DC] shadow-xs space-y-4">
           {/* Baris Atas: Semester Tabs & Switch Tampilan */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E2DC] pb-4">
@@ -714,7 +706,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari kegiatan, tanggal, lokasi..."
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus:border-[#C5A059] min-h-[44px]"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] min-h-[44px]"
               />
               {searchQuery && (
                 <button
@@ -728,8 +720,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         </div>
-
-        {/* STATE EMPTY / HASIL PENCARIAN KOSONG */}
         {filteredAgendas.length === 0 && (
           <div className="p-8 sm:p-12 text-center bg-white rounded-xl border border-[#E5E2DC] shadow-xs space-y-4">
             <div className="w-14 h-14 rounded-full bg-amber-50 text-amber-700 mx-auto flex items-center justify-center">
@@ -753,10 +743,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </button>
           </div>
         )}
-
-        {/* ========================================================================= */}
-        {/* TAMPILAN 1: MODEL KALENDER (KOTAK LEBIH KECIL, RINGKAS & PENANDA HARI KBM) */}
-        {/* ========================================================================= */}
         {filteredAgendas.length > 0 && viewMode === "calendar" && (
           <div className="space-y-4 animate-fade-in">
             {/* Header Toolbar Bulan Kalender */}
@@ -802,7 +788,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
                     setCalendarMonth(m);
                     setSelectedDayDate(null);
                   }}
-                  className="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#0F3D2E] focus:outline-none focus:border-[#C5A059] min-h-[44px]"
+                  className="px-3 py-1.5 text-xs font-bold rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#0F3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059] min-h-[44px]"
                 >
                   {academicMonths.map((item) => (
                     <option key={`${item.year}-${item.month}`} value={`${item.year}-${item.month}`}>
@@ -1029,7 +1015,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
                             {agenda.title}
                           </h4>
 
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#C5A059]">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#85641F] dark:text-[#C5A059]">
                             <CalendarDays className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>
                               {agenda.startDate}
@@ -1093,10 +1079,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         )}
-
-        {/* ============================================================ */}
-        {/* TAMPILAN 2: KARTU KRONOLOGIS (TIMELINE PER BULAN)            */}
-        {/* ============================================================ */}
         {filteredAgendas.length > 0 && viewMode === "cards" && (
           <div className="space-y-8 animate-fade-in">
             {Object.entries(groupedByMonth).map(([monthYear, items]) => (
@@ -1139,12 +1121,12 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
                           </div>
 
                           {/* Judul Kegiatan */}
-                          <h4 className="text-base font-bold text-[#0F3D2E] font-editorial group-hover:text-[#C5A059] transition-colors leading-snug">
+                          <h4 className="text-base font-bold text-[#0F3D2E] font-editorial group-hover:text-[#85641F] dark:group-hover:text-[#C5A059] transition-colors leading-snug">
                             {agenda.title}
                           </h4>
 
                           {/* Tanggal & Rentang Waktu */}
-                          <div className="flex items-center gap-2 text-xs font-bold text-[#C5A059]">
+                          <div className="flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059]">
                             <CalendarDays className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>
                               {agenda.startDate}
@@ -1175,10 +1157,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             ))}
           </div>
         )}
-
-        {/* ============================================================ */}
-        {/* TAMPILAN 3: TABEL DATA LENGKAP                               */}
-        {/* ============================================================ */}
         {filteredAgendas.length > 0 && viewMode === "table" && (
           <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs overflow-hidden animate-fade-in">
             <div className="overflow-x-auto">
@@ -1236,7 +1214,6 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
           </div>
         )}
 
-        {/* CATATAN RESMI MADRASAH */}
         <div className="p-4 sm:p-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
           <Info className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1 text-xs">

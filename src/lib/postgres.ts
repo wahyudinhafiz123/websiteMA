@@ -47,8 +47,6 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
     const client = await p.connect();
     try {
       await client.query("BEGIN");
-
-      // 1. Settings & Student Stats
       await client.query(
         `INSERT INTO site_settings (id, data, updated_at) 
          VALUES ('main', $1, NOW()) 
@@ -62,8 +60,6 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
          ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
         [JSON.stringify(db.studentStats)]
       );
-
-      // 2. PPDB Applications
       if (Array.isArray(db.ppdbApplications)) {
         for (const app of db.ppdbApplications) {
           await client.query(
@@ -111,8 +107,6 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
           );
         }
       }
-
-      // 3. Posts
       if (Array.isArray(db.posts)) {
         for (const p of db.posts) {
           await client.query(
@@ -155,8 +149,6 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
           );
         }
       }
-
-      // 4. Staff
       if (Array.isArray(db.staff)) {
         for (const s of db.staff) {
           await client.query(
@@ -185,8 +177,6 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
           );
         }
       }
-
-      // 5. Feedback Messages
       if (Array.isArray(db.feedbackMessages)) {
         for (const fb of db.feedbackMessages) {
           await client.query(
@@ -217,8 +207,6 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
           );
         }
       }
-
-      // 6. Activity Logs (last 50)
       if (Array.isArray(db.activityLogs)) {
         for (const log of db.activityLogs.slice(0, 50)) {
           await client.query(
@@ -260,7 +248,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
   try {
     const client = await p.connect();
     try {
-      // 1. Settings & Stats
       const settingsRes = await client.query("SELECT data FROM site_settings WHERE id = 'main'");
       const statsRes = await client.query("SELECT data FROM student_stats WHERE id = 'main'");
 
@@ -270,8 +257,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
 
       const settings = settingsRes.rows[0].data;
       const studentStats = statsRes.rows[0]?.data || null;
-
-      // 2. Posts
       const postsRes = await client.query("SELECT * FROM posts ORDER BY published_at DESC, created_at DESC");
       const posts = postsRes.rows.map((r: any) => ({
         id: r.id,
@@ -290,8 +275,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         readTime: r.read_time || "",
         views: r.views || 0,
       }));
-
-      // 3. Staff
       const staffRes = await client.query("SELECT * FROM staff ORDER BY sort_order ASC, id ASC");
       const staff = staffRes.rows.map((r: any) => ({
         id: r.id,
@@ -304,8 +287,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         photoUrl: r.photo_url || "",
         sortOrder: r.sort_order || 0,
       }));
-
-      // 4. PPDB Applications
       const ppdbRes = await client.query("SELECT * FROM ppdb_applications ORDER BY created_at DESC, id DESC");
       const ppdbApplications = ppdbRes.rows.map((r: any) => ({
         id: r.id,
@@ -326,8 +307,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         verifiedBy: r.verified_by || "",
         customData: r.custom_data || {},
       }));
-
-      // 5. Facilities
       const facRes = await client.query("SELECT * FROM facilities ORDER BY id ASC");
       const facilities = facRes.rows.map((r: any) => ({
         id: r.id,
@@ -338,8 +317,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         features: Array.isArray(r.features) ? r.features : [],
         imageUrl: r.image_url || "",
       }));
-
-      // 6. Extracurriculars
       const extraRes = await client.query("SELECT * FROM extracurriculars ORDER BY id ASC");
       const extracurriculars = extraRes.rows.map((r: any) => ({
         id: r.id,
@@ -351,8 +328,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         achievements: Array.isArray(r.achievements) ? r.achievements : [],
         imageUrl: r.image_url || "",
       }));
-
-      // 7. Alumni Records
       const alumniRes = await client.query("SELECT * FROM alumni_records ORDER BY id ASC");
       const alumniRecords = alumniRes.rows.map((r: any) => ({
         id: r.id,
@@ -365,8 +340,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         category: r.category || "",
         photoUrl: r.photo_url || "",
       }));
-
-      // 8. Daily Schedules
       const schedRes = await client.query("SELECT * FROM daily_schedules ORDER BY id ASC");
       const dailySchedules = schedRes.rows.map((r: any) => ({
         id: r.id,
@@ -376,8 +349,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         description: r.description || "",
         location: r.location || "",
       }));
-
-      // 9. Gallery
       const galRes = await client.query("SELECT * FROM gallery_items ORDER BY id ASC");
       const gallery = galRes.rows.map((r: any) => ({
         id: r.id,
@@ -387,8 +358,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         caption: r.caption || "",
         date: r.date || "",
       }));
-
-      // 10. Agendas
       const agendaRes = await client.query("SELECT * FROM agendas ORDER BY id ASC");
       const agendas = agendaRes.rows.map((r: any) => ({
         id: r.id,
@@ -401,8 +370,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         semester: (r.semester || "Ganjil") as any,
         academicYear: r.academic_year || "2026/2027",
       }));
-
-      // 11. Partners
       const partnerRes = await client.query("SELECT * FROM partners ORDER BY id ASC");
       const partners = partnerRes.rows.map((r: any) => ({
         id: r.id,
@@ -418,8 +385,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         bgColor: r.bg_color || undefined,
         emblemText: r.emblem_text || undefined,
       }));
-
-      // 12. Feedback Messages
       const fbRes = await client.query("SELECT * FROM feedback_messages ORDER BY id DESC");
       const feedbackMessages = fbRes.rows.map((r: any) => ({
         id: r.id,
@@ -433,8 +398,6 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         repliedAt: r.replied_at || "",
         repliedBy: r.replied_by || "",
       }));
-
-      // 13. Activity Logs
       const logRes = await client.query("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 100");
       const activityLogs = logRes.rows.map((r: any) => ({
         id: r.id,
