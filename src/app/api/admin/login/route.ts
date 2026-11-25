@@ -19,8 +19,14 @@ export async function POST(req: NextRequest) {
 
     // Fallback matching if exact key isn't found
     if (!account) {
-      if (cleanEmail === "superadmin" || cleanEmail.startsWith("superadmin@") || cleanEmail === "super") {
-        account = ADMIN_ACCOUNTS["superadmin@maihya.sch.id"];
+      if (
+        cleanEmail === "superadmin" ||
+        cleanEmail.startsWith("superadmin@") ||
+        cleanEmail === "super" ||
+        cleanEmail.includes("wahyudin") ||
+        cleanEmail.includes("hafiz")
+      ) {
+        account = ADMIN_ACCOUNTS["wahyudinhafiz"] || ADMIN_ACCOUNTS["superadmin@maihya.sch.id"];
       } else if (cleanEmail === "admin" || cleanEmail.startsWith("admin@")) {
         account = ADMIN_ACCOUNTS["admin@maihyaassunnah.sch.id"] || ADMIN_ACCOUNTS["admin@maihya.sch.id"];
       }

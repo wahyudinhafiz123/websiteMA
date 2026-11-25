@@ -180,6 +180,14 @@ export default function AdminPage() {
     if (savedUser) {
       try {
         const parsed = JSON.parse(savedUser);
+        // Sinkronisasi otomatis akun Super Admin Wahyudin Hafiz, S.Pd
+        if (parsed.role === "super_admin" && parsed.name !== "Wahyudin Hafiz, S.Pd") {
+          parsed.name = "Wahyudin Hafiz, S.Pd";
+          parsed.title = "Kepala IT & Super Administrator";
+          try {
+            localStorage.setItem("ma_admin_user", JSON.stringify(parsed));
+          } catch (_) {}
+        }
         setCurrentUser(parsed);
       } catch (e) {
         localStorage.removeItem("ma_admin_user");
@@ -297,7 +305,7 @@ export default function AdminPage() {
             status: "revision_needed",
             adminNotes: "Foto scan Kartu Keluarga buram, mohon unggah ulang.",
             submittedAt: "2026-11-10 09:30",
-            verifiedBy: "Ustadz Ahmad Fauzi",
+            verifiedBy: "Wahyudin Hafiz, S.Pd",
           },
           {
             id: "ppdb-004",
@@ -634,6 +642,7 @@ export default function AdminPage() {
                   className="p-2.5 text-left rounded border border-[#E5E2DC] bg-[#FAF9F6] hover:bg-[#F3F1EC] transition-colors min-h-[44px]"
                 >
                   <span className="font-bold text-xs text-[#153E75] block">Super Admin</span>
+                  <span className="text-[10px] text-[#153E75] font-semibold block truncate">Wahyudin Hafiz, S.Pd</span>
                   <span className="text-[10px] text-[#55606D] block truncate">admin@maihyaassunnah.sch.id</span>
                   <span className="text-[9px] text-[#D4AF37] font-medium block">Sandi: admin123</span>
                 </button>
@@ -729,7 +738,7 @@ export default function AdminPage() {
       </div>
 
       {/* SIDEBAR NAVIGATION (PRD 4.1) */}
-      <aside className={`w-full md:w-64 bg-[#0D274C] text-white flex-col justify-between shrink-0 border-r border-[#D4AF37]/30 transition-all ${adminMobileMenuOpen ? "flex" : "hidden md:flex"}`}>
+      <aside className={`w-full md:w-72 bg-[#0D274C] text-white flex flex-col justify-between shrink-0 border-r border-[#D4AF37]/30 transition-all min-h-screen ${adminMobileMenuOpen ? "flex" : "hidden md:flex"}`}>
         <div>
           {/* Logo Brand */}
           <div className="p-5 border-b border-[#D4AF37]/20 flex items-center gap-3">
@@ -754,7 +763,7 @@ export default function AdminPage() {
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1 text-xs font-semibold overflow-y-auto max-h-[calc(100vh-220px)]" aria-label="Menu CMS">
+          <nav className="p-4 space-y-1.5 text-xs font-semibold overflow-visible" aria-label="Menu CMS">
             <div className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest px-3 py-1">
               Menu Utama
             </div>
@@ -993,9 +1002,9 @@ export default function AdminPage() {
             >
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-[#D4AF37]" />
-                <span>Peta &amp; Lokasi Kampus</span>
+                <span className="truncate">Peta &amp; Lokasi Kampus</span>
               </div>
-              <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30 shrink-0 ml-2">
                 Maps
               </span>
             </button>
@@ -1284,7 +1293,7 @@ export default function AdminPage() {
                   <div className="space-y-3">
                     <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DC] text-xs space-y-1">
                       <div className="flex justify-between text-[11px] text-[#55606D]">
-                        <span className="font-bold text-[#153E75]">Ust. Ahmad Fauzi (Super)</span>
+                        <span className="font-bold text-[#153E75]">Wahyudin Hafiz, S.Pd (Super Admin)</span>
                         <span>14 Nov, 10:15 WIB</span>
                       </div>
                       <p className="font-medium text-[#1E242B]">Memperbarui headline Hero Beranda</p>
@@ -2985,7 +2994,7 @@ export default function AdminPage() {
                 <div className="divide-y divide-[#E5E2DC]">
                   <div className="py-3 text-xs space-y-1">
                     <div className="flex justify-between text-[#55606D]">
-                      <span className="font-bold text-[#153E75]">Ustadz Ahmad Fauzi (Super Admin)</span>
+                      <span className="font-bold text-[#153E75]">Wahyudin Hafiz, S.Pd (Super Admin)</span>
                       <span>14 Nov 2026, 10:15 WIB</span>
                     </div>
                     <p className="font-medium text-[#1E242B]">Aksi: Pembaruan Pengaturan Situs</p>
