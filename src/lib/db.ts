@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { syncToPostgres } from "./postgres";
+import { syncToPostgres, loadFromPostgres } from "./postgres";
 
 export interface HeroSlideItem {
   id: string;
@@ -1498,6 +1498,25 @@ export function saveDatabase(data: DatabaseSchema): boolean {
     return true;
   } catch (err) {
     console.error("Error saving database:", err);
+    return false;
+  }
+}
+
+/**
+ * Synchronizes local JSON file from remote PostgreSQL database if connected.
+ */
+export async function syncDatabaseFromPostgres(): Promise<boolean> {
+  try {
+    const remoteData = await loadFromPostgres();
+    if (remoteData) {
+      ensureDirectoryExistence(DB_PATH);
+      fs.writeFileSync(DB_PATH, JSON.stringify(remoteData, null, 2), "utf8");
+      console.log("[Database Sync] Berhasil menyinkronkan data langsung dari database server PostgreSQL!");
+      return true;
+    }
+    return false;
+  } catch (err: any) {
+    console.error("[Database Sync] Gagal sinkronisasi dari PostgreSQL:", err?.message || err);
     return false;
   }
 }

@@ -47,6 +47,8 @@ import {
   Bell,
   MapPin,
   Navigation,
+  Database,
+  RefreshCw,
 } from "lucide-react";
 import {
   AdminUser,
@@ -497,6 +499,29 @@ export default function AdminPage() {
       alert("Terjadi kesalahan jaringan.");
     } finally {
       setVerifSaving(false);
+    }
+  };
+
+  const [syncingDb, setSyncingDb] = useState(false);
+
+  // Sync Database from Server PostgreSQL (1-Klik)
+  const handleSyncDatabase = async () => {
+    setSyncingDb(true);
+    try {
+      const res = await fetch("/api/admin/sync-database", { method: "POST" });
+      const data = await res.json();
+      if (data.success) {
+        setActionSuccess(data.message || "Data riil berhasil ditarik langsung dari database server!");
+        await fetchAllData();
+        await loadPPDBList();
+      } else {
+        setActionSuccess(data.message || "Gagal menyinkronkan database server.");
+      }
+    } catch (err: any) {
+      setActionSuccess("Koneksi gagal saat menghubungi server database.");
+    } finally {
+      setSyncingDb(false);
+      setTimeout(() => setActionSuccess(null), 4000);
     }
   };
 
@@ -1118,7 +1143,18 @@ export default function AdminPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Tombol Sinkronisasi Data Database Server */}
+            <button
+              onClick={handleSyncDatabase}
+              disabled={syncingDb}
+              title="Tarik data riil terbaru langsung dari database server PostgreSQL"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold hover:bg-emerald-100 min-h-[44px] cursor-pointer transition-all disabled:opacity-70 shadow-xs"
+            >
+              <Database className={`w-4 h-4 text-emerald-600 ${syncingDb ? "animate-spin" : ""}`} />
+              <span className="hidden sm:inline">{syncingDb ? "Menyinkronkan..." : "Tarik Data Server"}</span>
+            </button>
+
             <ThemeToggle variant="admin-header" />
 
             {activeTab === "ppdb" && isSuper && (

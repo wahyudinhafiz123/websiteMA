@@ -249,3 +249,224 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
     console.error("[PostgreSQL] Pool acquire error:", poolErr.message);
   }
 }
+
+/**
+ * Loads the complete database schema from the remote PostgreSQL database.
+ */
+export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
+  const p = getPostgresPool();
+  if (!p) return null;
+
+  try {
+    const client = await p.connect();
+    try {
+      // 1. Settings & Stats
+      const settingsRes = await client.query("SELECT data FROM site_settings WHERE id = 'main'");
+      const statsRes = await client.query("SELECT data FROM student_stats WHERE id = 'main'");
+
+      if (settingsRes.rows.length === 0) {
+        return null;
+      }
+
+      const settings = settingsRes.rows[0].data;
+      const studentStats = statsRes.rows[0]?.data || null;
+
+      // 2. Posts
+      const postsRes = await client.query("SELECT * FROM posts ORDER BY published_at DESC, created_at DESC");
+      const posts = postsRes.rows.map((r: any) => ({
+        id: r.id,
+        title: r.title,
+        slug: r.slug,
+        category: r.category,
+        excerpt: r.excerpt,
+        content: r.content,
+        mediaType: r.media_type || "image",
+        thumbnailUrl: r.thumbnail_url || "",
+        videoUrl: r.video_url || "",
+        author: r.author || "",
+        status: r.status || "published",
+        isFeatured: Boolean(r.is_featured),
+        publishedAt: r.published_at || "",
+        readTime: r.read_time || "",
+        views: r.views || 0,
+      }));
+
+      // 3. Staff
+      const staffRes = await client.query("SELECT * FROM staff ORDER BY sort_order ASC, id ASC");
+      const staff = staffRes.rows.map((r: any) => ({
+        id: r.id,
+        fullName: r.full_name,
+        nipNuptk: r.nip_nuptk || "",
+        position: r.position || "",
+        department: r.department || "",
+        subjectTaught: r.subject_taught || "",
+        education: r.education || "",
+        photoUrl: r.photo_url || "",
+        sortOrder: r.sort_order || 0,
+      }));
+
+      // 4. PPDB Applications
+      const ppdbRes = await client.query("SELECT * FROM ppdb_applications ORDER BY created_at DESC, id DESC");
+      const ppdbApplications = ppdbRes.rows.map((r: any) => ({
+        id: r.id,
+        registrationNumber: r.registration_number,
+        fullName: r.full_name,
+        nisn: r.nisn || "",
+        gender: r.gender || "",
+        birthPlace: r.birth_place || "",
+        birthDate: r.birth_date || "",
+        originSchool: r.origin_school || "",
+        programChoice: r.program_choice || "",
+        parentName: r.parent_name || "",
+        parentPhone: r.parent_phone || "",
+        address: r.address || "",
+        status: r.status || "pending",
+        adminNotes: r.admin_notes || "",
+        submittedAt: r.submitted_at || "",
+        verifiedBy: r.verified_by || "",
+        customData: r.custom_data || {},
+      }));
+
+      // 5. Facilities
+      const facRes = await client.query("SELECT * FROM facilities ORDER BY id ASC");
+      const facilities = facRes.rows.map((r: any) => ({
+        id: r.id,
+        name: r.name,
+        category: r.category,
+        capacity: r.capacity || "",
+        description: r.description || "",
+        features: Array.isArray(r.features) ? r.features : [],
+        imageUrl: r.image_url || "",
+      }));
+
+      // 6. Extracurriculars
+      const extraRes = await client.query("SELECT * FROM extracurriculars ORDER BY id ASC");
+      const extracurriculars = extraRes.rows.map((r: any) => ({
+        id: r.id,
+        name: r.name,
+        category: r.category,
+        schedule: r.schedule || "",
+        coach: r.coach || "",
+        description: r.description || "",
+        achievements: Array.isArray(r.achievements) ? r.achievements : [],
+        imageUrl: r.image_url || "",
+      }));
+
+      // 7. Alumni Records
+      const alumniRes = await client.query("SELECT * FROM alumni_records ORDER BY id ASC");
+      const alumniRecords = alumniRes.rows.map((r: any) => ({
+        id: r.id,
+        name: r.name,
+        graduationYear: r.graduation_year || "",
+        originCity: r.origin_city || "",
+        destination: r.destination || "",
+        faculty: r.faculty || "",
+        memorization: r.memorization || "",
+        category: r.category || "",
+        photoUrl: r.photo_url || "",
+      }));
+
+      // 8. Daily Schedules
+      const schedRes = await client.query("SELECT * FROM daily_schedules ORDER BY id ASC");
+      const dailySchedules = schedRes.rows.map((r: any) => ({
+        id: r.id,
+        timeRange: r.time_range || "",
+        activity: r.activity || "",
+        category: r.category || "",
+        description: r.description || "",
+        location: r.location || "",
+      }));
+
+      // 9. Gallery
+      const galRes = await client.query("SELECT * FROM gallery_items ORDER BY id ASC");
+      const gallery = galRes.rows.map((r: any) => ({
+        id: r.id,
+        title: r.title || "",
+        category: r.category || "",
+        imageUrl: r.image_url || "",
+        caption: r.caption || "",
+        date: r.date || "",
+      }));
+
+      // 10. Agendas
+      const agendaRes = await client.query("SELECT * FROM agendas ORDER BY id ASC");
+      const agendas = agendaRes.rows.map((r: any) => ({
+        id: r.id,
+        title: r.title || "",
+        description: r.description || "",
+        startDate: r.start_date || r.date || "",
+        endDate: r.end_date || undefined,
+        location: r.location || "",
+        category: (r.category || "Akademik") as any,
+        semester: (r.semester || "Ganjil") as any,
+        academicYear: r.academic_year || "2026/2027",
+      }));
+
+      // 11. Partners
+      const partnerRes = await client.query("SELECT * FROM partners ORDER BY id ASC");
+      const partners = partnerRes.rows.map((r: any) => ({
+        id: r.id,
+        name: r.name || "",
+        fullName: r.full_name || r.name || "",
+        location: r.location || "Indonesia",
+        category: r.category || "Kemitraan",
+        badge: r.badge || "Kerjasama",
+        description: r.description || "",
+        logoUrl: r.logo_url || "",
+        websiteUrl: r.website_url || "",
+        accentColor: r.accent_color || undefined,
+        bgColor: r.bg_color || undefined,
+        emblemText: r.emblem_text || undefined,
+      }));
+
+      // 12. Feedback Messages
+      const fbRes = await client.query("SELECT * FROM feedback_messages ORDER BY id DESC");
+      const feedbackMessages = fbRes.rows.map((r: any) => ({
+        id: r.id,
+        name: r.name || "",
+        contact: r.contact || "",
+        subject: r.subject || "",
+        message: r.message || "",
+        status: r.status || "unread",
+        submittedAt: r.submitted_at || "",
+        replyMessage: r.reply_message || "",
+        repliedAt: r.replied_at || "",
+        repliedBy: r.replied_by || "",
+      }));
+
+      // 13. Activity Logs
+      const logRes = await client.query("SELECT * FROM activity_logs ORDER BY id DESC LIMIT 100");
+      const activityLogs = logRes.rows.map((r: any) => ({
+        id: r.id,
+        timestamp: r.timestamp || "",
+        userName: r.user_name || "",
+        userRole: r.user_role || "admin",
+        action: r.action || "",
+        target: r.target || "",
+        details: r.details || "",
+      }));
+
+      return {
+        settings,
+        studentStats,
+        posts,
+        staff,
+        ppdbApplications,
+        facilities,
+        extracurriculars,
+        alumniRecords,
+        dailySchedules,
+        gallery,
+        agendas,
+        partners,
+        feedbackMessages,
+        activityLogs,
+      };
+    } finally {
+      client.release();
+    }
+  } catch (err: any) {
+    console.error("[PostgreSQL] Error loading database from Postgres:", err.message);
+    return null;
+  }
+}
