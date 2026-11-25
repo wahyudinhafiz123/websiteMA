@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDatabase, saveDatabase } from "@/lib/db";
-import { revalidatePath } from "next/cache";
+import { revalidateAllRoutes } from "@/lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -88,8 +88,7 @@ export async function POST(req: NextRequest) {
       });
 
       saveDatabase(db);
-      revalidatePath("/");
-      revalidatePath("/admin");
+      revalidateAllRoutes();
 
       return NextResponse.json({
         success: true,
@@ -142,8 +141,7 @@ export async function POST(req: NextRequest) {
       });
 
       saveDatabase(db);
-      revalidatePath("/");
-      revalidatePath("/admin");
+      revalidateAllRoutes();
 
       return NextResponse.json({
         success: true,
@@ -191,8 +189,7 @@ export async function POST(req: NextRequest) {
       });
 
       saveDatabase(db);
-      revalidatePath("/");
-      revalidatePath("/admin");
+      revalidateAllRoutes();
 
       return NextResponse.json({
         success: true,

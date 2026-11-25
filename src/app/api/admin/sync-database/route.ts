@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { syncDatabaseFromPostgres, getDatabase } from "@/lib/db";
 import { isPostgresConnected } from "@/lib/postgres";
+import { revalidateAllRoutes } from "@/lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export async function GET() {
 
     const synced = await syncDatabaseFromPostgres();
     if (synced) {
+      revalidateAllRoutes();
       const db = getDatabase();
       return NextResponse.json({
         success: true,

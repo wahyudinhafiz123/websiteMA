@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDatabase, saveDatabase } from "@/lib/db";
+import { revalidateAllRoutes } from "@/lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,7 @@ export async function POST(req: NextRequest) {
     });
 
     saveDatabase(db);
+    revalidateAllRoutes();
 
     return NextResponse.json({
       success: true,

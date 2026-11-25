@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
 import { getDatabase, saveDatabase, Post } from "@/lib/db";
+import { revalidateAllRoutes } from "@/lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -70,13 +70,7 @@ export async function POST(req: NextRequest) {
       });
 
       saveDatabase(db);
-      try {
-        revalidatePath("/");
-        revalidatePath("/admin");
-        revalidatePath("/api/data");
-      } catch (e) {
-        // ignore
-      }
+      revalidateAllRoutes();
       return NextResponse.json({ success: true, message: "Warta berhasil diperbarui.", post: db.posts[idx] });
     } else {
       // Create new post
@@ -117,13 +111,7 @@ export async function POST(req: NextRequest) {
       });
 
       saveDatabase(db);
-      try {
-        revalidatePath("/");
-        revalidatePath("/admin");
-        revalidatePath("/api/data");
-      } catch (e) {
-        // ignore
-      }
+      revalidateAllRoutes();
       return NextResponse.json({ success: true, message: "Warta baru berhasil diterbitkan.", post: newPost });
     }
   } catch (error) {
@@ -175,13 +163,7 @@ export async function DELETE(req: NextRequest) {
     });
 
     saveDatabase(db);
-    try {
-      revalidatePath("/");
-      revalidatePath("/admin");
-      revalidatePath("/api/data");
-    } catch (e) {
-      // ignore
-    }
+    revalidateAllRoutes();
     return NextResponse.json({ success: true, message: "Warta berhasil dihapus permanen." });
   } catch (error) {
     console.error("Error deleting post:", error);
