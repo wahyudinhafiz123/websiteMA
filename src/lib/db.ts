@@ -407,7 +407,7 @@ const defaultData: DatabaseSchema = {
       phone: "+62 743 21980",
       whatsapp: "+62 853 8478 0910",
       email: "info@maihyaassunnah.sch.id",
-      mapsEmbedUrl: "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
+      mapsEmbedUrl: "https://www.google.com/maps?sca_esv=4ba72456d5e3b6d3&biw=1745&bih=866&output=search&q=ponpes+ihya+as+sunnah+singkut&source=lnms&fbs=ACAhTvxF1bsk5UqHyJUqgtSn0Lfm0cVbFLOHwJpyzncccmlXNa65NEt3EsP5VeJaGKY7zYfaeHuRnhsmr_KV7nCdU2Wf31513rgcKuMvQGK94ht5vjItvYPa5e26KtVR2PnR4PXju_iJgQFZts_8yHUL3KxwhNeBAf0W6YE837zXDL5kt281G7MAYsOyK8kdcnObY1Cg_gxC71I4om3bHYATXkdMcJbZQA&entry=mc&ved=1t:200715&ictx=111",
       operationalHours: "Senin - Sabtu: 07.30 - 15.30 WIB",
     },
     ppdb: {
@@ -534,8 +534,8 @@ const defaultData: DatabaseSchema = {
       subtitle:
         "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
       embedUrl:
-        "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
-      directUrl: "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
+        "https://maps.google.com/maps?q=ponpes+ihya+as+sunnah+singkut&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      directUrl: "https://www.google.com/maps?sca_esv=4ba72456d5e3b6d3&biw=1745&bih=866&output=search&q=ponpes+ihya+as+sunnah+singkut&source=lnms&fbs=ACAhTvxF1bsk5UqHyJUqgtSn0Lfm0cVbFLOHwJpyzncccmlXNa65NEt3EsP5VeJaGKY7zYfaeHuRnhsmr_KV7nCdU2Wf31513rgcKuMvQGK94ht5vjItvYPa5e26KtVR2PnR4PXju_iJgQFZts_8yHUL3KxwhNeBAf0W6YE837zXDL5kt281G7MAYsOyK8kdcnObY1Cg_gxC71I4om3bHYATXkdMcJbZQA&entry=mc&ved=1t:200715&ictx=111",
       placeName: "MA Ihya' As-Sunnah Singkut",
       coordinates: "-2.5516°, 102.6714°",
       showFloatingCard: true,

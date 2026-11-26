@@ -46,11 +46,15 @@ export default function ThemeStyle({
 
     /* Background overrides for primary brand colors */
     .bg-\\[\\#0F3D2E\\] { background-color: ${primaryColor} !important; }
+    .bg-\\[\\#0F3D2E\\]\\/95 { background-color: ${primaryColor} !important; }
     .border-\\[\\#0F3D2E\\] { border-color: ${primaryColor} !important; }
     .hover\\:bg-\\[\\#0F3D2E\\]:hover { background-color: ${primaryColor} !important; }
     .focus-visible\\:ring-\\[\\#0F3D2E\\]:focus-visible { --tw-ring-color: ${primaryColor} !important; }
 
-    .bg-\\[\\#0A291E\\] { background-color: ${primaryDarkColor} !important; }
+    .bg-\\[\\#0A291E\\],
+    .bg-\\[\\#0A291E\\]\\/95,
+    .bg-\\[\\#0A291E\\]\\/90,
+    .bg-\\[\\#0A291E\\]\\/85 { background-color: ${primaryDarkColor} !important; }
     .border-\\[\\#0A291E\\] { border-color: ${primaryDarkColor} !important; }
     .hover\\:bg-\\[\\#0A291E\\]:hover { background-color: ${primaryDarkColor} !important; }
 

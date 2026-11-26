@@ -24,6 +24,7 @@ interface MapsManagerProps {
 }
 
 export default function MapsManager({
+  currentUser,
   settings,
   onReload,
   onNotify,
@@ -38,10 +39,10 @@ export default function MapsManager({
         settings.contact?.address ||
         "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
       embedUrl:
-        "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
+        "https://maps.google.com/maps?q=ponpes+ihya+as+sunnah+singkut&t=&z=16&ie=UTF8&iwloc=&output=embed",
       directUrl:
-        "https://www.google.com/maps/search/?api=1&query=MA+Ihya+As-Sunnah+Singkut+Sarolangun+Jambi",
-      placeName: "MA Ihya' As-Sunnah Singkut",
+        "https://www.google.com/maps?sca_esv=4ba72456d5e3b6d3&biw=1745&bih=866&output=search&q=ponpes+ihya+as+sunnah+singkut&source=lnms&fbs=ACAhTvxF1bsk5UqHyJUqgtSn0Lfm0cVbFLOHwJpyzncccmlXNa65NEt3EsP5VeJaGKY7zYfaeHuRnhsmr_KV7nCdU2Wf31513rgcKuMvQGK94ht5vjItvYPa5e26KtVR2PnR4PXju_iJgQFZts_8yHUL3KxwhNeBAf0W6YE837zXDL5kt281G7MAYsOyK8kdcnObY1Cg_gxC71I4om3bHYATXkdMcJbZQA&entry=mc&ved=1t:200715&ictx=111",
+      placeName: "Ponpes Ihya' As-Sunnah Singkut",
       coordinates: "-2.5516°, 102.6714°",
       showFloatingCard: true,
     }
@@ -65,23 +66,25 @@ export default function MapsManager({
         settings.contact?.address ||
         "Jl. Poros Singkut No. 04, Desa Bukit Tigo, Kec. Singkut, Kab. Sarolangun, Jambi 37482",
       embedUrl:
-        "https://www.openstreetmap.org/export/embed.html?bbox=102.63%2C-2.58%2C102.71%2C-2.52&layer=mapnik&marker=-2.5516%2C102.6714",
+        "https://maps.google.com/maps?q=ponpes+ihya+as+sunnah+singkut&t=&z=16&ie=UTF8&iwloc=&output=embed",
       directUrl:
-        "https://www.google.com/maps/search/?api=1&query=MA+Ihya+As-Sunnah+Singkut+Sarolangun+Jambi",
-      placeName: "MA Ihya' As-Sunnah Singkut",
+        "https://www.google.com/maps?sca_esv=4ba72456d5e3b6d3&biw=1745&bih=866&output=search&q=ponpes+ihya+as+sunnah+singkut&source=lnms&fbs=ACAhTvxF1bsk5UqHyJUqgtSn0Lfm0cVbFLOHwJpyzncccmlXNa65NEt3EsP5VeJaGKY7zYfaeHuRnhsmr_KV7nCdU2Wf31513rgcKuMvQGK94ht5vjItvYPa5e26KtVR2PnR4PXju_iJgQFZts_8yHUL3KxwhNeBAf0W6YE837zXDL5kt281G7MAYsOyK8kdcnObY1Cg_gxC71I4om3bHYATXkdMcJbZQA&entry=mc&ved=1t:200715&ictx=111",
+      placeName: "Ponpes Ihya' As-Sunnah Singkut",
       coordinates: "-2.5516°, 102.6714°",
       showFloatingCard: true,
     });
-    onNotify("Preset lokasi resmi MA Ihya' As-Sunnah Singkut berhasil dimuat!");
+    onNotify("Preset lokasi resmi Ponpes Ihya' As-Sunnah Singkut berhasil dimuat!");
   };
   const applyGoogleMapsPreset = () => {
     setMapsConfig((prev) => ({
       ...prev,
       enabled: true,
+      embedUrl:
+        "https://maps.google.com/maps?q=ponpes+ihya+as+sunnah+singkut&t=&z=16&ie=UTF8&iwloc=&output=embed",
       directUrl:
-        "https://maps.google.com/?q=Singkut+Sarolangun+Jambi",
+        "https://www.google.com/maps?sca_esv=4ba72456d5e3b6d3&biw=1745&bih=866&output=search&q=ponpes+ihya+as+sunnah+singkut&source=lnms&fbs=ACAhTvxF1bsk5UqHyJUqgtSn0Lfm0cVbFLOHwJpyzncccmlXNa65NEt3EsP5VeJaGKY7zYfaeHuRnhsmr_KV7nCdU2Wf31513rgcKuMvQGK94ht5vjItvYPa5e26KtVR2PnR4PXju_iJgQFZts_8yHUL3KxwhNeBAf0W6YE837zXDL5kt281G7MAYsOyK8kdcnObY1Cg_gxC71I4om3bHYATXkdMcJbZQA&entry=mc&ved=1t:200715&ictx=111",
       title: "Peta Lokasi Kampus MA Ihya' As-Sunnah",
-      placeName: "MA Ihya' As-Sunnah Singkut",
+      placeName: "Ponpes Ihya' As-Sunnah Singkut",
     }));
     onNotify("Preset tautan navigasi Google Maps berhasil diterapkan!");
   };
@@ -91,11 +94,15 @@ export default function MapsManager({
 
     try {
       const res = await fetch("/api/admin/settings", {
-        method: "PUT",
+        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...settings,
-          maps: mapsConfig,
+          userEmail: currentUser.email,
+          userRole: currentUser.role,
+          settings: {
+            ...settings,
+            maps: mapsConfig,
+          },
         }),
       });
 
@@ -165,7 +172,7 @@ export default function MapsManager({
             onClick={applyOfficialPreset}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition-all min-h-[44px]"
           >
-            <MapPin className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
             <span>Terapkan Lokasi Resmi MA Ihya&apos; As-Sunnah Singkut</span>
           </button>
 

@@ -10,13 +10,11 @@ import {
   HeartHandshake,
   CheckCircle2,
   MessageCircle,
-  Calendar,
   Clock,
   Compass,
   FileText,
-  Users,
   Award,
-  Home,
+  ArrowRight,
 } from "lucide-react";
 
 interface WaliSantriHighlightsProps {
@@ -127,8 +125,6 @@ export default function WaliSantriHighlights({
   return (
     <section id="wali-santri" className="pt-4 pb-6 sm:py-10 lg:py-16 bg-white border-b border-[#E5E2DC]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
-        
-        {/* Editorial Section Header: Jarak Atas Bawah Rapat */}
         <div className="text-center max-w-3xl mx-auto space-y-2 sm:space-y-3">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
             5 Kepastian Utama untuk Masa Depan dan Keselamatan Akhlak Putra-Putri Anda
@@ -139,10 +135,7 @@ export default function WaliSantriHighlights({
           </p>
         </div>
 
-        {/* 5 Reasons Interactive Showcase */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          {/* Navigation Pill List (Left 5 Cols) */}
           <div className="md:col-span-5 space-y-3">
             {reasons.map((r, idx) => {
               const IconComp = r.icon;
@@ -187,14 +180,12 @@ export default function WaliSantriHighlights({
             })}
           </div>
 
-          {/* Detailed Content Panel (Right 7 Cols) */}
           <div className="md:col-span-7 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-8 space-y-6 shadow-sm">
             {(() => {
               const current = reasons[activeTab];
               const CurrentIcon = current.icon;
               return (
                 <div className="space-y-6 animate-fade-up" key={current.id}>
-                  {/* Top Badge & Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E2DC] pb-4">
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded bg-[#0F3D2E] text-[#C5A059] flex items-center justify-center shrink-0">
@@ -214,7 +205,6 @@ export default function WaliSantriHighlights({
                     </span>
                   </div>
 
-                  {/* Concern vs Solution Comparison Cards */}
                   <div className="space-y-3">
                     <div className="p-4 rounded-lg bg-red-50/60 border border-red-200/80">
                       <p className="text-xs font-bold text-red-900 uppercase tracking-wide mb-1">
@@ -235,7 +225,6 @@ export default function WaliSantriHighlights({
                     </div>
                   </div>
 
-                  {/* Bullet Points */}
                   <div className="space-y-2 pt-2">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#55606D]">
                       Fasilitas &amp; Penerapan Riil:
@@ -243,14 +232,13 @@ export default function WaliSantriHighlights({
                     <ul className="grid grid-cols-1 gap-2 text-xs sm:text-sm text-[#1E242B]">
                       {current.features.map((feat, fidx) => (
                         <li key={fidx} className="flex items-center gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
+                          <CheckCircle2 className="w-4 h-4 text-[#85641F] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
                           <span>{feat}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* CTA Footer in Detail Card - 1 Baris di Mobile dan Desktop */}
                   <div className="pt-4 border-t border-[#E5E2DC] grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                     <button
                       type="button"
@@ -279,235 +267,96 @@ export default function WaliSantriHighlights({
             })()}
           </div>
         </div>
-        <div className="relative overflow-hidden rounded-2xl bg-[#0F3D2E] text-white p-5 sm:p-8 lg:p-10 border border-[#C5A059]/40 shadow-md space-y-6 sm:space-y-8">
-          
-          {/* Infographic Header Section */}
-          <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/15 pb-5 sm:pb-6">
-            <div className="space-y-1.5 max-w-2xl">
-              <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#C5A059] block">
-                Alur Pendaftaran PPDB
+        <div className="rounded-2xl bg-[#FAF9F6] text-[#1E242B] p-5 sm:p-8 border border-[#E5E2DC] shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E2DC] pb-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold tracking-wider uppercase text-[#85641F] dark:text-[#C5A059] block">
+                Alur Pendaftaran PPDB TA {academicYear}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-bold font-editorial text-[#FAF9F6] tracking-tight">
-                3 Langkah Masuk MA Ihya&apos; As-Sunnah Singkut
+              <h3 className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] tracking-tight">
+                3 Langkah Daftar Santri Baru
               </h3>
-              <p className="text-xs sm:text-sm text-[#FAF9F6]/85 leading-relaxed">
-                Panduan praktis pendaftaran santri baru yang transparan, berbasis online, dan mudah diikuti langsung dari rumah.
+            </div>
+
+            <div className="flex items-center gap-2 text-xs text-[#55606D] shrink-0">
+              <Clock className="w-4 h-4 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
+              <span>Verifikasi berkas maks. 1 hari kerja</span>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div
+              className="hidden md:block absolute top-8 left-16 right-16 border-t border-dashed border-[#E5E2DC] pointer-events-none"
+              aria-hidden="true"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 relative z-10">
+              {[
+                {
+                  num: "01",
+                  icon: FileText,
+                  title: "Daftar Online",
+                  summary: "Isi formulir & unggah KK, Akta, serta NISN (~5 menit).",
+                  note: "Terbit No. Registrasi",
+                },
+                {
+                  num: "02",
+                  icon: BookOpen,
+                  title: "Tes & Wawancara",
+                  summary: "Uji tilawah Al-Qur'an dan wawancara komitmen.",
+                  note: "Daring (VC) / Tatap Muka",
+                },
+                {
+                  num: "03",
+                  icon: Award,
+                  title: "Lulus & Masuk Asrama",
+                  summary: "Cek pengumuman online, daftar ulang, lalu ta'aruf.",
+                  note: "Resmi Santri Mukim",
+                },
+              ].map((step) => {
+                const StepIcon = step.icon;
+                return (
+                  <div
+                    key={step.num}
+                    className="rounded-xl bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-colors p-5 space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="w-10 h-10 rounded-lg bg-[#0F3D2E] text-white flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                          {step.num}
+                        </div>
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase">
+                          <StepIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Tahap {step.num}</span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h4 className="text-base sm:text-lg font-bold font-editorial text-[#0F3D2E]">
+                          {step.title}
+                        </h4>
+                        <p className="text-xs text-[#55606D] leading-relaxed">
+                          {step.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-[#E5E2DC] text-[11px] font-semibold text-[#85641F] dark:text-[#C5A059]">
+                      {step.note}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-[#E5E2DC] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <p className="text-xs sm:text-sm font-bold text-[#0F3D2E]">
+                Segera Daftarkan Putra-Putri Anda Hari Ini
               </p>
-            </div>
-
-            {/* Quick Infographic Meta Tags */}
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 text-xs text-[#FAF9F6] bg-[#0A291E] px-3 py-1.5 rounded border border-[#C5A059]/40">
-                <Clock className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
-                <span className="font-medium">~5 Menit Pengisian</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-[#FAF9F6] bg-[#0A291E] px-3 py-1.5 rounded border border-[#C5A059]/40">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
-                <span className="font-medium">100% Terverifikasi</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Infographic Visual Steps Track */}
-          <div className="relative z-10">
-            {/* Desktop Connector Line Behind the Cards */}
-            <div className="hidden md:block absolute top-10 left-12 right-12 h-0.5 border-t-2 border-dashed border-[#C5A059]/35 z-0" aria-hidden="true" />
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 relative z-10">
-              <div className="group relative rounded-xl bg-[#0A291E] border border-white/15 hover:border-[#C5A059] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between overflow-hidden">
-                <div className="space-y-4">
-                  {/* Step Milestone Node & Stage Tag */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#C5A059] text-on-gold flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-                      <FileText className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0F3D2E] border border-[#C5A059]/40 text-[#C5A059] text-[11px] font-bold tracking-wider uppercase">
-                      <span>01</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Tahap 1</span>
-                    </span>
-                  </div>
-
-                  {/* Step Title & Description */}
-                  <div className="space-y-1.5">
-                    <h4 className="text-lg font-bold font-editorial text-white">
-                      Daftar Online &amp; Kirim Berkas
-                    </h4>
-                    <p className="text-xs text-[#FAF9F6]/85 leading-relaxed">
-                      Isi formulir biodata via website atau kirim foto dokumen santri langsung melalui WhatsApp panitia.
-                    </p>
-                  </div>
-
-                  {/* Checklist Infografis */}
-                  <div className="pt-2 border-t border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Formulir ringkas 5 menit</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Unggah KK, Akta &amp; NISN</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Terbit Nomor Registrasi unik</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Step Indicator Badge */}
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#C5A059]">
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Proses: ~5 Menit</span>
-                  </span>
-                </div>
-              </div>
-              <div className="group relative rounded-xl bg-[#0A291E] border border-white/15 hover:border-[#C5A059] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between overflow-hidden">
-                <div className="space-y-4">
-                  {/* Step Milestone Node & Stage Tag */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#C5A059] text-on-gold flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-                      <BookOpen className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0F3D2E] border border-[#C5A059]/40 text-[#C5A059] text-[11px] font-bold tracking-wider uppercase">
-                      <span>02</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Tahap 2</span>
-                    </span>
-                  </div>
-
-                  {/* Step Title & Description */}
-                  <div className="space-y-1.5">
-                    <h4 className="text-lg font-bold font-editorial text-white">
-                      Tes Tilawah &amp; Wawancara
-                    </h4>
-                    <p className="text-xs text-[#FAF9F6]/85 leading-relaxed">
-                      Observasi kelancaran tilawah Al-Qur&apos;an dan wawancara kesiapan santri serta komitmen orang tua.
-                    </p>
-                  </div>
-
-                  {/* Checklist Infografis */}
-                  <div className="pt-2 border-t border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Uji baca Al-Qur&apos;an dasar &amp; tartil</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Wawancara santri &amp; wali santri</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Fleksibel: Daring (VC) atau Tatap Muka</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Step Indicator Badge */}
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#C5A059]">
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Jadwal Fleksibel</span>
-                  </span>
-                </div>
-              </div>
-              <div className="group relative rounded-xl bg-[#0A291E] border border-white/15 hover:border-[#C5A059] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between overflow-hidden">
-                <div className="space-y-4">
-                  {/* Step Milestone Node & Stage Tag */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#C5A059] text-on-gold flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
-                      <Award className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0F3D2E] border border-[#C5A059]/40 text-[#C5A059] text-[11px] font-bold tracking-wider uppercase">
-                      <span>03</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Tahap 3</span>
-                    </span>
-                  </div>
-
-                  {/* Step Title & Description */}
-                  <div className="space-y-1.5">
-                    <h4 className="text-lg font-bold font-editorial text-white">
-                      Pengumuman &amp; Masuk Asrama
-                    </h4>
-                    <p className="text-xs text-[#FAF9F6]/85 leading-relaxed">
-                      Pengumuman kelulusan berkas secara langsung, daftar ulang administrasi, dan penyambutan di kampus asrama.
-                    </p>
-                  </div>
-
-                  {/* Checklist Infografis */}
-                  <div className="pt-2 border-t border-white/10 space-y-2 text-xs">
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Pengumuman status kelulusan langsung</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Pengambilan seragam &amp; kitab panduan</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[#FAF9F6]/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
-                      <span>Khutbah Ta&apos;aruf &amp; serah terima asrama</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Step Indicator Badge */}
-                <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#C5A059]">
-                  <span className="flex items-center gap-1.5">
-                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Resmi Santri Mukim</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[#C5A059] text-[10px] font-bold">
-                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Selesai</span>
-                  </span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Infographic KPI Stats Ribbon */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3 rounded-lg bg-[#0A291E] border border-white/10 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#0F3D2E] flex items-center justify-center text-[#C5A059] shrink-0">
-                <Clock className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-xs font-bold text-white block truncate">1 Hari Kerja</span>
-                <span className="text-[10px] text-[#FAF9F6]/80 block truncate">Verifikasi Berkas Cepat</span>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-lg bg-[#0A291E] border border-white/10 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#0F3D2E] flex items-center justify-center text-[#C5A059] shrink-0">
-                <Users className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-xs font-bold text-white block truncate">Maks. 15 Santri</span>
-                <span className="text-[10px] text-[#FAF9F6]/80 block truncate">Per Halaqah Bimbingan</span>
-              </div>
-            </div>
-
-            <div className="p-3 rounded-lg bg-[#0A291E] border border-white/10 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#0F3D2E] flex items-center justify-center text-[#C5A059] shrink-0">
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <span className="text-xs font-bold text-white block truncate">Layanan Konsultasi Panitia</span>
-                <span className="text-[10px] text-[#FAF9F6]/80 block truncate">Senin - Sabtu, 07.30 - 15.30 WIB</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Quota Notice & Callout Action */}
-          <div className="p-4 sm:p-5 rounded-xl bg-[#0A291E] border border-[#C5A059]/40 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3 text-left">
-              <ShieldCheck className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-              <p className="text-xs text-[#FAF9F6] leading-relaxed">
-                <strong className="text-[#C5A059]">Pemberitahuan Kuota Terbatas:</strong> Demi menjaga kualitas bimbingan tahfidz maksimal 15 santri per halaqah, penerimaan tahun ajaran {academicYear} hanya dibuka untuk <strong>3 rombel putra</strong> dan <strong>2 rombel putri</strong>.
+              <p className="text-xs text-[#55606D] leading-relaxed">
+                Lengkapi formulir online dari rumah agar jadwal tes tilawah dapat segera diatur oleh panitia (Senin - Sabtu, 07.30 - 15.30 WIB).
               </p>
             </div>
 
@@ -517,26 +366,25 @@ export default function WaliSantriHighlights({
                 onClick={() => {
                   if (onNavigate) onNavigate("ppdb");
                 }}
-                className="flex-1 md:flex-none px-5 py-2.5 rounded bg-[#C5A059] hover:bg-[#B38E46] text-on-gold text-xs font-bold transition-all shadow-sm min-h-[44px] flex items-center justify-center gap-2"
+                className="flex-1 md:flex-none px-5 py-2.5 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs font-bold transition-all shadow-sm min-h-[44px] inline-flex items-center justify-center gap-1.5"
               >
                 <span>Daftar Sekarang</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
 
               <a
-                href="https://wa.me/6285384780910?text=Assalamu%27alaikum%20Panitia%20PPDB%20MA%20Ihya%20As-Sunnah%2C%20saya%20ingin%20konsultasi%20pendaftaran"
+                href={`https://wa.me/6285384780910?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 md:flex-none px-4 py-2.5 rounded bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs font-semibold transition-all min-h-[44px] flex items-center justify-center gap-2"
+                className="flex-1 md:flex-none px-4 py-2.5 rounded-lg bg-white hover:bg-[#F3F1EC] text-[#0F3D2E] border border-[#E5E2DC] hover:border-[#C5A059] text-xs font-semibold transition-all min-h-[44px] inline-flex items-center justify-center gap-1.5"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#C5A059]" aria-hidden="true" />
-                <span className="hidden sm:inline">Tanya Panitia</span>
-                <span className="sm:hidden">WhatsApp</span>
+                <MessageCircle className="w-3.5 h-3.5 text-[#157A3D] dark:text-[#25D366]" aria-hidden="true" />
+                <span>Tanya Panitia</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Consultation Strip */}
         <div className="p-4 sm:p-6 lg:p-8 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div className="space-y-1 max-w-xl">
             <h4 className="text-base sm:text-lg font-bold font-editorial text-[#0F3D2E]">
@@ -552,15 +400,14 @@ export default function WaliSantriHighlights({
               href={`https://wa.me/6285384780910?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#157A3D] hover:bg-[#106130] text-white text-xs sm:text-sm font-bold transition-all shadow-md min-h-[44px]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F3D2E] hover:bg-[#0A291E] text-white text-xs sm:text-sm font-bold transition-all shadow-sm min-h-[44px]"
             >
-              <MessageCircle className="w-4 h-4 text-white" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4 text-[#C5A059]" aria-hidden="true" />
               <span>Hubungi Panitia PPDB via WhatsApp</span>
             </a>
           </div>
         </div>
 
-        {/* Informasi Mitra & Jejaring Kerjasama Pendidikan */}
         <MitraKerjasama partners={partners} />
 
       </div>

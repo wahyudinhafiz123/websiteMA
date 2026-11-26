@@ -104,15 +104,12 @@ export default function Header({
 
   return (
     <header className="w-full sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E2DC] transition-all">
-      {/* Top Utility Bar (Tampil di Desktop & Tablet) */}
       <div className="hidden md:block bg-[#0F3D2E] text-[#FAF9F6] text-xs py-2 px-4 border-b border-[#C5A059]/30">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider bg-[#C5A059] text-[#0A291E] uppercase">
-              Info Terkini
-            </span>
-            <span className="truncate max-w-xl text-[#F3F1EC] font-medium">
-              {tickerText}
+          <div className="flex items-center gap-2 text-[#F3F1EC] font-medium">
+            <Award className="w-3.5 h-3.5 text-[#C5A059] shrink-0" aria-hidden="true" />
+            <span className="truncate max-w-xl">
+              Madrasah Aliyah Berbasis Pesantren &bull; Akreditasi B (Kemenag RI)
             </span>
           </div>
 
