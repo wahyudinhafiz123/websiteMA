@@ -50,6 +50,7 @@ import {
   Navigation,
   Database,
   RefreshCw,
+  BookOpen,
 } from "lucide-react";
 import {
   AdminUser,
@@ -65,11 +66,13 @@ import {
   AlumniRecord,
   DailyScheduleItem,
   ExtracurricularItem,
+  EducationPillar,
   GalleryItem,
   Agenda,
   FeedbackMessage,
 } from "@/lib/db";
 import FacilityManager from "@/components/admin/FacilityManager";
+import PillarManager from "@/components/admin/PillarManager";
 import PartnerManager from "@/components/admin/PartnerManager";
 import StaffManager from "@/components/admin/StaffManager";
 import StudentStatsManager from "@/components/admin/StudentStatsManager";
@@ -95,6 +98,7 @@ type AdminTab =
   | "feedback"
   | "posts"
   | "facilities"
+  | "pillars"
   | "partners"
   | "staff"
   | "students"
@@ -130,6 +134,7 @@ export default function AdminPage() {
   const [alumniList, setAlumniList] = useState<AlumniRecord[]>([]);
   const [schedulesList, setSchedulesList] = useState<DailyScheduleItem[]>([]);
   const [extracurricularsList, setExtracurricularsList] = useState<ExtracurricularItem[]>([]);
+  const [pillarsList, setPillarsList] = useState<EducationPillar[]>([]);
   const [galleryList, setGalleryList] = useState<GalleryItem[]>([]);
   const [agendasList, setAgendasList] = useState<Agenda[]>([]);
   const [feedbackList, setFeedbackList] = useState<FeedbackMessage[]>([]);
@@ -151,6 +156,7 @@ export default function AdminPage() {
     feedback: "Pesan & Saran",
     posts: "Warta & Berita",
     facilities: "Fasilitas Kampus",
+    pillars: "Pilar Pendidikan",
     partners: "Mitra Kerjasama",
     staff: "Guru & GTK",
     students: "Data Siswa",
@@ -231,6 +237,7 @@ export default function AdminPage() {
         setAlumniList(json.data.alumniRecords || []);
         setSchedulesList(json.data.dailySchedules || []);
         setExtracurricularsList(json.data.extracurriculars || []);
+        setPillarsList(json.data.educationPillars || []);
         setGalleryList(json.data.gallery || []);
         setAgendasList(json.data.agendas || []);
         setPpdbList(json.data.ppdbApplications || []);
@@ -750,6 +757,23 @@ export default function AdminPage() {
             <div className="text-[10px] font-bold text-[#C5A059] uppercase tracking-widest px-3 pt-3 pb-1">
               Kelola Konten Menu
             </div>
+
+            <button
+              onClick={() => switchTab("pillars")}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded transition-all min-h-[44px] ${
+                activeTab === "pillars"
+                  ? "bg-[#0F3D2E] text-white font-bold ring-1 ring-[#C5A059]/60"
+                  : "text-[#E5E2DC] hover:bg-[#0F3D2E]/65 hover:text-white"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-4 h-4 text-[#C5A059]" />
+                <span>Pilar Pendidikan</span>
+              </div>
+              <span className="px-1.5 py-0.2 rounded text-[10px] bg-white/10 text-[#C5A059] font-bold">
+                {pillarsList.length}
+              </span>
+            </button>
 
             <button
               onClick={() => switchTab("facilities")}
@@ -3049,6 +3073,18 @@ export default function AdminPage() {
             <ExtracurricularManager
               currentUser={currentUser}
               items={extracurricularsList}
+              onReload={fetchAllData}
+              onNotify={(msg) => {
+                setActionSuccess(msg);
+                setTimeout(() => setActionSuccess(null), 4000);
+              }}
+            />
+          )}
+
+          {activeTab === "pillars" && (
+            <PillarManager
+              currentUser={currentUser}
+              pillars={pillarsList}
               onReload={fetchAllData}
               onNotify={(msg) => {
                 setActionSuccess(msg);

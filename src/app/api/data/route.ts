@@ -19,6 +19,7 @@ export async function GET() {
         partners: db.partners,
         alumniRecords: db.alumniRecords,
         extracurriculars: db.extracurriculars,
+        educationPillars: db.educationPillars || [],
         studentStats: db.studentStats,
         ppdbSummary: {
           academicYear: db.settings.ppdb.academicYear,

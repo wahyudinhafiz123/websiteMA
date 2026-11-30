@@ -457,6 +457,7 @@ export async function loadFromPostgres(): Promise<DatabaseSchema | null> {
         ppdbApplications,
         facilities,
         extracurriculars,
+        educationPillars: [],
         alumniRecords,
         dailySchedules,
         gallery,

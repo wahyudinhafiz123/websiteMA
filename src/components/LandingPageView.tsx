@@ -353,7 +353,7 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
                   totalAlumni={liveDb.alumniRecords.length}
                 />
               )}
-              {activeSection === "akademik" && <PilarPendidikan />}
+              {activeSection === "akademik" && <PilarPendidikan pillars={liveDb.educationPillars} />}
               {activeSection === "prestasi" && (
                 <PrestasiAlumni alumni={liveDb.alumniRecords} />
               )}
@@ -437,7 +437,7 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
               />
             </ScrollReveal>
             <ScrollReveal animation="fade-up">
-              <PilarPendidikan />
+              <PilarPendidikan pillars={liveDb.educationPillars} />
             </ScrollReveal>
             <ScrollReveal animation="fade-up">
               <PrestasiAlumni alumni={liveDb.alumniRecords} />

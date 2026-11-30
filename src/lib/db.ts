@@ -359,6 +359,17 @@ export interface AdminUser {
   title: string;
 }
 
+export interface EducationPillar {
+  id: string;
+  num: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  points: string[];
+  imageUrl: string;
+  iconName?: "book" | "languages" | "scroll" | "atom" | "award" | "graduation";
+}
+
 export interface DatabaseSchema {
   settings: SiteSettings;
   posts: Post[];
@@ -370,6 +381,7 @@ export interface DatabaseSchema {
   facilities: FacilityItem[];
   partners: PartnerItem[];
   extracurriculars: ExtracurricularItem[];
+  educationPillars: EducationPillar[];
   studentStats: StudentStats;
   ppdbApplications: PPDBApplication[];
   feedbackMessages: FeedbackMessage[];
@@ -1412,6 +1424,72 @@ const defaultData: DatabaseSchema = {
       details: "Mempublikasikan artikel kelulusan beasiswa Universitas Islam Madinah.",
     },
   ],
+  educationPillars: [
+    {
+      id: "tahfidz",
+      num: "01",
+      title: "Tahfidz Al-Qur'an 30 Juz dan Qira'at",
+      subtitle: "Sanad Riwayat Mutqin & Tasmi' Akbar",
+      description:
+        "Program takhassus dan reguler dengan bimbingan musyrif bersanad. Santri dibimbing menghafal, menjaga mutaba'ah harian, serta diuji dalam tasmi' akbar sekali duduk setiap semester.",
+      points: [
+        "Metode Talaqqi bersanad riwayat Hafs 'an Ashim",
+        "Target lulusan minimal 5 juz (reguler) hingga 30 juz (takhassus)",
+        "Ujian Tasmi' terbuka di hadapan wali santri dan asatidz",
+        "Pemberian sanad qira'at bagi santri yang mutqin dan teruji",
+      ],
+      imageUrl: "/images/hero-santri-halaqah.jpg",
+      iconName: "book",
+    },
+    {
+      id: "bahasa",
+      num: "02",
+      title: "Bahasa Arab dan Inggris Aktif",
+      subtitle: "Komunikasi Sehari-hari di Lingkungan Asrama",
+      description:
+        "Penerapan bilingual system di asrama dan madrasah. Santri dilatih percakapan bahasa Arab fush-ha dan bahasa Inggris praktis untuk menunjang studi literatur internasional dan dakwah global.",
+      points: [
+        "Pekan disiplin bahasa resmi asrama (Yaumul Lughah)",
+        "Kajian qawa'id nahwu dan sharaf secara aplikatif",
+        "Latihan pidato (muhadharah) tiga bahasa: Arab, Inggris, Indonesia",
+        "Persiapan tes kemampuan bahasa TOAFL dan TOEFL",
+      ],
+      imageUrl: "/images/prestasi-madinah.jpg",
+      iconName: "languages",
+    },
+    {
+      id: "turats",
+      num: "03",
+      title: "Kajian Kitab Turats dan Penempaan Adab",
+      subtitle: "Aqidah Salaf, Fiqh, dan Tazkiyatun Nafs",
+      description:
+        "Santri mendalami warisan keilmuan ulama klasik melalui kajian kitab mu'tabarah. Pembelajaran menekankan adab penuntut ilmu, keikhlasan niat, dan akhlak mulia dalam muamalah sosial.",
+      points: [
+        "Kajian Kitab Tauhid, Aqidah Wasithiyyah, dan Ushul Tsalatsah",
+        "Pendalaman Fiqh Ibadah dan Muamalah berlandaskan dalil shahih",
+        "Kitab Adab Ta'lim wa Muta'allim dan Riyadhus Shalihin",
+        "Halaqah tarbiyah ruhiyyah dan sholat berjama'ah tepat waktu",
+      ],
+      imageUrl: "/images/kajian-adab.jpg",
+      iconName: "scroll",
+    },
+    {
+      id: "sains",
+      num: "04",
+      title: "Olimpiade Sains dan Persiapan PTN / Luar Negeri",
+      subtitle: "Integrasi Kurikulum Kemenag & Riset Terpadu",
+      description:
+        "Pembinaan bakat akademik modern santri pada bidang Matematika, Fisika, Biologi, Kimia, Ekonomi, dan Geografi. Dilengkapi laboratorium representatif untuk riset sains madrasah.",
+      points: [
+        "Klub Sains dan Pembinaan Khusus Kompetisi Sains Madrasah (KSM)",
+        "Laboratorium Terpadu Komputer (CBT) dan IPA",
+        "Bimbingan intensif persiapan SNBT, UTBK, dan tes perguruan tinggi kedinasan",
+        "Program khusus persiapan muqabalah beasiswa Universitas Islam Madinah dan Mesir",
+      ],
+      imageUrl: "/images/gallery/lab-sains.jpg",
+      iconName: "atom",
+    },
+  ],
 };
 
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
@@ -1480,6 +1558,10 @@ export function getDatabase(): DatabaseSchema {
     }
     if (!Array.isArray(parsed.feedbackMessages)) {
       parsed.feedbackMessages = defaultData.feedbackMessages;
+      needsSave = true;
+    }
+    if (!Array.isArray(parsed.educationPillars)) {
+      parsed.educationPillars = defaultData.educationPillars;
       needsSave = true;
     }
     if (!parsed.settings.facilityMetrics) {

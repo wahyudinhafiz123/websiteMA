@@ -51,7 +51,7 @@ export default function ProfilPage() {
         />
 
         <section id="akademik">
-          <PilarPendidikan />
+          <PilarPendidikan pillars={db.educationPillars} />
         </section>
 
         <section className="bg-white py-3 sm:py-6 border-b border-[#E5E2DC]">
