@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar, Clock, Home, Images, User } from "lucide-react";
 import { getDatabase } from "@/lib/db";
-import { normalizePostImages } from "@/lib/post-media";
+import { normalizePostImages, buildShareTeaser } from "@/lib/post-media";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -42,7 +42,7 @@ export async function generateMetadata({
   }
 
   const photos = normalizePostImages(post.thumbnailUrl, post.images);
-  const description = post.excerpt?.trim() || post.content.slice(0, 155);
+  const description = buildShareTeaser(post.excerpt, post.content, 165);
   const articlePath = `/berita/${post.slug}`;
 
   return {
@@ -162,6 +162,7 @@ export default async function BeritaDetailPage({ params }: BeritaDetailPageProps
                   title={post.title}
                   urlPath={articlePath}
                   excerpt={post.excerpt}
+                  content={post.content}
                   compact
                 />
               </div>
@@ -187,6 +188,7 @@ export default async function BeritaDetailPage({ params }: BeritaDetailPageProps
                 title={post.title}
                 urlPath={articlePath}
                 excerpt={post.excerpt}
+                content={post.content}
               />
             </div>
           </article>

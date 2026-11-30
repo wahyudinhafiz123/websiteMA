@@ -24,7 +24,7 @@ import {
   Images,
 } from "lucide-react";
 import { Post, AdminUser } from "@/lib/db";
-import { normalizePostImages } from "@/lib/post-media";
+import { normalizePostImages, buildShareMessage } from "@/lib/post-media";
 import ImageUploader from "@/components/admin/ImageUploader";
 import MultiImageUploader from "@/components/admin/MultiImageUploader";
 
@@ -56,12 +56,13 @@ export default function PostManager({
 
   const handleCopyShareLink = async (post: Post) => {
     const shareUrl = `${window.location.origin}/berita/${post.slug}`;
+    const shareText = buildShareMessage(post.title, shareUrl, post.excerpt, post.content);
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(shareText);
       setCopiedId(post.id);
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
-      window.prompt("Salin tautan berita:", shareUrl);
+      window.prompt("Salin info dan tautan berita:", shareText);
     }
   };
 

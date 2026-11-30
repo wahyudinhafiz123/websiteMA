@@ -16,7 +16,7 @@ import {
   Check,
 } from "lucide-react";
 import { Post, Agenda } from "@/lib/db";
-import { normalizePostImages } from "@/lib/post-media";
+import { normalizePostImages, buildShareMessage, buildShareTeaser } from "@/lib/post-media";
 
 interface WartaAgendaProps {
   posts: Post[];
@@ -31,11 +31,13 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
 
   const handleQuickShare = async (post: Post) => {
     const shareUrl = `${window.location.origin}/berita/${post.slug}`;
+    const teaser = buildShareTeaser(post.excerpt, post.content, 180);
+    const fullText = buildShareMessage(post.title, shareUrl, post.excerpt, post.content);
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
         await navigator.share({
           title: post.title,
-          text: post.excerpt || post.title,
+          text: teaser ? `${teaser}\n\nBaca selengkapnya:` : post.title,
           url: shareUrl,
         });
         return;
@@ -44,11 +46,11 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
       }
     }
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(fullText);
       setCopiedPostId(post.id);
       setTimeout(() => setCopiedPostId(null), 2000);
     } catch {
-      window.prompt("Salin tautan berita:", shareUrl);
+      window.prompt("Salin teks dan tautan berita:", fullText);
     }
   };
 

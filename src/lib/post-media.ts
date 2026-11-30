@@ -30,3 +30,44 @@ export function getYoutubeEmbedUrl(url?: string): string {
   }
   return url;
 }
+
+export function buildShareTeaser(
+  excerpt?: string,
+  content?: string,
+  maxLength = 160
+): string {
+  const cleanExcerpt = (excerpt || "").replace(/\s+/g, " ").trim();
+  const cleanContent = (content || "").replace(/\s+/g, " ").trim();
+
+  const source =
+    cleanContent && (!cleanExcerpt || cleanExcerpt.length < 95)
+      ? cleanContent
+      : cleanExcerpt || cleanContent;
+
+  if (!source) return "";
+  if (source.length <= maxLength) {
+    return cleanContent.length > source.length
+      ? `${source.replace(/[.]+$/, "")}...`
+      : source;
+  }
+
+  const sliced = source.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const cut = lastSpace > Math.floor(maxLength * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${cut.replace(/[,:;.\-\s]+$/, "")}...`;
+}
+
+export function buildShareMessage(
+  title: string,
+  url: string,
+  excerpt?: string,
+  content?: string
+): string {
+  const teaser = buildShareTeaser(excerpt, content, 210);
+  const parts = [`*${title}*`];
+  if (teaser) {
+    parts.push("", teaser);
+  }
+  parts.push("", "Baca selengkapnya:", url);
+  return parts.join("\n");
+}
