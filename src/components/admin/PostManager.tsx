@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   FileText,
   Plus,
@@ -18,11 +19,14 @@ import {
   Loader2,
   ExternalLink,
   AlertCircle,
-  HelpCircle,
-  Filter,
+  Copy,
+  Check,
+  Images,
 } from "lucide-react";
 import { Post, AdminUser } from "@/lib/db";
+import { normalizePostImages } from "@/lib/post-media";
 import ImageUploader from "@/components/admin/ImageUploader";
+import MultiImageUploader from "@/components/admin/MultiImageUploader";
 
 interface PostManagerProps {
   posts: Post[];
@@ -48,6 +52,18 @@ export default function PostManager({
   const [isSaving, setIsSaving] = useState(false);
   const [deleteLoadingId, setDeleteLoadingId] = useState<string | null>(null);
   const [statusTogglingId, setStatusTogglingId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopyShareLink = async (post: Post) => {
+    const shareUrl = `${window.location.origin}/berita/${post.slug}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedId(post.id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      window.prompt("Salin tautan berita:", shareUrl);
+    }
+  };
 
   const categories = [
     "Semua",
@@ -97,8 +113,16 @@ export default function PostManager({
       status: "published",
       isFeatured: false,
       author: currentUser.name || "Humas & Publikasi MA",
-      thumbnailUrl: "/images/hero-santri.jpg",
+      thumbnailUrl: "",
+      images: [],
       videoUrl: "",
+    });
+  };
+
+  const handleOpenEdit = (post: Post) => {
+    setEditingPost({
+      ...post,
+      images: normalizePostImages(post.thumbnailUrl, post.images),
     });
   };
   const handleSavePost = async (e: React.FormEvent) => {
@@ -110,16 +134,28 @@ export default function PostManager({
       return;
     }
 
+    const normalizedPhotos = normalizePostImages(editingPost.thumbnailUrl, editingPost.images);
+    if (editingPost.mediaType !== "video" && normalizedPhotos.length === 0) {
+      alert("Mohon unggah atau tambahkan minimal 1 foto untuk warta ini.");
+      return;
+    }
+
     setIsSaving(true);
     try {
+      const payload = {
+        ...editingPost,
+        images: normalizedPhotos,
+        thumbnailUrl:
+          editingPost.mediaType === "video"
+            ? editingPost.thumbnailUrl || normalizedPhotos[0] || "/images/hero-santri.jpg"
+            : normalizedPhotos[0] || "/images/hero-santri.jpg",
+        userName: currentUser.name,
+        userRole: currentUser.role,
+      };
       const res = await fetch("/api/admin/posts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...editingPost,
-          userName: currentUser.name,
-          userRole: currentUser.role,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
 
@@ -379,6 +415,7 @@ export default function PostManager({
                   const isFeatured = post.isFeatured;
                   const isVideo = post.mediaType === "video";
                   const isPublished = post.status === "published";
+                  const photoCount = normalizePostImages(post.thumbnailUrl, post.images).length;
 
                   return (
                     <tr key={post.id} className="hover:bg-[#FAF9F6]/80 transition-colors">
@@ -401,6 +438,11 @@ export default function PostManager({
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                               <Film className="w-4 h-4 text-[#C5A059]" />
                             </div>
+                          )}
+                          {photoCount > 1 && (
+                            <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/75 text-white text-[9px] font-bold">
+                              +{photoCount - 1}
+                            </span>
                           )}
                         </div>
                       </td>
@@ -467,6 +509,32 @@ export default function PostManager({
                       </td>
 
                       <td className="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                        {isPublished && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyShareLink(post)}
+                              className="p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#55606D] hover:text-[#0F3D2E] hover:bg-white transition-colors"
+                              title="Salin Tautan Halaman Berita"
+                            >
+                              {copiedId === post.id ? (
+                                <Check className="w-4 h-4 text-emerald-600" />
+                              ) : (
+                                <Copy className="w-4 h-4" />
+                              )}
+                            </button>
+                            <Link
+                              href={`/berita/${post.slug}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#55606D] hover:text-[#0F3D2E] hover:bg-white transition-colors align-middle"
+                              title="Buka Halaman Berita Publik"
+                            >
+                              <ExternalLink className="w-4 h-4" />
+                            </Link>
+                          </>
+                        )}
+
                         <button
                           type="button"
                           onClick={() => setPreviewPost(post)}
@@ -478,7 +546,7 @@ export default function PostManager({
 
                         <button
                           type="button"
-                          onClick={() => setEditingPost(post)}
+                          onClick={() => handleOpenEdit(post)}
                           className="p-2 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] text-[#0F3D2E] hover:bg-[#0F3D2E] hover:text-white transition-colors"
                           title="Edit Artikel Warta"
                         >
@@ -650,7 +718,7 @@ export default function PostManager({
                 </div>
 
                 {editingPost.mediaType === "video" ? (
-                  <div className="space-y-3 pt-2">
+                  <div className="space-y-4 pt-2">
                     <div>
                       <label className="block font-bold text-[#1E242B] mb-1">
                         URL / Tautan Video YouTube *
@@ -673,17 +741,33 @@ export default function PostManager({
                       maxSizeMb={3}
                       aspectClass="aspect-video max-w-sm"
                     />
+
+                    <MultiImageUploader
+                      values={editingPost.images || []}
+                      onChange={(urls) => setEditingPost({ ...editingPost, images: urls })}
+                      label="Foto Dokumentasi Tambahan (Opsional)"
+                      recommendedAspect="16:9 Landscape"
+                      recommendedResolution="1200 x 675 piksel"
+                      maxSizeMb={3}
+                      description="Tambahkan satu atau beberapa foto kegiatan bila diperlukan sebagai dokumentasi pendamping video."
+                    />
                   </div>
                 ) : (
                   <div className="pt-2">
-                    <ImageUploader
-                      value={editingPost.thumbnailUrl || ""}
-                      onChange={(url) => setEditingPost({ ...editingPost, thumbnailUrl: url })}
-                      label="Foto Utama Warta / Berita"
+                    <MultiImageUploader
+                      values={editingPost.images || []}
+                      onChange={(urls) =>
+                        setEditingPost({
+                          ...editingPost,
+                          images: urls,
+                          thumbnailUrl: urls[0] || "",
+                        })
+                      }
+                      label="Galeri Foto Warta / Berita *"
                       recommendedAspect="16:9 Landscape"
                       recommendedResolution="1200 x 675 piksel (Maksimal 3 MB)"
                       maxSizeMb={3}
-                      aspectClass="aspect-video max-w-sm"
+                      description="Unggah beberapa foto sekaligus atau tambahkan tautan URL. Foto urutan ke-1 menjadi foto utama & pratinjau link share."
                     />
                   </div>
                 )}
@@ -765,17 +849,38 @@ export default function PostManager({
               </button>
             </div>
 
-            {previewPost.thumbnailUrl && (
-              <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#0A291E]">
-                <Image
-                  src={previewPost.thumbnailUrl}
-                  alt={previewPost.title}
-                  fill
-                  sizes="600px"
-                  className="object-cover"
-                />
-              </div>
-            )}
+            {(() => {
+              const previewPhotos = normalizePostImages(previewPost.thumbnailUrl, previewPost.images);
+              if (previewPhotos.length === 0) return null;
+              return (
+                <div className="space-y-2">
+                  <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#F3F1EC]">
+                    <Image
+                      src={previewPhotos[0]}
+                      alt={previewPost.title}
+                      fill
+                      sizes="600px"
+                      className="object-cover"
+                    />
+                    {previewPhotos.length > 1 && (
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-black/70 text-white text-xs font-semibold">
+                        <Images className="w-3.5 h-3.5 text-[#C5A059]" />
+                        <span>{previewPhotos.length} Foto</span>
+                      </span>
+                    )}
+                  </div>
+                  {previewPhotos.length > 1 && (
+                    <div className="grid grid-cols-4 gap-2">
+                      {previewPhotos.slice(1).map((url, idx) => (
+                        <div key={`${url}-${idx}`} className="relative aspect-video rounded-lg overflow-hidden bg-[#F3F1EC] border border-[#E5E2DC]">
+                          <Image src={url} alt={`${previewPost.title} ${idx + 2}`} fill sizes="150px" className="object-cover" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             <div className="space-y-2">
               <h3 className="text-xl sm:text-2xl font-bold font-sans text-[#0F3D2E] leading-snug">
@@ -792,7 +897,37 @@ export default function PostManager({
               {previewPost.content}
             </div>
 
-            <div className="pt-4 flex justify-end">
+            <div className="pt-4 flex flex-wrap items-center justify-end gap-2">
+              {previewPost.status === "published" && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyShareLink(previewPost)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] text-[#0F3D2E] text-xs font-bold min-h-[44px]"
+                  >
+                    {copiedId === previewPost.id ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-600" />
+                        <span>Tautan Disalin</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Salin Link Share</span>
+                      </>
+                    )}
+                  </button>
+                  <Link
+                    href={`/berita/${previewPost.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#0F3D2E] text-[#0F3D2E] text-xs font-bold min-h-[44px]"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Buka Halaman Berita</span>
+                  </Link>
+                </>
+              )}
               <button
                 type="button"
                 onClick={() => setPreviewPost(null)}

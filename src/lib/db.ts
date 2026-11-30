@@ -181,6 +181,7 @@ export interface Post {
   content: string;
   mediaType?: "image" | "video";
   thumbnailUrl: string;
+  images?: string[];
   videoUrl?: string;
   author: string;
   status: "published" | "draft";
@@ -188,6 +189,28 @@ export interface Post {
   publishedAt: string;
   readTime: string;
   views: number;
+}
+
+export function slugifyPostTitle(title: string): string {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
+  return base || "warta-madrasah";
+}
+
+export function ensureUniquePostSlug(posts: Post[], title: string, excludeId?: string): string {
+  const base = slugifyPostTitle(title);
+  const used = new Set(
+    posts.filter((p) => p.id !== excludeId).map((p) => p.slug)
+  );
+  if (!used.has(base)) return base;
+
+  let counter = 2;
+  while (used.has(`${base}-${counter}`)) {
+    counter += 1;
+  }
+  return `${base}-${counter}`;
 }
 
 export interface Staff {

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDatabase, saveDatabase, Post } from "@/lib/db";
+import { getDatabase, saveDatabase, Post, ensureUniquePostSlug } from "@/lib/db";
+import { normalizePostImages } from "@/lib/post-media";
 import { revalidateAllRoutes } from "@/lib/revalidate";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,22 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { id, title, category, excerpt, content, mediaType, thumbnailUrl, videoUrl, author, status, isFeatured, userName, userRole } = body;
+    const {
+      id,
+      title,
+      category,
+      excerpt,
+      content,
+      mediaType,
+      thumbnailUrl,
+      images,
+      videoUrl,
+      author,
+      status,
+      isFeatured,
+      userName,
+      userRole,
+    } = body;
 
     if (!title || !category || !content) {
       return NextResponse.json(
@@ -26,31 +42,48 @@ export async function POST(req: NextRequest) {
     }
 
     const db = getDatabase();
-    const slug = title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)+/g, "");
+    const rawImages = Array.isArray(images)
+      ? images.filter((item: unknown): item is string => typeof item === "string" && item.trim().length > 0).map((s: string) => s.trim())
+      : [];
 
     if (id) {
-      // Edit existing post
       const idx = db.posts.findIndex((p) => p.id === id);
       if (idx === -1) {
         return NextResponse.json({ success: false, message: "Warta tidak ditemukan." }, { status: 404 });
       }
 
+      const existing = db.posts[idx];
+      const nextImages =
+        rawImages.length > 0
+          ? Array.from(new Set(rawImages))
+          : normalizePostImages(
+              thumbnailUrl || existing.thumbnailUrl,
+              existing.images
+            );
+      const resolvedThumbnail =
+        mediaType === "video"
+          ? (thumbnailUrl || existing.thumbnailUrl || nextImages[0] || "/images/hero-santri.jpg")
+          : (nextImages[0] || thumbnailUrl || existing.thumbnailUrl || "/images/hero-santri.jpg");
+
+      const slug =
+        title === existing.title && existing.slug
+          ? existing.slug
+          : ensureUniquePostSlug(db.posts, title, id);
+
       db.posts[idx] = {
-        ...db.posts[idx],
+        ...existing,
         title,
         slug,
         category,
         excerpt: excerpt || title,
         content,
-        mediaType: mediaType || db.posts[idx].mediaType || "image",
-        thumbnailUrl: thumbnailUrl || db.posts[idx].thumbnailUrl,
-        videoUrl: videoUrl !== undefined ? videoUrl : db.posts[idx].videoUrl,
-        author: author || userName || db.posts[idx].author,
-        status: status || db.posts[idx].status,
-        isFeatured: isFeatured !== undefined ? isFeatured : db.posts[idx].isFeatured,
+        mediaType: mediaType || existing.mediaType || "image",
+        thumbnailUrl: resolvedThumbnail,
+        images: nextImages,
+        videoUrl: videoUrl !== undefined ? videoUrl : existing.videoUrl,
+        author: author || userName || existing.author,
+        status: status || existing.status,
+        isFeatured: isFeatured !== undefined ? isFeatured : existing.isFeatured,
       };
 
       db.activityLogs.unshift({
@@ -73,7 +106,12 @@ export async function POST(req: NextRequest) {
       revalidateAllRoutes();
       return NextResponse.json({ success: true, message: "Warta berhasil diperbarui.", post: db.posts[idx] });
     } else {
-      // Create new post
+      const slug = ensureUniquePostSlug(db.posts, title);
+      const uniqueImages = Array.from(new Set(rawImages));
+      const resolvedThumbnail =
+        (thumbnailUrl && thumbnailUrl.trim()) || uniqueImages[0] || "/images/hero-santri.jpg";
+      const resolvedImages = uniqueImages.length > 0 ? uniqueImages : [resolvedThumbnail];
+
       const newPost: Post = {
         id: `post-${Date.now()}`,
         title,
@@ -82,7 +120,8 @@ export async function POST(req: NextRequest) {
         excerpt: excerpt || title.substring(0, 100),
         content,
         mediaType: mediaType || (videoUrl ? "video" : "image"),
-        thumbnailUrl: thumbnailUrl || "/images/hero-santri.jpg",
+        thumbnailUrl: mediaType === "video" ? resolvedThumbnail : resolvedImages[0],
+        images: resolvedImages,
         videoUrl: videoUrl || "",
         author: author || userName || "Humas MA Ihya' As-Sunnah",
         status: status || "published",

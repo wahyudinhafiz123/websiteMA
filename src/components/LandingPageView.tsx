@@ -344,7 +344,15 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
 
             {/* Render Bagian Sesuai Pilihan */}
             <ScrollReveal animation="fade-up">
-              {activeSection === "profil" && <StatsAndMudir settings={liveDb.settings} />}
+              {activeSection === "profil" && (
+                <StatsAndMudir
+                  settings={liveDb.settings}
+                  totalStudents={liveDb.studentStats.totalStudents}
+                  totalClasses={liveDb.studentStats.totalClasses}
+                  totalStaff={liveDb.staff.length}
+                  totalAlumni={liveDb.alumniRecords.length}
+                />
+              )}
               {activeSection === "akademik" && <PilarPendidikan />}
               {activeSection === "prestasi" && (
                 <PrestasiAlumni alumni={liveDb.alumniRecords} />
@@ -420,7 +428,13 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
             </div>
 
             <ScrollReveal animation="fade-up">
-              <StatsAndMudir settings={liveDb.settings} />
+              <StatsAndMudir
+                settings={liveDb.settings}
+                totalStudents={liveDb.studentStats.totalStudents}
+                totalClasses={liveDb.studentStats.totalClasses}
+                totalStaff={liveDb.staff.length}
+                totalAlumni={liveDb.alumniRecords.length}
+              />
             </ScrollReveal>
             <ScrollReveal animation="fade-up">
               <PilarPendidikan />

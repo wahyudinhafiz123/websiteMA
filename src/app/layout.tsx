@@ -29,6 +29,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ma.wahyudinhafiz.my.id"),
   title: "MA Ihya' As-Sunnah Singkut | Madrasah Aliyah Berbasis Pesantren",
   description:
     "Portal Resmi Madrasah Aliyah (MA) Ihya' As-Sunnah Singkut, Sarolangun, Jambi. Memadukan kurikulum Kemenag dengan kepesantrenan, tahfidz Al-Qur'an 30 juz, bahasa Arab aktif, dan sains modern.",

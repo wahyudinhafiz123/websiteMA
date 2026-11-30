@@ -26,4 +26,9 @@ export function revalidateAllRoutes() {
       console.warn(`[revalidatePath] Warning for route ${route}:`, err?.message || err);
     }
   }
+  try {
+    revalidatePath("/berita/[slug]", "page");
+  } catch (err: any) {
+    console.warn("[revalidatePath] Warning for /berita/[slug]:", err?.message || err);
+  }
 }

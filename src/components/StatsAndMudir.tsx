@@ -2,17 +2,20 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Quote, Award, Users, BookOpen, GraduationCap } from "lucide-react";
+import { Quote } from "lucide-react";
 import { SiteSettings } from "@/lib/db";
 
 interface StatsAndMudirProps {
   settings: SiteSettings;
+  totalStudents?: number;
+  totalClasses?: number;
+  totalStaff?: number;
+  totalAlumni?: number;
 }
 
 function CounterNumber({ value }: { value: string }) {
   const [displayValue, setDisplayValue] = useState(0);
 
-  // Extract number and suffix from string like "480+", "38", "30 Juz", "94%"
   const match = value.match(/^(\d+)(.*)$/);
   const target = match ? parseInt(match[1], 10) : 0;
   const suffix = match ? match[2] : "";
@@ -20,12 +23,11 @@ function CounterNumber({ value }: { value: string }) {
   useEffect(() => {
     if (!target) return;
     let startTimestamp: number | null = null;
-    const duration = 1200; // 1.2s smooth animation
+    const duration = 1200;
 
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      // Easing out cubic: 1 - pow(1 - progress, 3)
       const easeOut = 1 - Math.pow(1 - progress, 3);
       setDisplayValue(Math.floor(easeOut * target));
 
@@ -48,111 +50,101 @@ function CounterNumber({ value }: { value: string }) {
   );
 }
 
-export default function StatsAndMudir({ settings }: StatsAndMudirProps) {
+export default function StatsAndMudir({
+  settings,
+  totalStudents,
+  totalClasses,
+  totalStaff,
+  totalAlumni,
+}: StatsAndMudirProps) {
   const statsList = [
     {
-      icon: Users,
-      value: settings.stats.santriCount,
-      label: settings.stats.santriLabel,
-      sub: "Berasal dari berbagai daerah di Sumatera",
+      value: totalStudents !== undefined ? String(totalStudents) : settings.stats.santriCount,
+      label: totalStudents !== undefined ? "Santri Aktif" : settings.stats.santriLabel,
+      sub:
+        totalClasses !== undefined
+          ? `Tersebar di ${totalClasses} rombel kelas X–XII`
+          : "Asrama putra & putri terpisah",
     },
     {
-      icon: Award,
-      value: settings.stats.teacherCount,
-      label: settings.stats.teacherLabel,
-      sub: "Lulusan Timur Tengah dan PTN ternama",
+      value: totalStaff !== undefined ? String(totalStaff) : settings.stats.teacherCount,
+      label: totalStaff !== undefined ? "Tenaga Pendidik & GTK" : settings.stats.teacherLabel,
+      sub: "Pengajar pesantren & guru mata pelajaran",
     },
     {
-      icon: BookOpen,
       value: settings.stats.tahfidzTarget,
       label: settings.stats.tahfidzLabel,
-      sub: "Dengan sanad riwayat mutqin",
+      sub: "Pembinaan tahfidz bersanad",
     },
     {
-      icon: GraduationCap,
-      value: settings.stats.gradRate,
-      label: settings.stats.gradLabel,
-      sub: "Melanjutkan studi tinggi berbeasiswa",
+      value: totalAlumni !== undefined ? String(totalAlumni) : settings.stats.gradRate,
+      label: totalAlumni !== undefined ? "Profil Alumni & Beasiswa" : settings.stats.gradLabel,
+      sub: "Melanjutkan ke PTN & Timur Tengah",
     },
   ];
 
   return (
     <section id="profil" className="py-6 sm:py-10 lg:py-16 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
-        
-        {/* Bilah Statistik Institusi dengan Animasi Counter (Rapi di Mobile 2x2, Tablet & Desktop 4 Kolom) */}
-        <div className="bg-[#0F3D2E] text-white rounded-xl p-3 sm:p-5 lg:p-6 border border-[#C5A059]/40 shadow-xs">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 lg:gap-8 divide-x-0 md:divide-x divide-[#C5A059]/20">
-            {statsList.map((st, i) => {
-              const IconComp = st.icon;
-              return (
-                <div
-                  key={i}
-                  className={`flex items-center sm:items-start gap-2.5 sm:gap-3 p-1 sm:p-2 ${
-                    i > 0 ? "md:pl-4 lg:pl-6" : ""
-                  }`}
-                >
-                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded bg-[#0A291E] border border-[#C5A059]/50 flex items-center justify-center text-[#C5A059] shrink-0">
-                    <IconComp className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-lg sm:text-2xl lg:text-3xl font-bold font-editorial text-[#FAF9F6] tracking-tight leading-tight">
-                      <CounterNumber value={st.value} />
-                    </div>
-                    <h3 className="text-[11px] sm:text-xs lg:text-sm font-semibold text-[#C5A059] leading-tight truncate mt-0.5">
-                      {st.label}
-                    </h3>
-                    <p className="hidden sm:block text-[11px] text-[#E5E2DC]/80 mt-0.5 leading-relaxed truncate">
-                      {st.sub}
-                    </p>
-                  </div>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-8 lg:space-y-12">
+
+        <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4">
+            {statsList.map((st, i) => (
+              <div
+                key={st.label}
+                className={`p-4 sm:p-5 lg:p-6 border-[#E5E2DC] ${
+                  i < 2 ? "border-b md:border-b-0" : ""
+                } ${i % 2 === 0 ? "border-r" : ""} md:border-r md:last:border-r-0`}
+              >
+                <div className="text-2xl sm:text-3xl font-bold font-editorial text-[#0F3D2E] tracking-tight leading-none">
+                  <CounterNumber value={st.value} />
                 </div>
-              );
-            })}
+                <h3 className="text-xs sm:text-sm font-semibold text-[#85641F] dark:text-[#C5A059] leading-snug mt-2">
+                  {st.label}
+                </h3>
+                <p className="text-xs text-[#55606D] mt-1 leading-relaxed">
+                  {st.sub}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Kalam Mudir Madrasah (Mobile: Foto & Kata-kata Berdampingan, Tablet & Desktop: Grid 12 Kolom) */}
-        <div className="bg-white rounded-xl border border-[#E5E2DC] p-3.5 sm:p-6 lg:p-10 shadow-xs">
-          <div className="flex flex-row items-center sm:items-start md:grid md:grid-cols-12 gap-3 sm:gap-6 lg:gap-10">
-            
-            {/* Foto Potret Kepala Madrasah */}
-            <div className="w-24 sm:w-36 md:w-full md:col-span-4 shrink-0">
-              <div className="relative aspect-[3/4] w-full max-w-sm mx-auto overflow-hidden rounded-lg bg-[#0A291E] border border-[#E5E2DC] shadow-xs">
+        <div className="bg-white rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-10 shadow-xs">
+          <div className="flex flex-col sm:flex-row items-start md:grid md:grid-cols-12 gap-4 sm:gap-6 lg:gap-10">
+
+            <div className="w-28 sm:w-40 md:w-full md:col-span-4 shrink-0">
+              <div className="relative aspect-[3/4] w-full max-w-sm mx-auto overflow-hidden rounded-lg bg-[#F3F1EC] border border-[#E5E2DC] shadow-xs">
                 <Image
                   src={settings.mudirPhotoUrl || "/images/kepala-madrasah.jpg"}
                   alt={`Potret ${settings.mudirName}`}
                   fill
-                  sizes="(max-width: 640px) 100px, (max-width: 1024px) 180px, 30vw"
-                  className="object-cover"
+                  sizes="(max-width: 640px) 120px, (max-width: 1024px) 180px, 30vw"
+                  className="object-cover object-top"
                 />
-                <div className="absolute inset-0 border border-[#C5A059]/30 pointer-events-none rounded-lg" />
               </div>
             </div>
 
-            {/* Tulisan Kata-kata Kalam Mudir */}
-            <div className="flex-1 min-w-0 space-y-1.5 sm:space-y-3 md:space-y-4 lg:space-y-5 md:col-span-8">
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wider text-[#85641F] dark:text-[#C5A059] uppercase">
-                <Quote className="w-3 h-3 sm:w-4 sm:h-4 text-[#85641F] dark:text-[#C5A059] rotate-180 shrink-0" aria-hidden="true" />
+            <div className="flex-1 min-w-0 space-y-2.5 sm:space-y-4 lg:space-y-5 md:col-span-8">
+              <div className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#85641F] dark:text-[#C5A059] uppercase">
+                <Quote className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] rotate-180 shrink-0" aria-hidden="true" />
                 <span>Kalam Mudir Madrasah</span>
               </div>
 
-              {/* Kutipan Utama */}
-              <blockquote className="text-xs sm:text-base md:text-lg lg:text-xl font-editorial text-[#0F3D2E] leading-snug sm:leading-relaxed italic line-clamp-4 sm:line-clamp-none">
+              <blockquote className="text-sm sm:text-base md:text-lg lg:text-xl font-editorial text-[#0F3D2E] leading-relaxed italic">
                 &ldquo;{settings.mudirQuote}&rdquo;
               </blockquote>
 
-              <div className="pt-1.5 sm:pt-2 border-t border-[#E5E2DC]">
-                <h4 className="text-xs sm:text-base lg:text-lg font-bold text-[#1E242B] font-editorial leading-tight">
+              <div className="pt-2 border-t border-[#E5E2DC]">
+                <h4 className="text-sm sm:text-base lg:text-lg font-bold text-[#1E242B] font-editorial leading-tight">
                   {settings.mudirName}
                 </h4>
-                <p className="text-[10px] sm:text-xs lg:text-sm font-medium text-[#55606D] truncate">
+                <p className="text-xs sm:text-sm font-medium text-[#55606D] mt-0.5 leading-snug">
                   {settings.mudirTitle}
                 </p>
               </div>
 
-              {/* Detail Visi & Misi Ringkas (Hanya Tampil di Tablet & Desktop agar Mobile Cukup 1 Layar) */}
-              <div className="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#55606D] bg-[#FAF9F6] p-3 rounded-lg border border-[#E5E2DC]">
+              <div className="hidden sm:grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#55606D] bg-[#FAF9F6] p-3.5 rounded-lg border border-[#E5E2DC]">
                 <div>
                   <span className="font-bold text-[#0F3D2E] block text-xs mb-0.5">Visi Madrasah</span>
                   Mewujudkan madrasah unggul berakidah salafush shalih, berakhlak karimah, mahir berbahasa Arab, dan kompetitif dalam sains teknologi.

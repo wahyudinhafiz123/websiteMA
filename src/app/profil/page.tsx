@@ -37,22 +37,23 @@ export default function ProfilPage() {
       <PageBanner
         badge="Profil Kelembagaan"
         title="Profil Madrasah & Pilar Pendidikan"
-        subtitle="Mengenal visi keislaman, wibawa keilmuan, akreditasi resmi, sambutan pimpinan, dan 4 pilar kurikulum terpadu pesantren."
+        subtitle="Mengenal visi keislaman, akreditasi resmi, sambutan pimpinan, dan 4 pilar kurikulum pesantren."
         icon={Award}
       />
 
       <main id="main-content" className="flex-1">
-        {/* Kalam Mudir, Visi Misi & Rekapitulasi */}
-        <section id="profil">
-          <StatsAndMudir settings={db.settings} />
-        </section>
+        <StatsAndMudir
+          settings={db.settings}
+          totalStudents={db.studentStats.totalStudents}
+          totalClasses={db.studentStats.totalClasses}
+          totalStaff={db.staff.length}
+          totalAlumni={db.alumniRecords.length}
+        />
 
-        {/* 4 Pilar Pendidikan Terpadu */}
         <section id="akademik">
           <PilarPendidikan />
         </section>
 
-        {/* Mitra Kerjasama Lembaga */}
         <section className="bg-white py-3 sm:py-6 border-b border-[#E5E2DC]">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <MitraKerjasama partners={db.partners} />
