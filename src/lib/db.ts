@@ -1436,25 +1436,25 @@ export function getDatabase(): DatabaseSchema {
     }
     const parsed = JSON.parse(content.trim()) as DatabaseSchema;
     
-    // Auto-migrate if new fields are missing
+    // Auto-migrate missing fields without overwriting intentionally edited or emptied arrays
     let needsSave = false;
-    if (!parsed.dailySchedules || parsed.dailySchedules.length === 0) {
+    if (!Array.isArray(parsed.dailySchedules)) {
       parsed.dailySchedules = defaultData.dailySchedules;
       needsSave = true;
     }
-    if (!parsed.alumniRecords || parsed.alumniRecords.length === 0) {
+    if (!Array.isArray(parsed.alumniRecords)) {
       parsed.alumniRecords = defaultData.alumniRecords;
       needsSave = true;
     }
-    if (!parsed.facilities || parsed.facilities.length === 0) {
+    if (!Array.isArray(parsed.facilities)) {
       parsed.facilities = defaultData.facilities;
       needsSave = true;
     }
-    if (parsed.staff.length < 8) {
+    if (!Array.isArray(parsed.staff)) {
       parsed.staff = defaultData.staff;
       needsSave = true;
     }
-    if (!parsed.extracurriculars || parsed.extracurriculars.length === 0) {
+    if (!Array.isArray(parsed.extracurriculars)) {
       parsed.extracurriculars = defaultData.extracurriculars;
       needsSave = true;
     } else {
@@ -1474,11 +1474,11 @@ export function getDatabase(): DatabaseSchema {
       parsed.settings.ppdb.formFields = defaultData.settings.ppdb.formFields;
       needsSave = true;
     }
-    if (!parsed.partners || parsed.partners.length === 0) {
+    if (!Array.isArray(parsed.partners)) {
       parsed.partners = defaultData.partners;
       needsSave = true;
     }
-    if (!parsed.feedbackMessages || parsed.feedbackMessages.length === 0) {
+    if (!Array.isArray(parsed.feedbackMessages)) {
       parsed.feedbackMessages = defaultData.feedbackMessages;
       needsSave = true;
     }

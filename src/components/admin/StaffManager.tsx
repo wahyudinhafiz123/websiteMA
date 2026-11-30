@@ -33,6 +33,7 @@ export default function StaffManager({
   const [editingItem, setEditingItem] = useState<Partial<Staff> | null>(null);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const [formName, setFormName] = useState("");
   const [formNip, setFormNip] = useState("");
@@ -45,13 +46,13 @@ export default function StaffManager({
   const openEditor = (item?: Staff) => {
     if (item) {
       setEditingItem(item);
-      setFormName(item.fullName);
-      setFormNip(item.nipNuptk);
-      setFormPosition(item.position);
-      setFormDept(item.department);
-      setFormSubject(item.subjectTaught);
-      setFormEducation(item.education);
-      setFormPhotoUrl(item.photoUrl);
+      setFormName(item.fullName || "");
+      setFormNip(item.nipNuptk || "-");
+      setFormPosition(item.position || "");
+      setFormDept(item.department || "Dewan Asatidz");
+      setFormSubject(item.subjectTaught || "");
+      setFormEducation(item.education || "");
+      setFormPhotoUrl(item.photoUrl || "/images/kepala-madrasah.jpg");
     } else {
       setEditingItem({ id: "" });
       setFormName("");
@@ -90,7 +91,7 @@ export default function StaffManager({
           department: formDept,
           subjectTaught: formSubject.trim(),
           education: formEducation.trim(),
-          photoUrl: formPhotoUrl.trim(),
+          photoUrl: formPhotoUrl.trim() || "/images/kepala-madrasah.jpg",
           sortOrder: editingItem?.sortOrder || staffList.length + 1,
         },
       };
@@ -117,8 +118,7 @@ export default function StaffManager({
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Hapus data pendidik '${name}'?`)) return;
-
+    setConfirmDeleteId(null);
     setDeletingId(id);
     try {
       const res = await fetch("/api/admin/content", {
@@ -222,7 +222,7 @@ export default function StaffManager({
                 {staff.education}
               </p>
 
-              <div className="flex items-center gap-2 pt-2 border-t border-[#E5E2DC]">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E5E2DC]">
                 <button
                   type="button"
                   onClick={() => openEditor(staff)}
@@ -230,14 +230,34 @@ export default function StaffManager({
                 >
                   Edit
                 </button>
-                <button
-                  type="button"
-                  disabled={deletingId === staff.id}
-                  onClick={() => handleDelete(staff.id, staff.fullName)}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 min-h-[36px]"
-                >
-                  {deletingId === staff.id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Hapus"}
-                </button>
+                {confirmDeleteId === staff.id ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled={deletingId === staff.id}
+                      onClick={() => handleDelete(staff.id, staff.fullName)}
+                      className="px-2.5 py-1 text-[11px] font-bold rounded bg-rose-600 text-white hover:bg-rose-700 min-h-[36px]"
+                    >
+                      {deletingId === staff.id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Yakin Hapus?"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="px-2 py-1 text-[11px] font-semibold rounded bg-white text-[#55606D] border border-[#E5E2DC] hover:bg-[#FAF9F6] min-h-[36px]"
+                    >
+                      Batal
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={deletingId === staff.id}
+                    onClick={() => setConfirmDeleteId(staff.id)}
+                    className="px-2.5 py-1 text-[11px] font-semibold rounded bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 min-h-[36px]"
+                  >
+                    {deletingId === staff.id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Hapus"}
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -360,7 +380,7 @@ export default function StaffManager({
                 label="Pasfoto Resmi Guru / Staf"
                 recommendedAspect="3:4 Portrait (Pasfoto)"
                 recommendedResolution="600 x 800 piksel (Minimal 400 x 500 px)"
-                maxSizeMb={1}
+                maxSizeMb={5}
                 aspectClass="aspect-[3/4] max-w-[200px] mx-auto"
                 description="Foto resmi berpakaian rapi dan bersahaja untuk profil dewan guru dan tenaga kependidikan."
               />

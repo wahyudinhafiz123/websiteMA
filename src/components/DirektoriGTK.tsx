@@ -55,7 +55,11 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
           </div>
         </div>
 
-        {/* Staff Grid */}
+        {filteredStaff.length === 0 ? (
+          <div className="p-8 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] text-center text-sm text-[#55606D]">
+            Belum ada data pendidik pada kategori ini.
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {filteredStaff.map((person) => (
             <div
@@ -65,7 +69,7 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
               {/* Photo Frame */}
               <div className="relative aspect-[4/5] w-full bg-[#0A291E] overflow-hidden">
                 <Image
-                  src={person.photoUrl}
+                  src={person.photoUrl || "/images/kepala-madrasah.jpg"}
                   alt={person.fullName}
                   fill
                   sizes="(max-width: 768px) 100vw, 25vw"
@@ -106,6 +110,7 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
             </div>
           ))}
         </div>
+        )}
 
       </div>
     </section>

@@ -139,17 +139,23 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
               p.mediaType || "image",
               p.thumbnailUrl || "",
               p.videoUrl || "",
-              p.author || "",
-              p.status || "published",
+              p.author ? String(p.author).slice(0, 100) : "",
+              p.status ? String(p.status).slice(0, 50) : "published",
               Boolean(p.isFeatured),
-              p.publishedAt || "",
-              p.readTime || "",
+              p.publishedAt ? String(p.publishedAt).slice(0, 100) : "",
+              p.readTime ? String(p.readTime).slice(0, 50) : "",
               p.views || 0,
             ]
           );
         }
       }
       if (Array.isArray(db.staff)) {
+        const staffIds = db.staff.map((s) => s.id);
+        if (staffIds.length > 0) {
+          await client.query(`DELETE FROM staff WHERE NOT (id = ANY($1::text[]))`, [staffIds]);
+        } else {
+          await client.query(`DELETE FROM staff`);
+        }
         for (const s of db.staff) {
           await client.query(
             `INSERT INTO staff (id, full_name, nip_nuptk, position, department, subject_taught, education, photo_url, sort_order)
@@ -164,15 +170,49 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
                photo_url = EXCLUDED.photo_url,
                sort_order = EXCLUDED.sort_order`,
             [
-              s.id,
-              s.fullName,
-              s.nipNuptk || "",
-              s.position || "",
-              s.department || "",
-              s.subjectTaught || "",
-              s.education || "",
+              String(s.id).slice(0, 100),
+              String(s.fullName || "").slice(0, 255),
+              String(s.nipNuptk || "").slice(0, 50),
+              String(s.position || "").slice(0, 255),
+              String(s.department || "").slice(0, 100),
+              String(s.subjectTaught || "").slice(0, 255),
+              String(s.education || "").slice(0, 255),
               s.photoUrl || "",
               s.sortOrder || 0,
+            ]
+          );
+        }
+      }
+      if (Array.isArray(db.alumniRecords)) {
+        const alumniIds = db.alumniRecords.map((a) => a.id);
+        if (alumniIds.length > 0) {
+          await client.query(`DELETE FROM alumni_records WHERE NOT (id = ANY($1::text[]))`, [alumniIds]);
+        } else {
+          await client.query(`DELETE FROM alumni_records`);
+        }
+        for (const a of db.alumniRecords) {
+          await client.query(
+            `INSERT INTO alumni_records (id, name, graduation_year, origin_city, destination, faculty, memorization, category, photo_url)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+             ON CONFLICT (id) DO UPDATE SET
+               name = EXCLUDED.name,
+               graduation_year = EXCLUDED.graduation_year,
+               origin_city = EXCLUDED.origin_city,
+               destination = EXCLUDED.destination,
+               faculty = EXCLUDED.faculty,
+               memorization = EXCLUDED.memorization,
+               category = EXCLUDED.category,
+               photo_url = EXCLUDED.photo_url`,
+            [
+              String(a.id).slice(0, 100),
+              String(a.name || "").slice(0, 255),
+              String(a.graduationYear || "").slice(0, 50),
+              String(a.originCity || "").slice(0, 100),
+              String(a.destination || "").slice(0, 255),
+              String(a.faculty || "").slice(0, 255),
+              String(a.memorization || "").slice(0, 100),
+              String(a.category || "").slice(0, 100),
+              a.photoUrl || "",
             ]
           );
         }
@@ -214,13 +254,13 @@ export async function syncToPostgres(db: DatabaseSchema): Promise<void> {
              VALUES ($1, $2, $3, $4, $5, $6, $7)
              ON CONFLICT (id) DO NOTHING`,
             [
-              log.id,
-              log.timestamp,
-              log.userName,
-              log.userRole,
-              log.action,
-              log.target,
-              log.details,
+              String(log.id).slice(0, 100),
+              String(log.timestamp || "").slice(0, 100),
+              String(log.userName || "").slice(0, 100),
+              String(log.userRole || "").slice(0, 50),
+              String(log.action || "").slice(0, 100),
+              String(log.target || "").slice(0, 100),
+              log.details || "",
             ]
           );
         }

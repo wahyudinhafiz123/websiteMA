@@ -33,6 +33,7 @@ export default function AlumniManager({
   const [editingItem, setEditingItem] = useState<Partial<AlumniRecord> | null>(null);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const [formName, setFormName] = useState("");
   const [formCategory, setFormCategory] = useState<"Timur Tengah" | "Perguruan Tinggi Negeri">("Timur Tengah");
@@ -46,14 +47,14 @@ export default function AlumniManager({
   const openEditor = (item?: AlumniRecord) => {
     if (item) {
       setEditingItem(item);
-      setFormName(item.name);
-      setFormCategory(item.category);
-      setFormDestination(item.destination);
-      setFormFaculty(item.faculty);
-      setFormMemorization(item.memorization);
-      setFormYear(item.graduationYear);
-      setFormCity(item.originCity);
-      setFormPhotoUrl(item.photoUrl);
+      setFormName(item.name || "");
+      setFormCategory(item.category || "Timur Tengah");
+      setFormDestination(item.destination || "");
+      setFormFaculty(item.faculty || "");
+      setFormMemorization(item.memorization || "");
+      setFormYear(item.graduationYear || "2026");
+      setFormCity(item.originCity || "Sarolangun, Jambi");
+      setFormPhotoUrl(item.photoUrl || "/images/prestasi-madinah.jpg");
     } else {
       setEditingItem({ id: "" });
       setFormName("");
@@ -94,7 +95,7 @@ export default function AlumniManager({
           memorization: formMemorization.trim(),
           graduationYear: formYear.trim(),
           originCity: formCity.trim(),
-          photoUrl: formPhotoUrl.trim(),
+          photoUrl: formPhotoUrl.trim() || "/images/prestasi-madinah.jpg",
         },
       };
 
@@ -120,8 +121,7 @@ export default function AlumniManager({
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Hapus data alumni '${name}'?`)) return;
-
+    setConfirmDeleteId(null);
     setDeletingId(id);
     try {
       const res = await fetch("/api/admin/content", {
@@ -224,7 +224,7 @@ export default function AlumniManager({
                 Hafalan: {item.memorization}
               </p>
 
-              <div className="flex items-center gap-2 pt-2 border-t border-[#E5E2DC]">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E5E2DC]">
                 <button
                   type="button"
                   onClick={() => openEditor(item)}
@@ -232,14 +232,34 @@ export default function AlumniManager({
                 >
                   Edit
                 </button>
-                <button
-                  type="button"
-                  disabled={deletingId === item.id}
-                  onClick={() => handleDelete(item.id, item.name)}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 min-h-[36px]"
-                >
-                  {deletingId === item.id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Hapus"}
-                </button>
+                {confirmDeleteId === item.id ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled={deletingId === item.id}
+                      onClick={() => handleDelete(item.id, item.name)}
+                      className="px-2.5 py-1 text-[11px] font-bold rounded bg-rose-600 text-white hover:bg-rose-700 min-h-[36px]"
+                    >
+                      {deletingId === item.id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Yakin Hapus?"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="px-2 py-1 text-[11px] font-semibold rounded bg-white text-[#55606D] border border-[#E5E2DC] hover:bg-[#FAF9F6] min-h-[36px]"
+                    >
+                      Batal
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={deletingId === item.id}
+                    onClick={() => setConfirmDeleteId(item.id)}
+                    className="px-2.5 py-1 text-[11px] font-semibold rounded bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 min-h-[36px]"
+                  >
+                    {deletingId === item.id ? <Loader2 className="w-3 h-3 animate-spin" /> : "Hapus"}
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -376,7 +396,7 @@ export default function AlumniManager({
                 label="Pasfoto Alumni / Santri Berprestasi"
                 recommendedAspect="3:4 Portrait (Pasfoto)"
                 recommendedResolution="600 x 800 piksel (Minimal 400 x 500 px)"
-                maxSizeMb={1}
+                maxSizeMb={5}
                 aspectClass="aspect-[3/4] max-w-[200px] mx-auto"
                 description="Foto resmi atau pasfoto santri untuk etalase prestasi dan sebaran alumni."
               />
