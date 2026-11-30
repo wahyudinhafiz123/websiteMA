@@ -20,7 +20,9 @@ export default function ShareArticleBar({
   compact = false,
 }: ShareArticleBarProps) {
   const [copiedMode, setCopiedMode] = useState<"message" | "url" | null>(null);
-  const [fullUrl, setFullUrl] = useState(`https://ma.wahyudinhafiz.my.id${urlPath}`);
+  const [fullUrl, setFullUrl] = useState(
+    `${process.env.NEXT_PUBLIC_SITE_URL || "https://maihyaassunnah.my.id"}${urlPath}`
+  );
 
   useEffect(() => {
     if (typeof window !== "undefined") {
