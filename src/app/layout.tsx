@@ -43,6 +43,26 @@ export const metadata: Metadata = {
     "Tahfidz Quran Singkut",
   ],
   authors: [{ name: "MA Ihya' As-Sunnah Singkut" }],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "MA Ihya' As-Sunnah Singkut",
+    title: "MA Ihya' As-Sunnah Singkut | Madrasah Aliyah Berbasis Pesantren",
+    description:
+      "Portal Resmi Madrasah Aliyah (MA) Ihya' As-Sunnah Singkut, Sarolangun, Jambi.",
+    images: [
+      {
+        url: "/images/hero-santri.jpg",
+        width: 1200,
+        height: 675,
+        alt: "MA Ihya' As-Sunnah Singkut",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/images/hero-santri.jpg"],
+  },
 };
 
 export default function RootLayout({

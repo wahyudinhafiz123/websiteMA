@@ -42,6 +42,7 @@ export async function generateMetadata({
   }
 
   const photos = normalizePostImages(post.thumbnailUrl, post.images);
+  const coverImage = photos[0] || "/images/hero-santri.jpg";
   const description = buildShareTeaser(post.excerpt, post.content, 165);
   const articlePath = `/berita/${post.slug}`;
 
@@ -52,15 +53,24 @@ export async function generateMetadata({
       title: post.title,
       description,
       type: "article",
+      locale: "id_ID",
+      siteName: "MA Ihya' As-Sunnah Singkut",
       url: articlePath,
       authors: [post.author],
-      images: photos.map((url) => ({ url, alt: post.title })),
+      images: [
+        {
+          url: coverImage,
+          width: 1200,
+          height: 675,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description,
-      images: photos.slice(0, 1),
+      images: [coverImage],
     },
   };
 }
