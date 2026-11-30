@@ -31,6 +31,8 @@ export default function ThemeStyle({
         } else {
           document.documentElement.classList.remove("dark");
         }
+      } else {
+        document.documentElement.classList.remove("dark");
       }
     } catch {
       // Ignore localStorage access issues

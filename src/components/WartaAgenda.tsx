@@ -652,8 +652,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
             <div className="bg-[#0F3D2E] text-white rounded-xl p-2 sm:p-2.5 border border-[#C5A059]/40 shadow-xs overflow-hidden">
               <div className="relative overflow-hidden py-0.5">
                 <div
-                  className="animate-marquee whitespace-nowrap text-xs text-[#FAF9F6] flex items-center"
-                  style={{ animationDuration: "35s" }}
+                  className="animate-marquee whitespace-nowrap text-xs text-white flex items-center"
+                  style={{ animationDuration: "75s" }}
                 >
                   {[...agendas, ...agendas, ...agendas].map((agenda, idx) => {
                     const parts = agenda.startDate.split(" ");
@@ -665,18 +665,18 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                         key={`${agenda.id}-${idx}`}
                         type="button"
                         onClick={() => setSelectedAgenda(agenda)}
-                        className="inline-flex items-center gap-2 px-3 py-2 mr-3 rounded-lg bg-white/10 hover:bg-[#C5A059] hover:text-[#0A291E] transition-all text-xs border border-white/10 text-white shrink-0 group/item text-left min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                        className="inline-flex items-center gap-2 px-3 py-2 mr-3 rounded-lg bg-white/15 hover:bg-white/25 transition-all text-xs border border-white/20 !text-white shrink-0 text-left min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                       >
-                        <span className="font-bold text-[#C5A059] group-hover/item:text-[#0A291E] text-[10px] bg-[#0A291E] group-hover/item:bg-white/90 px-1.5 py-0.5 rounded uppercase shrink-0">
+                        <span className="font-bold !text-white text-[10px] bg-[#0A291E] border border-white/25 px-2 py-0.5 rounded uppercase shrink-0">
                           {day} {month}
                         </span>
-                        <span className="font-medium text-[#FAF9F6] group-hover/item:text-[#0A291E] truncate max-w-[220px]">
+                        <span className="font-medium !text-white truncate max-w-[220px]">
                           {agenda.title}
                         </span>
-                        <span className="text-[10px] text-[#C5A059] group-hover/item:text-[#0A291E] shrink-0 font-semibold">
+                        <span className="text-[10px] text-[#F5D68E] shrink-0 font-semibold">
                           • {agenda.category}
                         </span>
-                        <Eye className="w-3.5 h-3.5 text-[#C5A059] group-hover/item:text-[#0A291E] shrink-0" aria-hidden="true" />
+                        <Eye className="w-3.5 h-3.5 text-[#F5D68E] shrink-0" aria-hidden="true" />
                       </button>
                     );
                   })}

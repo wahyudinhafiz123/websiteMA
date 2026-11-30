@@ -447,10 +447,10 @@ export default function Header({
                 style={{
                   animationDuration:
                     runningText?.speed === "slow"
-                      ? "45s"
+                      ? "70s"
                       : runningText?.speed === "fast"
-                      ? "18s"
-                      : "28s",
+                      ? "28s"
+                      : "50s",
                 }}
               >
                 <span className="inline-block mr-12">{activeRunningText}</span>
