@@ -25,20 +25,28 @@ import ImageUploader from "@/components/admin/ImageUploader";
 interface HeroSliderManagerProps {
   slides: HeroSlideItem[];
   interval: number;
+  overlayEnabled?: boolean;
+  overlayStrength?: "normal" | "medium" | "strong";
   currentUser?: AdminUser | null;
   onChangeSlides: (newSlides: HeroSlideItem[]) => void;
   onChangeInterval: (newInterval: number) => void;
+  onChangeOverlay?: (enabled: boolean, strength: "normal" | "medium" | "strong") => void;
   onSaveDirect?: (newSlides: HeroSlideItem[], newInterval?: number) => Promise<boolean>;
+  onSaveOverlayDirect?: (enabled: boolean, strength: "normal" | "medium" | "strong") => Promise<boolean>;
   onNotify?: (msg: string) => void;
 }
 
 export default function HeroSliderManager({
   slides,
   interval,
+  overlayEnabled = true,
+  overlayStrength = "medium",
   currentUser,
   onChangeSlides,
   onChangeInterval,
+  onChangeOverlay,
   onSaveDirect,
+  onSaveOverlayDirect,
   onNotify,
 }: HeroSliderManagerProps) {
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
@@ -213,6 +221,53 @@ export default function HeroSliderManager({
     await persistChanges(slides, val);
   };
 
+  const handleUpdateOverlay = async (
+    nextEnabled: boolean,
+    nextStrength: "normal" | "medium" | "strong"
+  ) => {
+    if (onChangeOverlay) {
+      onChangeOverlay(nextEnabled, nextStrength);
+    }
+
+    let ok = true;
+    if (onSaveOverlayDirect) {
+      ok = await onSaveOverlayDirect(nextEnabled, nextStrength);
+    } else if (currentUser && currentUser.role === "super_admin") {
+      try {
+        const res = await fetch("/api/admin/settings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userEmail: currentUser.email,
+            userRole: currentUser.role,
+            settings: {
+              heroOverlayEnabled: nextEnabled,
+              heroOverlayStrength: nextStrength,
+            },
+          }),
+        });
+        const data = await res.json();
+        ok = !!data.success;
+      } catch {
+        ok = false;
+      }
+    }
+
+    if (ok) {
+      const msg = "Pengaturan tulisan & gradien hitam foto hero berhasil disimpan.";
+      setNotice(msg);
+      if (onNotify) onNotify(msg);
+      setTimeout(() => setNotice(null), 3000);
+    }
+  };
+
+  const previewGradientClass =
+    overlayStrength === "strong"
+      ? "from-black/95 via-black/70 to-transparent"
+      : overlayStrength === "normal"
+        ? "from-black/75 via-black/35 to-transparent"
+        : "from-black/90 via-black/50 to-transparent";
+
   const activePreviewSlide = slides[previewIndex] || slides[0];
 
   return (
@@ -279,6 +334,60 @@ export default function HeroSliderManager({
           Pengunjung dapat menjeda putaran otomatis kapan saja dengan mengarahkan kursor mouse ke gambar.
         </p>
       </div>
+
+      <div className="p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC] space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span className="text-xs font-bold text-[#1E242B] block">
+              Tulisan &amp; Gradien Hitam di Dalam Foto Hero
+            </span>
+            <p className="text-[11px] text-[#55606D]">
+              Tampilkan judul &amp; keterangan slide di bagian bawah dalam foto dengan gradien hitam agar tulisan tetap jelas di tablet maupun HP.
+            </p>
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#0F3D2E] cursor-pointer shrink-0">
+            <input
+              type="checkbox"
+              checked={overlayEnabled}
+              onChange={(e) => handleUpdateOverlay(e.target.checked, overlayStrength)}
+              className="w-4 h-4 accent-[#0F3D2E] cursor-pointer"
+            />
+            <span>{overlayEnabled ? "Aktif di Dalam Foto" : "Tampil di Bawah Kartu"}</span>
+          </label>
+        </div>
+
+        {overlayEnabled && (
+          <div className="space-y-1.5 pt-2 border-t border-[#E5E2DC]">
+            <span className="text-[11px] font-semibold text-[#55606D] block">
+              Kepekatan Gradien Hitam (Latar Tulisan):
+            </span>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { value: "normal" as const, label: "Ringan" },
+                { value: "medium" as const, label: "Sedang (Ideal)" },
+                { value: "strong" as const, label: "Pekat (Kontras Tinggi)" },
+              ].map((opt) => {
+                const isSelected = overlayStrength === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => handleUpdateOverlay(true, opt.value)}
+                    className={`px-3 py-2 text-xs font-semibold rounded border transition-all min-h-[40px] ${
+                      isSelected
+                        ? "bg-[#0F3D2E] text-white border-[#0F3D2E] shadow-xs font-bold"
+                        : "bg-white text-[#1E242B] border-[#E5E2DC] hover:border-[#C5A059]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
       {slides.length > 0 && activePreviewSlide && (
         <div className="p-4 rounded-lg bg-[#0A291E] text-white border border-[#C5A059]/40 space-y-3">
           <div className="flex items-center justify-between text-xs border-b border-white/10 pb-2">
@@ -315,10 +424,22 @@ export default function HeroSliderManager({
                 sizes="(max-width: 640px) 100vw, 300px"
                 className="object-cover transition-all duration-700"
               />
-              <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#0F3D2E]/90 text-[10px] font-bold text-white border border-[#C5A059]/50">
-                Akreditasi B
-              </div>
-              <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-mono text-[#C5A059]">
+              {overlayEnabled && (
+                <>
+                  <div className={`absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t ${previewGradientClass} pointer-events-none`} />
+                  <div className="absolute inset-x-2.5 bottom-2 space-y-0.5 pointer-events-none">
+                    {activePreviewSlide.title && (
+                      <span className="text-[10px] font-bold text-[#F5D68E] block truncate">
+                        {activePreviewSlide.title}
+                      </span>
+                    )}
+                    <p className="text-[10px] text-white line-clamp-2 leading-snug">
+                      {activePreviewSlide.caption}
+                    </p>
+                  </div>
+                </>
+              )}
+              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-mono text-[#C5A059]">
                 {previewIndex + 1} / {slides.length}
               </div>
             </div>
@@ -491,7 +612,7 @@ export default function HeroSliderManager({
                   className="w-full px-3 py-2 text-xs rounded bg-[#FAF9F6] border border-[#E5E2DC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus:border-[#C5A059]"
                 />
                 <p className="text-[11px] text-[#55606D] mt-1">
-                  Teks ini tampil di bawah kartu foto hero saat slide foto ini sedang aktif.
+                  Teks ini tampil di bagian bawah dalam foto hero di atas gradien hitam saat slide foto ini aktif.
                 </p>
               </div>
               <ImageUploader

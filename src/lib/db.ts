@@ -55,6 +55,8 @@ export interface SiteSettings {
   heroImageUrl: string;
   heroSlider?: HeroSlideItem[];
   heroSliderInterval?: number;
+  heroOverlayEnabled?: boolean;
+  heroOverlayStrength?: "normal" | "medium" | "strong";
   mudirQuote: string;
   mudirName: string;
   mudirTitle: string;

@@ -111,6 +111,14 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
   };
 
   const currentSlide = slides[activeSlide] || slides[0];
+  const overlayEnabled = settings.heroOverlayEnabled !== false;
+  const overlayStrength = settings.heroOverlayStrength || "medium";
+  const gradientClass =
+    overlayStrength === "strong"
+      ? "from-black/95 via-black/70 to-transparent"
+      : overlayStrength === "normal"
+        ? "from-black/75 via-black/35 to-transparent"
+        : "from-black/90 via-black/50 to-transparent";
 
   const keyHighlights = [
     "Sanad Mutqin Tahfidz 30 Juz",
@@ -120,10 +128,10 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
   ];
 
   return (
-    <section className="relative overflow-hidden pt-5 pb-6 sm:pt-8 sm:pb-12 md:py-14 lg:py-16 border-b border-[#E5E2DC] bg-[#FAF9F6]">
+    <section className="relative overflow-hidden pt-0 pb-6 sm:pb-10 lg:py-16 border-b border-[#E5E2DC] bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 md:gap-8 lg:gap-10 items-center">
-          <div className="md:col-span-7 space-y-4 sm:space-y-5 animate-fade-up order-2 md:order-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5 animate-fade-up order-2 lg:order-1">
             <p className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase">
               {(settings.eyebrowText || "").replace(/â€¢|Â€¢|Â•/g, "•") || "AKREDITASI B • MADRASAH ALIYAH BERBASIS PESANTREN"}
             </p>
@@ -178,16 +186,16 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
             </div>
           </div>
 
-          <div className="md:col-span-5 animate-scale-up order-1 md:order-2">
+          <div className="lg:col-span-5 animate-scale-up order-1 lg:order-2 -mx-4 sm:-mx-6 lg:mx-0">
             <div
-              className="relative mx-auto max-w-md md:max-w-none group"
+              className="relative w-full group"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <div className="relative p-2 bg-white rounded-xl border border-[#E5E2DC] group-hover:border-[#C5A059] shadow-sm transition-all duration-300">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-[#0A291E]">
+              <div className="relative p-0 lg:p-2 bg-transparent lg:bg-white rounded-none lg:rounded-xl border-0 lg:border lg:border-[#E5E2DC] lg:group-hover:border-[#C5A059] shadow-none lg:shadow-sm transition-all duration-300">
+                <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] w-full overflow-hidden rounded-none lg:rounded-lg bg-[#0A291E]">
                   {slides.map((slide, idx) => {
                     const isActive = idx === activeSlide;
                     return (
@@ -207,13 +215,20 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                           sizes="(max-width: 1024px) 100vw, 40vw"
                           priority={idx === 0}
                           fetchPriority={idx === 0 ? "high" : "auto"}
-                          className="object-cover"
+                          className="object-cover object-[50%_20%]"
                         />
                       </div>
                     );
                   })}
 
-                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent z-10 pointer-events-none" aria-hidden="true" />
+                  <div
+                    className={`absolute inset-x-0 bottom-0 z-10 pointer-events-none ${
+                      overlayEnabled
+                        ? `h-[58%] sm:h-[52%] bg-gradient-to-t ${gradientClass}`
+                        : "h-16 bg-gradient-to-t from-black/50 to-transparent"
+                    }`}
+                    aria-hidden="true"
+                  />
 
                   {slides.length > 1 && (
                     <>
@@ -221,7 +236,7 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                         type="button"
                         onClick={handlePrevSlide}
                         aria-label="Slide foto sebelumnya"
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0A291E] text-white flex items-center justify-center border border-white/25 transition-opacity opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] shadow-md"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-[#0A291E] text-white flex items-center justify-center border border-white/25 transition-opacity opacity-75 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] shadow-md"
                       >
                         <ChevronLeft className="w-5 h-5 text-[#FAF9F6]" aria-hidden="true" />
                       </button>
@@ -230,17 +245,36 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                         type="button"
                         onClick={handleNextSlide}
                         aria-label="Slide foto berikutnya"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#0A291E] text-white flex items-center justify-center border border-white/25 transition-opacity opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] shadow-md"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/45 hover:bg-[#0A291E] text-white flex items-center justify-center border border-white/25 transition-opacity opacity-75 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[#C5A059] shadow-md"
                       >
                         <ChevronRight className="w-5 h-5 text-[#FAF9F6]" aria-hidden="true" />
                       </button>
 
-                      <div className="absolute bottom-2.5 inset-x-3 z-20 flex items-center justify-between gap-2">
-                        <span className="px-2 py-0.5 rounded bg-black/55 text-white text-[10px] font-semibold">
-                          {activeSlide + 1} / {slides.length}
-                        </span>
+                      <span className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xs text-white text-[11px] font-semibold border border-white/15">
+                        {activeSlide + 1} / {slides.length}
+                      </span>
+                    </>
+                  )}
 
-                        <div className="flex items-center gap-1">
+                  {(overlayEnabled || slides.length > 1) && (
+                    <div className="absolute inset-x-0 bottom-0 z-20 p-4 sm:p-6 lg:p-4 space-y-2">
+                      {overlayEnabled && (currentSlide.title || currentSlide.caption || settings.heroImageCaption) && (
+                        <div className="space-y-1 max-w-2xl">
+                          {currentSlide.title && (
+                            <span className="text-xs sm:text-sm font-bold text-[#F5D68E] tracking-wide block drop-shadow-xs">
+                              {currentSlide.title}
+                            </span>
+                          )}
+                          {(currentSlide.caption || settings.heroImageCaption) && (
+                            <p className="text-xs sm:text-sm lg:text-xs font-medium !text-white leading-relaxed line-clamp-3 drop-shadow-xs">
+                              {currentSlide.caption || settings.heroImageCaption}
+                            </p>
+                          )}
+                        </div>
+                      )}
+
+                      {slides.length > 1 && (
+                        <div className="flex items-center gap-1 pt-0.5">
                           {slides.map((s, idx) => {
                             const isActive = idx === activeSlide;
                             return (
@@ -249,12 +283,12 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                                 type="button"
                                 onClick={() => setActiveSlide(idx)}
                                 aria-label={`Buka slide foto ${idx + 1}: ${s.title || "Dokumentasi"}`}
-                                className="p-1.5 flex items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-[#C5A059]"
+                                className="p-1 flex items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-[#C5A059]"
                               >
                                 <span
                                   className={`h-1.5 rounded-full transition-all duration-300 block ${
                                     isActive
-                                      ? "w-5 bg-[#C5A059]"
+                                      ? "w-6 bg-[#C5A059]"
                                       : "w-1.5 bg-white/60 hover:bg-white"
                                   }`}
                                 />
@@ -262,25 +296,27 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
                             );
                           })}
                         </div>
-                      </div>
-                    </>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
 
-              <div className="mt-3 hidden md:flex items-start gap-2.5 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded-lg border border-[#E5E2DC]">
-                <Camera className="w-4 h-4 text-[#85641F] dark:text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="space-y-0.5 min-w-0">
-                  {currentSlide.title && (
-                    <span className="font-bold text-[#0F3D2E] block truncate">
-                      {currentSlide.title}
+              {!overlayEnabled && (
+                <div className="mt-3 mx-4 sm:mx-6 lg:mx-0 flex items-start gap-2.5 text-xs text-[#55606D] bg-[#F3F1EC] p-3 rounded-lg border border-[#E5E2DC]">
+                  <Camera className="w-4 h-4 text-[#85641F] dark:text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="space-y-0.5 min-w-0">
+                    {currentSlide.title && (
+                      <span className="font-bold text-[#0F3D2E] block truncate">
+                        {currentSlide.title}
+                      </span>
+                    )}
+                    <span className="text-[#1E242B] leading-relaxed block">
+                      {currentSlide.caption || settings.heroImageCaption}
                     </span>
-                  )}
-                  <span className="text-[#1E242B] leading-relaxed block">
-                    {currentSlide.caption || settings.heroImageCaption}
-                  </span>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

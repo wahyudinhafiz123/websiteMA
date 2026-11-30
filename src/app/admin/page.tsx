@@ -1642,7 +1642,43 @@ export default function AdminPage() {
                           ]
                     }
                     interval={siteSettings.heroSliderInterval ?? 5}
+                    overlayEnabled={siteSettings.heroOverlayEnabled !== false}
+                    overlayStrength={siteSettings.heroOverlayStrength || "medium"}
                     currentUser={currentUser}
+                    onChangeOverlay={(enabled, strength) =>
+                      setSiteSettings({
+                        ...siteSettings,
+                        heroOverlayEnabled: enabled,
+                        heroOverlayStrength: strength,
+                      })
+                    }
+                    onSaveOverlayDirect={async (enabled, strength) => {
+                      if (!currentUser || currentUser.role !== "super_admin" || !siteSettings) return false;
+                      try {
+                        const updatedSettings: SiteSettings = {
+                          ...siteSettings,
+                          heroOverlayEnabled: enabled,
+                          heroOverlayStrength: strength,
+                        };
+                        const res = await fetch("/api/admin/settings", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            userEmail: currentUser.email,
+                            userRole: currentUser.role,
+                            settings: updatedSettings,
+                          }),
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                          setSiteSettings(updatedSettings);
+                          return true;
+                        }
+                        return false;
+                      } catch {
+                        return false;
+                      }
+                    }}
                     onChangeSlides={(newSlides) =>
                       setSiteSettings({
                         ...siteSettings,
