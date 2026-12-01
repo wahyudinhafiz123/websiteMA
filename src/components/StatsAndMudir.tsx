@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Quote } from "lucide-react";
 import { SiteSettings } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface StatsAndMudirProps {
   settings: SiteSettings;
@@ -87,29 +88,34 @@ export default function StatsAndMudir({
     <section id="profil" className="py-6 sm:py-10 lg:py-16 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5 sm:space-y-8 lg:space-y-12">
 
-        <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs overflow-hidden">
-          <div className="grid grid-cols-2 md:grid-cols-4">
-            {statsList.map((st, i) => (
-              <div
-                key={st.label}
-                className={`p-4 sm:p-5 lg:p-6 border-[#E5E2DC] ${
-                  i < 2 ? "border-b md:border-b-0" : ""
-                } ${i % 2 === 0 ? "border-r" : ""} md:border-r md:last:border-r-0`}
-              >
-                <div className="text-2xl sm:text-3xl font-bold font-editorial text-[#0F3D2E] tracking-tight leading-none">
-                  <CounterNumber value={st.value} />
+        <ScrollReveal animation="fade-up">
+          <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs overflow-hidden">
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              {statsList.map((st, i) => (
+                <div
+                  key={st.label}
+                  className={`p-4 sm:p-5 lg:p-6 border-[#E5E2DC] ${
+                    i < 2 ? "border-b md:border-b-0" : ""
+                  } ${i % 2 === 0 ? "border-r" : ""} md:border-r md:last:border-r-0`}
+                >
+                  <ScrollReveal animation="fade-up" delay={i * 75}>
+                    <div className="text-2xl sm:text-3xl font-bold font-editorial text-[#0F3D2E] tracking-tight leading-none">
+                      <CounterNumber value={st.value} />
+                    </div>
+                    <h3 className="text-xs sm:text-sm font-semibold text-[#85641F] dark:text-[#C5A059] leading-snug mt-2">
+                      {st.label}
+                    </h3>
+                    <p className="text-xs text-[#55606D] mt-1 leading-relaxed">
+                      {st.sub}
+                    </p>
+                  </ScrollReveal>
                 </div>
-                <h3 className="text-xs sm:text-sm font-semibold text-[#85641F] dark:text-[#C5A059] leading-snug mt-2">
-                  {st.label}
-                </h3>
-                <p className="text-xs text-[#55606D] mt-1 leading-relaxed">
-                  {st.sub}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
+        <ScrollReveal animation="fade-up" delay={100}>
         <div className="bg-white rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-10 shadow-xs">
           <div className="flex flex-col sm:flex-row items-start md:grid md:grid-cols-12 gap-4 sm:gap-6 lg:gap-10">
 
@@ -167,6 +173,7 @@ export default function StatsAndMudir({
 
           </div>
         </div>
+        </ScrollReveal>
 
       </div>
     </section>

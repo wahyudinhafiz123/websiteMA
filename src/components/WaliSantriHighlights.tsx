@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import MitraKerjasama from "@/components/MitraKerjasama";
+import ScrollReveal from "@/components/ScrollReveal";
 import { PartnerItem } from "@/lib/db";
 import {
   ShieldCheck,
@@ -125,15 +126,17 @@ export default function WaliSantriHighlights({
   return (
     <section id="wali-santri" className="pt-4 pb-6 sm:py-10 lg:py-16 bg-white border-b border-[#E5E2DC]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-2 sm:space-y-3">
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
-            5 Kepastian Utama untuk Masa Depan dan Keselamatan Akhlak Putra-Putri Anda
-          </h2>
+        <ScrollReveal animation="fade-up">
+          <div className="text-center max-w-3xl mx-auto space-y-2 sm:space-y-3">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
+              5 Kepastian Utama untuk Masa Depan dan Keselamatan Akhlak Putra-Putri Anda
+            </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-[#55606D] leading-snug sm:leading-relaxed">
-            Kami memahami kegelisahan orang tua dalam memilih tempat terbaik untuk buah hati di era penuh fitnah ini. MA Ihya' As-Sunnah Singkut hadir memberikan solusi nyata:
-          </p>
-        </div>
+            <p className="text-xs sm:text-sm md:text-base text-[#55606D] leading-snug sm:leading-relaxed">
+              Kami memahami kegelisahan orang tua dalam memilih tempat terbaik untuk buah hati di era penuh fitnah ini. MA Ihya' As-Sunnah Singkut hadir memberikan solusi nyata:
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="md:col-span-5 space-y-3">
@@ -141,8 +144,8 @@ export default function WaliSantriHighlights({
               const IconComp = r.icon;
               const isSelected = activeTab === idx;
               return (
+                <ScrollReveal key={r.id} animation="fade-up" delay={Math.min(idx * 55, 220)}>
                 <button
-                  key={r.id}
                   type="button"
                   onClick={() => setActiveTab(idx)}
                   className={`w-full text-left p-3 sm:p-4 rounded-lg border transition-all flex items-center gap-3 min-h-[44px] ${
@@ -176,11 +179,13 @@ export default function WaliSantriHighlights({
                     </h3>
                   </div>
                 </button>
+                </ScrollReveal>
               );
             })}
           </div>
 
-          <div className="md:col-span-7 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-8 space-y-6 shadow-sm">
+          <ScrollReveal animation="fade-up" delay={120} className="md:col-span-7">
+          <div className="bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-4 sm:p-6 lg:p-8 space-y-6 shadow-sm">
             {(() => {
               const current = reasons[activeTab];
               const CurrentIcon = current.icon;
@@ -266,7 +271,9 @@ export default function WaliSantriHighlights({
               );
             })()}
           </div>
+          </ScrollReveal>
         </div>
+        <ScrollReveal animation="fade-up" delay={80}>
         <div className="rounded-2xl bg-[#FAF9F6] text-[#1E242B] p-5 sm:p-8 border border-[#E5E2DC] shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E2DC] pb-4">
             <div className="space-y-1">
@@ -313,12 +320,12 @@ export default function WaliSantriHighlights({
                   summary: "Cek pengumuman online, daftar ulang, lalu ta'aruf.",
                   note: "Resmi Santri Mukim",
                 },
-              ].map((step) => {
+              ].map((step, sIdx) => {
                 const StepIcon = step.icon;
                 return (
+                  <ScrollReveal key={step.num} animation="fade-up" delay={sIdx * 80} className="h-full">
                   <div
-                    key={step.num}
-                    className="rounded-xl bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-colors p-5 space-y-3 flex flex-col justify-between"
+                    className="h-full rounded-xl bg-white border border-[#E5E2DC] hover:border-[#C5A059] transition-colors p-5 space-y-3 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -345,6 +352,7 @@ export default function WaliSantriHighlights({
                       {step.note}
                     </div>
                   </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -384,7 +392,9 @@ export default function WaliSantriHighlights({
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
+        <ScrollReveal animation="fade-up" delay={100}>
         <div className="p-4 sm:p-6 lg:p-8 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div className="space-y-1 max-w-xl">
             <h4 className="text-base sm:text-lg font-bold font-editorial text-[#0F3D2E]">
@@ -407,6 +417,7 @@ export default function WaliSantriHighlights({
             </a>
           </div>
         </div>
+        </ScrollReveal>
 
         <MitraKerjasama partners={partners} />
 

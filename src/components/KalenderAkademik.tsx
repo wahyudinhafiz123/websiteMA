@@ -25,6 +25,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { Agenda, SiteSettings } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface KalenderAkademikProps {
   agendas: Agenda[];
@@ -415,6 +416,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
   return (
     <div className="py-8 sm:py-12 bg-[#FAF9F6] text-[#1E242B] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <ScrollReveal animation="fade-up">
         <div className="rounded-2xl bg-[#0F3D2E] text-white p-6 sm:p-10 border border-[#C5A059]/40 shadow-xl relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-10 pointer-events-none"
@@ -493,6 +495,8 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         </div>
+        </ScrollReveal>
+        <ScrollReveal animation="fade-up" delay={70}>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div className="p-4 rounded-xl bg-white border border-[#E5E2DC] shadow-xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0">
@@ -550,6 +554,8 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         </div>
+        </ScrollReveal>
+        <ScrollReveal animation="fade-up" delay={110}>
         <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#E5E2DC] shadow-xs space-y-4">
           {/* Baris Atas: Semester Tabs & Switch Tampilan */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E2DC] pb-4">
@@ -720,6 +726,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </div>
           </div>
         </div>
+        </ScrollReveal>
         {filteredAgendas.length === 0 && (
           <div className="p-8 sm:p-12 text-center bg-white rounded-xl border border-[#E5E2DC] shadow-xs space-y-4">
             <div className="w-14 h-14 rounded-full bg-amber-50 text-amber-700 mx-auto flex items-center justify-center">
@@ -744,7 +751,8 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
           </div>
         )}
         {filteredAgendas.length > 0 && viewMode === "calendar" && (
-          <div className="space-y-4 animate-fade-in">
+          <ScrollReveal animation="fade-up" delay={90}>
+          <div className="space-y-4 animate-fade-up">
             {/* Header Toolbar Bulan Kalender */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 bg-white rounded-xl border border-[#E5E2DC] shadow-xs">
               <div className="flex items-center gap-2 sm:gap-3">
@@ -1078,9 +1086,10 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
               </div>
             </div>
           </div>
+          </ScrollReveal>
         )}
         {filteredAgendas.length > 0 && viewMode === "cards" && (
-          <div className="space-y-8 animate-fade-in">
+          <div className="space-y-8 animate-fade-up">
             {Object.entries(groupedByMonth).map(([monthYear, items]) => (
               <div key={monthYear} className="space-y-4">
                 {/* Header Bulan */}
@@ -1158,7 +1167,8 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
           </div>
         )}
         {filteredAgendas.length > 0 && viewMode === "table" && (
-          <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs overflow-hidden animate-fade-in">
+          <ScrollReveal animation="fade-up">
+          <div className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs overflow-hidden animate-fade-up">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs divide-y divide-[#E5E2DC]">
                 <thead className="bg-[#FAF9F6] text-[#0F3D2E] font-bold">
@@ -1212,8 +1222,10 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
               </table>
             </div>
           </div>
+          </ScrollReveal>
         )}
 
+        <ScrollReveal animation="fade-up" delay={100}>
         <div className="p-4 sm:p-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
           <Info className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1 text-xs">
@@ -1225,6 +1237,7 @@ export default function KalenderAkademik({ agendas, settings }: KalenderAkademik
             </p>
           </div>
         </div>
+        </ScrollReveal>
 
       </div>
     </div>

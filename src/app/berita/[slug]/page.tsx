@@ -13,6 +13,7 @@ import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
 import PostMediaGallery from "@/components/PostMediaGallery";
 import ShareArticleBar from "@/components/ShareArticleBar";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const dynamic = "force-dynamic";
 
@@ -134,6 +135,7 @@ export default async function BeritaDetailPage({ params }: BeritaDetailPageProps
 
       <main id="main-content" className="flex-1 py-6 sm:py-10 lg:py-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+          <ScrollReveal animation="fade-up">
           <article className="bg-white rounded-xl border border-[#E5E2DC] shadow-xs p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
             <header className="space-y-4 border-b border-[#E5E2DC] pb-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -202,27 +204,30 @@ export default async function BeritaDetailPage({ params }: BeritaDetailPageProps
               />
             </div>
           </article>
+          </ScrollReveal>
 
           {relatedPosts.length > 0 && (
             <section aria-label="Warta madrasah lainnya" className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
-                <h2 className="text-lg sm:text-xl font-bold font-editorial text-[#0F3D2E]">
-                  Warta Madrasah Lainnya
-                </h2>
-                <Link
-                  href="/berita"
-                  className="text-xs font-bold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] underline underline-offset-4"
-                >
-                  Lihat Semua
-                </Link>
-              </div>
+              <ScrollReveal animation="fade-up">
+                <div className="flex items-center justify-between border-b border-[#E5E2DC] pb-3">
+                  <h2 className="text-lg sm:text-xl font-bold font-editorial text-[#0F3D2E]">
+                    Warta Madrasah Lainnya
+                  </h2>
+                  <Link
+                    href="/berita"
+                    className="text-xs font-bold text-[#0F3D2E] hover:text-[#85641F] dark:hover:text-[#C5A059] underline underline-offset-4"
+                  >
+                    Lihat Semua
+                  </Link>
+                </div>
+              </ScrollReveal>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-                {relatedPosts.map((other) => (
+                {relatedPosts.map((other, rIdx) => (
+                  <ScrollReveal key={other.id} animation="fade-up" delay={rIdx * 75} className="h-full">
                   <Link
-                    key={other.id}
                     href={`/berita/${other.slug}`}
-                    className="group bg-white rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] overflow-hidden transition-all flex flex-col justify-between card-lift"
+                    className="h-full group bg-white rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] overflow-hidden transition-all flex flex-col justify-between card-lift"
                   >
                     <div>
                       <div className="relative aspect-[16/10] w-full bg-[#F3F1EC] overflow-hidden">
@@ -247,6 +252,7 @@ export default async function BeritaDetailPage({ params }: BeritaDetailPageProps
                       {other.publishedAt}
                     </div>
                   </Link>
+                  </ScrollReveal>
                 ))}
               </div>
             </section>

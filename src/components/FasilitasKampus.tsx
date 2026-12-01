@@ -15,6 +15,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { FacilityItem, SiteSettings } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface FasilitasKampusProps {
   facilities?: FacilityItem[];
@@ -56,6 +57,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header Section dengan Badge & Statistik Ringkas */}
+        <ScrollReveal animation="fade-up">
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E5E2DC]">
             <div className="max-w-3xl">
@@ -136,8 +138,10 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Filter Toolbar & Search Bar */}
+        <ScrollReveal animation="fade-up" delay={70}>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-lg bg-[#FAF9F6] border border-[#E5E2DC]">
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori fasilitas">
@@ -193,6 +197,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
             )}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Facilities Grid */}
         {filteredFacilities.length === 0 ? (
@@ -215,12 +220,12 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredFacilities.map((fac) => {
+            {filteredFacilities.map((fac, idx) => {
               const feats = Array.isArray(fac.features) ? fac.features : [];
               return (
+                <ScrollReveal key={fac.id} animation="fade-up" delay={Math.min(idx * 55, 220)} className="h-full">
                 <div
-                  key={fac.id}
-                  className="bg-[#FAF9F6] rounded-lg border border-[#E5E2DC] overflow-hidden hover:border-[#C5A059] transition-all flex flex-col justify-between shadow-xs group card-lift"
+                  className="h-full bg-[#FAF9F6] rounded-lg border border-[#E5E2DC] overflow-hidden hover:border-[#C5A059] transition-all flex flex-col justify-between shadow-xs group card-lift"
                 >
                   <div>
                     {/* Photo Header */}
@@ -283,12 +288,14 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
                     </button>
                   </div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
         )}
 
         {/* Campus Survey Invitation Banner */}
+        <ScrollReveal animation="fade-up" delay={100}>
         <div className="rounded-xl bg-[#0F3D2E] p-6 sm:p-8 text-white border border-[#C5A059]/40 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl text-center md:text-left">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#C5A059] text-[#0A291E] uppercase">
@@ -322,6 +329,7 @@ export default function FasilitasKampus({ facilities = [], facilityMetrics }: Fa
             </a>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Modal Detail View */}
         {selectedFacility && (

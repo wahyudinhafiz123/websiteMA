@@ -13,6 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import type { EducationPillar } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface PilarPendidikanProps {
   pillars?: EducationPillar[];
@@ -40,25 +41,27 @@ export default function PilarPendidikan({ pillars = [] }: PilarPendidikanProps) 
   return (
     <section id="akademik" className="py-6 sm:py-10 lg:py-16 bg-white border-b border-[#E5E2DC]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4 sm:space-y-6 lg:space-y-10">
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase block mb-1.5">
-            Pilar Pendidikan MA Ihya&apos; As-Sunnah
-          </span>
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
-            Integrasi Kokoh Antara Khazanah Diniyah dan Sains Modern
-          </h2>
-          <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm md:text-base text-[#55606D] leading-snug sm:leading-relaxed">
-            Pendidikan madrasah diarahkan pada terwujudnya pribadi santri yang mendalam ilmu agamanya, lurus manhajnya, serta kompeten menghadapi perkembangan ilmu pengetahuan kontemporer.
-          </p>
-        </div>
+        <ScrollReveal animation="fade-up">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase block mb-1.5">
+              Pilar Pendidikan MA Ihya&apos; As-Sunnah
+            </span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold font-editorial text-[#0F3D2E] leading-snug sm:leading-tight">
+              Integrasi Kokoh Antara Khazanah Diniyah dan Sains Modern
+            </h2>
+            <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm md:text-base text-[#55606D] leading-snug sm:leading-relaxed">
+              Pendidikan madrasah diarahkan pada terwujudnya pribadi santri yang mendalam ilmu agamanya, lurus manhajnya, serta kompeten menghadapi perkembangan ilmu pengetahuan kontemporer.
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 items-start">
           <div className="md:col-span-5 space-y-1.5 sm:space-y-2.5" role="tablist" aria-label="Pilihan pilar pendidikan">
-            {pillars.map((pillar) => {
+            {pillars.map((pillar, idx) => {
               const isActive = pillar.id === selectedPillar.id;
               return (
+                <ScrollReveal key={pillar.id} animation="fade-up" delay={Math.min(idx * 55, 220)}>
                 <button
-                  key={pillar.id}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
@@ -93,15 +96,17 @@ export default function PilarPendidikan({ pillars = [] }: PilarPendidikanProps) 
                     aria-hidden="true"
                   />
                 </button>
+                </ScrollReveal>
               );
             })}
           </div>
 
+          <ScrollReveal animation="fade-up" delay={100} className="md:col-span-7">
           <div
             key={selectedPillar.id}
             id={`panel-${selectedPillar.id}`}
             role="tabpanel"
-            className="md:col-span-7 bg-[#FAF9F6] border border-[#E5E2DC] rounded-lg p-3.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-5 shadow-2xs animate-fade-up"
+            className="bg-[#FAF9F6] border border-[#E5E2DC] rounded-lg p-3.5 sm:p-6 lg:p-8 space-y-3 sm:space-y-5 shadow-2xs animate-fade-up"
           >
             <div className="flex items-center gap-2.5 pb-2.5 sm:pb-3 border-b border-[#E5E2DC]">
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-[#0F3D2E] text-[#C5A059] flex items-center justify-center shrink-0">
@@ -159,6 +164,7 @@ export default function PilarPendidikan({ pillars = [] }: PilarPendidikanProps) 
               </a>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

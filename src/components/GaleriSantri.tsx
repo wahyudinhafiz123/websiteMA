@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Camera, X, Eye } from "lucide-react";
 import { GalleryItem } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface GaleriSantriProps {
   galleryItems: GalleryItem[];
@@ -25,6 +26,7 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}
+        <ScrollReveal animation="fade-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider mb-1">
@@ -55,12 +57,13 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
             ))}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredItems.map((item) => (
+          {filteredItems.map((item, idx) => (
+            <ScrollReveal key={item.id} animation="scale-up" delay={Math.min(idx * 45, 225)}>
             <button
-              key={item.id}
               type="button"
               onClick={() => setPreviewItem(item)}
               aria-label={`Lihat foto: ${item.title}`}
@@ -93,6 +96,7 @@ export default function GaleriSantri({ galleryItems }: GaleriSantriProps) {
                 </div>
               </div>
             </button>
+            </ScrollReveal>
           ))}
         </div>
 

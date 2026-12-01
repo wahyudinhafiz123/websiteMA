@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { PartnerItem } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const defaultPartners: PartnerItem[] = [
   {
@@ -269,6 +270,8 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
   const duplicatedPartners = [...effectivePartners, ...effectivePartners];
 
   return (
+    <>
+    <ScrollReveal animation="fade-up" delay={80}>
     <div className="w-full pt-3 pb-2 sm:pt-4 border-t border-[#E5E2DC] space-y-1.5 sm:space-y-2">
       {/* Header Informasi: Jarak Atas Bawah Rapat & Font Sesuai */}
       <div className="text-center max-w-3xl mx-auto px-4 space-y-0.5 sm:space-y-1">
@@ -345,6 +348,8 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
           ))}
         </div>
       </div>
+    </div>
+    </ScrollReveal>
 
       {selectedPartner && (
         <div
@@ -411,6 +416,6 @@ export default function MitraKerjasama({ partners: customPartners = [] }: { part
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

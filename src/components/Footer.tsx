@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { MapPin, Phone, Mail, ArrowUp } from "lucide-react";
 import { SiteSettings } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface FooterProps {
   settings: SiteSettings;
@@ -13,6 +14,7 @@ interface FooterProps {
 export default function Footer({ settings }: FooterProps) {
   return (
     <footer className="bg-[#0A291E] text-[#FAF9F6] border-t-2 border-[#C5A059]/40 pt-12 pb-8">
+      <ScrollReveal animation="fade-up" duration={680}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Main Footer Info: Identitas & Kontak Madrasah */}
@@ -84,6 +86,7 @@ export default function Footer({ settings }: FooterProps) {
         </div>
 
       </div>
+      </ScrollReveal>
     </footer>
   );
 }

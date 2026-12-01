@@ -6,6 +6,7 @@ interface ScrollRevealProps {
   children: React.ReactNode;
   animation?: "fade-up" | "fade-down" | "fade-left" | "fade-right" | "scale-up" | "fade";
   delay?: number;
+  duration?: number;
   className?: string;
 }
 
@@ -13,14 +14,32 @@ export default function ScrollReveal({
   children,
   animation = "fade-up",
   delay = 0,
+  duration = 720,
   className = "",
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
   const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     // Check prefers-reduced-motion
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
+
+    const currentElem = elementRef.current;
+    if (!currentElem) return;
+
+    // Immediately reveal elements already within/above the initial viewport
+    const rect = currentElem.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 24 && rect.bottom >= 0) {
+      const rafId = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
       setIsVisible(true);
       return;
     }
@@ -30,27 +49,21 @@ export default function ScrollReveal({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
-            if (elementRef.current) {
-              observer.unobserve(elementRef.current);
-            }
+            observer.unobserve(entry.target);
           }
         });
       },
       {
         threshold: 0.02,
-        rootMargin: "50px 0px 50px 0px",
+        rootMargin: "32px 0px 32px 0px",
       }
     );
 
-    const currentElem = elementRef.current;
-    if (currentElem) {
-      observer.observe(currentElem);
-    }
+    observer.observe(currentElem);
 
     return () => {
-      if (currentElem) {
-        observer.unobserve(currentElem);
-      }
+      observer.unobserve(currentElem);
+      observer.disconnect();
     };
   }, []);
 
@@ -58,15 +71,15 @@ export default function ScrollReveal({
     if (!isVisible) {
       switch (animation) {
         case "fade-up":
-          return "opacity-0 translate-y-7";
+          return "opacity-0 translate-y-4";
         case "fade-down":
-          return "opacity-0 -translate-y-7";
+          return "opacity-0 -translate-y-4";
         case "fade-left":
-          return "opacity-0 -translate-x-7";
+          return "opacity-0 -translate-x-5";
         case "fade-right":
-          return "opacity-0 translate-x-7";
+          return "opacity-0 translate-x-5";
         case "scale-up":
-          return "opacity-0 scale-95";
+          return "opacity-0 scale-[0.97]";
         case "fade":
         default:
           return "opacity-0";
@@ -79,11 +92,12 @@ export default function ScrollReveal({
     <div
       ref={elementRef}
       style={{
+        transitionProperty: "opacity, transform",
         transitionDelay: `${delay}ms`,
-        transitionDuration: "650ms",
-        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+        transitionDuration: `${duration}ms`,
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`transition-all ${getAnimationStyles()} ${className}`}
+      className={`${!isVisible ? "will-change-[opacity,transform]" : ""} ${getAnimationStyles()} ${className}`}
     >
       {children}
     </div>

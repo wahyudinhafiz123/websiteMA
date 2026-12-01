@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { SiteSettings } from "@/lib/db";
 import CampusMap from "@/components/CampusMap";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface KontakSectionProps {
   settings: SiteSettings;
@@ -59,23 +60,26 @@ export default function KontakSection({ settings }: KontakSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Heading */}
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
-            Informasi dan Layanan Publik
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
-            Kontak dan Lokasi Kampus Madrasah
-          </h2>
-          <p className="mt-2 text-sm text-[#55606D]">
-            Silakan berkonsultasi mengenai program pendidikan, kunjungan asrama, atau pendaftaran santri baru.
-          </p>
-        </div>
+        <ScrollReveal animation="fade-up">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
+              Informasi dan Layanan Publik
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
+              Kontak dan Lokasi Kampus Madrasah
+            </h2>
+            <p className="mt-2 text-sm text-[#55606D]">
+              Silakan berkonsultasi mengenai program pendidikan, kunjungan asrama, atau pendaftaran santri baru.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* 2 Columns: Contact Info & Interactive Message Form */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
           
           {/* Contact Details (5 Cols) */}
-          <div className="md:col-span-5 space-y-4">
+          <ScrollReveal animation="fade-up" delay={70} className="md:col-span-5">
+          <div className="space-y-4">
             
             <div className="bg-white p-6 rounded-lg border border-[#E5E2DC] shadow-sm space-y-4 card-lift">
               <h3 className="text-base font-bold font-editorial text-[#0F3D2E] border-b border-[#E5E2DC] pb-3">
@@ -153,9 +157,11 @@ export default function KontakSection({ settings }: KontakSectionProps) {
             </div>
 
           </div>
+          </ScrollReveal>
 
           {/* Interactive Message Form (7 Cols) */}
-          <div className="md:col-span-7 bg-white p-6 sm:p-8 rounded-lg border border-[#E5E2DC] shadow-sm space-y-6 card-lift">
+          <ScrollReveal animation="fade-up" delay={140} className="md:col-span-7">
+          <div className="bg-white p-6 sm:p-8 rounded-lg border border-[#E5E2DC] shadow-sm space-y-6 card-lift">
             <div className="border-b border-[#E5E2DC] pb-3">
               <h3 className="text-lg font-bold font-editorial text-[#0F3D2E]">
                 Kirim Pesan atau Pertanyaan
@@ -273,14 +279,17 @@ export default function KontakSection({ settings }: KontakSectionProps) {
               </form>
             )}
           </div>
+          </ScrollReveal>
 
         </div>
 
         {/* Peta Lokasi Kampus Interaktif & Rute Navigasi */}
-        <CampusMap
-          config={settings.maps}
-          contactAddress={settings.contact.address}
-        />
+        <ScrollReveal animation="fade-up" delay={100}>
+          <CampusMap
+            config={settings.maps}
+            contactAddress={settings.contact.address}
+          />
+        </ScrollReveal>
 
       </div>
     </section>

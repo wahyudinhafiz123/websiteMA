@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { GraduationCap, Award, BookOpen } from "lucide-react";
 import { Staff } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface DirektoriGTKProps {
   staffList: Staff[];
@@ -24,36 +25,38 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
-          <div>
-            <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
-              Sumber Daya Manusia & Pendidik
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
-              Direktori Guru dan Tenaga Kependidikan (GTK)
-            </h2>
-            <p className="mt-2 text-sm text-[#55606D] max-w-2xl">
-              Didukung oleh asatidz alumni perguruan tinggi terkemuka dalam dan luar negeri yang kompeten, beradab, serta berdedikasi membina santri.
-            </p>
-          </div>
+        <ScrollReveal animation="fade-up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
+            <div>
+              <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
+                Sumber Daya Manusia & Pendidik
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
+                Direktori Guru dan Tenaga Kependidikan (GTK)
+              </h2>
+              <p className="mt-2 text-sm text-[#55606D] max-w-2xl">
+                Didukung oleh asatidz alumni perguruan tinggi terkemuka dalam dan luar negeri yang kompeten, beradab, serta berdedikasi membina santri.
+              </p>
+            </div>
 
-          {/* Department Filter */}
-          <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter kategori asatidz">
-            {departments.map((dept) => (
-              <button
-                key={dept}
-                onClick={() => setSelectedDept(dept)}
-                className={`px-3 py-2 rounded text-xs font-semibold transition-all min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
-                  selectedDept === dept
-                    ? "bg-[#0F3D2E] text-white shadow-sm"
-                    : "bg-[#FAF9F6] text-[#55606D] border border-[#E5E2DC] hover:bg-[#F3F1EC]"
-                }`}
-              >
-                {dept}
-              </button>
-            ))}
+            {/* Department Filter */}
+            <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter kategori asatidz">
+              {departments.map((dept) => (
+                <button
+                  key={dept}
+                  onClick={() => setSelectedDept(dept)}
+                  className={`px-3 py-2 rounded text-xs font-semibold transition-all min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                    selectedDept === dept
+                      ? "bg-[#0F3D2E] text-white shadow-sm"
+                      : "bg-[#FAF9F6] text-[#55606D] border border-[#E5E2DC] hover:bg-[#F3F1EC]"
+                  }`}
+                >
+                  {dept}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {filteredStaff.length === 0 ? (
           <div className="p-8 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] text-center text-sm text-[#55606D]">
@@ -61,10 +64,10 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
           </div>
         ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredStaff.map((person) => (
+          {filteredStaff.map((person, idx) => (
+            <ScrollReveal key={person.id} animation="fade-up" delay={Math.min(idx * 55, 220)} className="h-full">
             <div
-              key={person.id}
-              className="bg-[#FAF9F6] border border-[#E5E2DC] rounded-lg overflow-hidden shadow-sm hover:border-[#C5A059] transition-all flex flex-col justify-between group card-lift"
+              className="h-full bg-[#FAF9F6] border border-[#E5E2DC] rounded-lg overflow-hidden shadow-sm hover:border-[#C5A059] transition-all flex flex-col justify-between group card-lift"
             >
               {/* Photo Frame */}
               <div className="relative aspect-[4/5] w-full bg-[#0A291E] overflow-hidden">
@@ -108,6 +111,7 @@ export default function DirektoriGTK({ staffList }: DirektoriGTKProps) {
                 </div>
               </div>
             </div>
+            </ScrollReveal>
           ))}
         </div>
         )}

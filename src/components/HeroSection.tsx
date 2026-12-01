@@ -131,20 +131,32 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
     <section className="relative overflow-hidden pt-0 pb-6 sm:pb-10 lg:py-16 border-b border-[#E5E2DC] bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center">
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5 animate-fade-up order-2 lg:order-1">
-            <p className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5 order-2 lg:order-1">
+            <p
+              className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase animate-fade-up"
+              style={{ animationDelay: "0ms" }}
+            >
               {(settings.eyebrowText || "").replace(/â€¢|Â€¢|Â•/g, "•") || "AKREDITASI B • MADRASAH ALIYAH BERBASIS PESANTREN"}
             </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-[#0F3D2E] font-editorial leading-[1.15] tracking-tight">
+            <h1
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-[#0F3D2E] font-editorial leading-[1.15] tracking-tight animate-fade-up"
+              style={{ animationDelay: "70ms" }}
+            >
               {settings.heroHeadline}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#55606D] leading-relaxed max-w-2xl font-normal">
+            <p
+              className="text-base sm:text-lg text-[#55606D] leading-relaxed max-w-2xl font-normal animate-fade-up"
+              style={{ animationDelay: "140ms" }}
+            >
               {settings.heroDescription}
             </p>
 
-            <ul className="pt-3 border-t border-[#E5E2DC] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-[#1E242B] max-w-2xl">
+            <ul
+              className="pt-3 border-t border-[#E5E2DC] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-[#1E242B] max-w-2xl animate-fade-up"
+              style={{ animationDelay: "210ms" }}
+            >
               {keyHighlights.map((point) => (
                 <li key={point} className="flex items-center gap-2 font-medium">
                   <Check className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
@@ -153,7 +165,10 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
               ))}
             </ul>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div
+              className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 animate-fade-up"
+              style={{ animationDelay: "270ms" }}
+            >
               <a
                 href="#ppdb"
                 onClick={(e) => handleClick(e, "ppdb")}
@@ -174,7 +189,10 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
               </a>
             </div>
 
-            <div className="hidden md:flex items-center gap-2 text-xs text-[#55606D]">
+            <div
+              className="hidden md:flex items-center gap-2 text-xs text-[#55606D] animate-fade-up"
+              style={{ animationDelay: "320ms" }}
+            >
               <span>Sudah mendaftar?</span>
               <a
                 href="#ppdb"
@@ -186,7 +204,10 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
             </div>
           </div>
 
-          <div className="lg:col-span-5 animate-scale-up order-1 lg:order-2 -mx-4 sm:-mx-6 lg:mx-0">
+          <div
+            className="lg:col-span-5 animate-scale-up order-1 lg:order-2 -mx-4 sm:-mx-6 lg:mx-0"
+            style={{ animationDelay: "90ms" }}
+          >
             <div
               className="relative w-full group"
               onMouseEnter={() => setIsPaused(true)}

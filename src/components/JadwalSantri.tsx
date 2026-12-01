@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Clock, MapPin, Moon, Sun, Sunrise, Sunset, BookOpen, CheckCircle2 } from "lucide-react";
 import { DailyScheduleItem } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface JadwalSantriProps {
   schedules: DailyScheduleItem[];
@@ -44,6 +45,7 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}
+        <ScrollReveal animation="fade-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
@@ -75,13 +77,14 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
             ))}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Timeline Grid (2 Columns on Desktop) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((item, idx) => (
+            <ScrollReveal key={item.id} animation="fade-up" delay={Math.min(idx * 45, 225)} className="h-full">
             <div
-              key={item.id}
-              className="bg-[#FAF9F6] p-5 sm:p-6 rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] transition-all space-y-3 flex flex-col justify-between shadow-xs group card-lift"
+              className="h-full bg-[#FAF9F6] p-5 sm:p-6 rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] transition-all space-y-3 flex flex-col justify-between shadow-xs group card-lift"
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -116,10 +119,12 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
                 <span className="text-[10px] text-[#85641F] dark:text-[#C5A059] font-bold">Terjadwal Setiap Hari</span>
               </div>
             </div>
+            </ScrollReveal>
           ))}
         </div>
 
         {/* Note Callout */}
+        <ScrollReveal animation="fade-up" delay={100}>
         <div className="bg-[#0F3D2E] text-white p-6 rounded-lg border border-[#C5A059]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-sm font-bold font-editorial text-[#FAF9F6]">
@@ -137,6 +142,7 @@ export default function JadwalSantri({ schedules }: JadwalSantriProps) {
             <span>Daftar Santri Baru TA 2026/2027</span>
           </a>
         </div>
+        </ScrollReveal>
 
       </div>
     </section>

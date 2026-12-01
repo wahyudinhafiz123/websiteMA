@@ -21,7 +21,6 @@ import WaliSantriHighlights from "@/components/WaliSantriHighlights";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
-import ScrollReveal from "@/components/ScrollReveal";
 import ThemeStyle from "@/components/ThemeStyle";
 import KalenderAkademik from "@/components/KalenderAkademik";
 import PopupBanner from "@/components/PopupBanner";
@@ -343,43 +342,41 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
             </div>
 
             {/* Render Bagian Sesuai Pilihan */}
-            <ScrollReveal animation="fade-up">
-              {activeSection === "profil" && (
-                <StatsAndMudir
-                  settings={liveDb.settings}
-                  totalStudents={liveDb.studentStats.totalStudents}
-                  totalClasses={liveDb.studentStats.totalClasses}
-                  totalStaff={liveDb.staff.length}
-                  totalAlumni={liveDb.alumniRecords.length}
-                />
-              )}
-              {activeSection === "akademik" && <PilarPendidikan pillars={liveDb.educationPillars} />}
-              {activeSection === "prestasi" && (
-                <PrestasiAlumni alumni={liveDb.alumniRecords} />
-              )}
-              {activeSection === "gtk" && <DirektoriGTK staffList={liveDb.staff} />}
-              {activeSection === "data-siswa" && <DataSiswa stats={liveDb.studentStats} />}
-              {activeSection === "jadwal-santri" && (
-                <JadwalSantri schedules={liveDb.dailySchedules} />
-              )}
-              {activeSection === "ekstrakurikuler" && (
-                <EkstrakurikulerSection items={liveDb.extracurriculars} />
-              )}
-              {activeSection === "fasilitas" && (
-                <FasilitasKampus
-                  facilities={liveDb.facilities}
-                  facilityMetrics={liveDb.settings.facilityMetrics}
-                />
-              )}
-              {activeSection === "ppdb" && <PPDBSection settings={liveDb.settings} />}
-              {activeSection === "galeri" && (
-                <GaleriSantri galleryItems={liveDb.gallery} />
-              )}
-              {activeSection === "kontak" && <KontakSection settings={liveDb.settings} />}
-              {activeSection === "kalender" && (
-                <KalenderAkademik agendas={liveDb.agendas} settings={liveDb.settings} />
-              )}
-            </ScrollReveal>
+            {activeSection === "profil" && (
+              <StatsAndMudir
+                settings={liveDb.settings}
+                totalStudents={liveDb.studentStats.totalStudents}
+                totalClasses={liveDb.studentStats.totalClasses}
+                totalStaff={liveDb.staff.length}
+                totalAlumni={liveDb.alumniRecords.length}
+              />
+            )}
+            {activeSection === "akademik" && <PilarPendidikan pillars={liveDb.educationPillars} />}
+            {activeSection === "prestasi" && (
+              <PrestasiAlumni alumni={liveDb.alumniRecords} />
+            )}
+            {activeSection === "gtk" && <DirektoriGTK staffList={liveDb.staff} />}
+            {activeSection === "data-siswa" && <DataSiswa stats={liveDb.studentStats} />}
+            {activeSection === "jadwal-santri" && (
+              <JadwalSantri schedules={liveDb.dailySchedules} />
+            )}
+            {activeSection === "ekstrakurikuler" && (
+              <EkstrakurikulerSection items={liveDb.extracurriculars} />
+            )}
+            {activeSection === "fasilitas" && (
+              <FasilitasKampus
+                facilities={liveDb.facilities}
+                facilityMetrics={liveDb.settings.facilityMetrics}
+              />
+            )}
+            {activeSection === "ppdb" && <PPDBSection settings={liveDb.settings} />}
+            {activeSection === "galeri" && (
+              <GaleriSantri galleryItems={liveDb.gallery} />
+            )}
+            {activeSection === "kontak" && <KontakSection settings={liveDb.settings} />}
+            {activeSection === "kalender" && (
+              <KalenderAkademik agendas={liveDb.agendas} settings={liveDb.settings} />
+            )}
 
             {/* Bilah Bawah Setelah Membaca */}
             <div className="bg-[#FAF9F6] py-6 px-4 border-t border-[#E5E2DC] text-center">
@@ -408,7 +405,7 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
           </div>
         )}
         {showAll && (
-          <div className="animate-fade-up">
+          <div>
             {/* Banner Mode Seluruh Halaman */}
             <div className="bg-[#0F3D2E] text-white py-3 px-4 sm:px-8 border-b border-[#C5A059]/40 flex items-center justify-between text-xs sticky top-20 z-30 shadow-md">
               <div className="flex items-center gap-2">
@@ -427,58 +424,32 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
               </button>
             </div>
 
-            <ScrollReveal animation="fade-up">
-              <StatsAndMudir
-                settings={liveDb.settings}
-                totalStudents={liveDb.studentStats.totalStudents}
-                totalClasses={liveDb.studentStats.totalClasses}
-                totalStaff={liveDb.staff.length}
-                totalAlumni={liveDb.alumniRecords.length}
-              />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <PilarPendidikan pillars={liveDb.educationPillars} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <PrestasiAlumni alumni={liveDb.alumniRecords} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <DirektoriGTK staffList={liveDb.staff} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <DataSiswa stats={liveDb.studentStats} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <JadwalSantri schedules={liveDb.dailySchedules} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <EkstrakurikulerSection items={liveDb.extracurriculars} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <FasilitasKampus
-                facilities={liveDb.facilities}
-                facilityMetrics={liveDb.settings.facilityMetrics}
-              />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <WaliSantriHighlights
-                academicYear={liveDb.settings.ppdb.academicYear}
-                partners={liveDb.partners}
-                onNavigate={handleNavigate}
-              />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <PPDBSection settings={liveDb.settings} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <GaleriSantri galleryItems={liveDb.gallery} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <KalenderAkademik agendas={liveDb.agendas} settings={liveDb.settings} />
-            </ScrollReveal>
-            <ScrollReveal animation="fade-up">
-              <KontakSection settings={liveDb.settings} />
-            </ScrollReveal>
+            <StatsAndMudir
+              settings={liveDb.settings}
+              totalStudents={liveDb.studentStats.totalStudents}
+              totalClasses={liveDb.studentStats.totalClasses}
+              totalStaff={liveDb.staff.length}
+              totalAlumni={liveDb.alumniRecords.length}
+            />
+            <PilarPendidikan pillars={liveDb.educationPillars} />
+            <PrestasiAlumni alumni={liveDb.alumniRecords} />
+            <DirektoriGTK staffList={liveDb.staff} />
+            <DataSiswa stats={liveDb.studentStats} />
+            <JadwalSantri schedules={liveDb.dailySchedules} />
+            <EkstrakurikulerSection items={liveDb.extracurriculars} />
+            <FasilitasKampus
+              facilities={liveDb.facilities}
+              facilityMetrics={liveDb.settings.facilityMetrics}
+            />
+            <WaliSantriHighlights
+              academicYear={liveDb.settings.ppdb.academicYear}
+              partners={liveDb.partners}
+              onNavigate={handleNavigate}
+            />
+            <PPDBSection settings={liveDb.settings} />
+            <GaleriSantri galleryItems={liveDb.gallery} />
+            <KalenderAkademik agendas={liveDb.agendas} settings={liveDb.settings} />
+            <KontakSection settings={liveDb.settings} />
           </div>
         )}
       </main>

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Calendar, User, Trophy, ChevronRight, X, CheckCircle2 } from "lucide-react";
 import { ExtracurricularItem } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface EkstrakurikulerSectionProps {
   items: ExtracurricularItem[];
@@ -31,6 +32,7 @@ export default function EkstrakurikulerSection({ items }: EkstrakurikulerSection
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header Section */}
+        <ScrollReveal animation="fade-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
@@ -62,13 +64,14 @@ export default function EkstrakurikulerSection({ items }: EkstrakurikulerSection
             ))}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Grid Ekstrakurikuler */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
+          {filteredItems.map((item, idx) => (
+            <ScrollReveal key={item.id} animation="fade-up" delay={Math.min(idx * 55, 220)} className="h-full">
             <div
-              key={item.id}
-              className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden hover:border-[#C5A059] transition-all flex flex-col justify-between shadow-xs group card-lift"
+              className="h-full bg-white rounded-lg border border-[#E5E2DC] overflow-hidden hover:border-[#C5A059] transition-all flex flex-col justify-between shadow-xs group card-lift"
             >
               <div>
                 {/* Photo Frame */}
@@ -121,6 +124,7 @@ export default function EkstrakurikulerSection({ items }: EkstrakurikulerSection
                 </button>
               </div>
             </div>
+            </ScrollReveal>
           ))}
         </div>
 

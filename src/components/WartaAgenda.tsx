@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Post, Agenda } from "@/lib/db";
 import { normalizePostImages, buildShareMessage, buildShareTeaser } from "@/lib/post-media";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface WartaAgendaProps {
   posts: Post[];
@@ -215,36 +216,38 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
       <div id="warta" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-8 lg:space-y-12">
         
         {/* Section Heading & Category Filter: Jarak Rapat di Mobile */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 pb-3 sm:pb-6 border-b border-[#E5E2DC]">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
-              Publikasi dan Informasi Terkini
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-editorial text-[#0F3D2E]">
-              Warta &amp; Berita Terkini Madrasah
-            </h2>
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#55606D]">
-              Kabar prestasi santri, pengumuman resmi kepesantrenan, video dokumentasi, dan khazanah kajian ilmiah.
-            </p>
-          </div>
+        <ScrollReveal animation="fade-up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 pb-3 sm:pb-6 border-b border-[#E5E2DC]">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold text-[#85641F] dark:text-[#C5A059] uppercase tracking-wider block mb-1">
+                Publikasi dan Informasi Terkini
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-editorial text-[#0F3D2E]">
+                Warta &amp; Berita Terkini Madrasah
+              </h2>
+              <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#55606D]">
+                Kabar prestasi santri, pengumuman resmi kepesantrenan, video dokumentasi, dan khazanah kajian ilmiah.
+              </p>
+            </div>
 
-          {/* Filter Buttons (Desktop & Tablet) */}
-          <div className="hidden md:flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori warta">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-2 rounded text-xs font-semibold transition-all min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
-                  selectedCategory === cat
-                    ? "bg-[#0F3D2E] text-white shadow-sm"
-                    : "bg-white text-[#55606D] border border-[#E5E2DC] hover:bg-[#F3F1EC]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {/* Filter Buttons (Desktop & Tablet) */}
+            <div className="hidden md:flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter kategori warta">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3 py-2 rounded text-xs font-semibold transition-all min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#C5A059] ${
+                    selectedCategory === cat
+                      ? "bg-[#0F3D2E] text-white shadow-sm"
+                      : "bg-white text-[#55606D] border border-[#E5E2DC] hover:bg-[#F3F1EC]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Content Layout: 8 Cols Warta + 4 Cols Agenda */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-5 lg:gap-8 items-start">
@@ -274,7 +277,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                     featuredPost.images
                   );
                   return (
-                    <article className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden shadow-sm hover:border-[#C5A059] transition-all group card-lift">
+                    <ScrollReveal animation="fade-up" delay={70}>
+                      <article className="bg-white rounded-lg border border-[#E5E2DC] overflow-hidden shadow-sm hover:border-[#C5A059] transition-all group card-lift">
                       <Link
                         href={`/berita/${featuredPost.slug}`}
                         className="relative aspect-[16/9] w-full bg-[#0A291E] overflow-hidden block"
@@ -368,7 +372,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                           </button>
                         </div>
                       </div>
-                    </article>
+                      </article>
+                    </ScrollReveal>
                   );
                 })()}
               </>
@@ -376,7 +381,8 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
           </div>
 
           {/* Agenda Column (4 Cols) - Desktop & Tablet Saja */}
-          <aside id="agenda" className="hidden md:block md:col-span-4 bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-6 shadow-sm">
+          <aside id="agenda" className="hidden md:block md:col-span-4">
+            <ScrollReveal animation="fade-up" delay={140} className="bg-white rounded-lg border border-[#E5E2DC] p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-6 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#E5E2DC]">
               <div className="flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-[#C5A059]" aria-hidden="true" />
@@ -453,13 +459,15 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
                 <span>Lihat Yang Lain</span>
               </Link>
             </div>
+            </ScrollReveal>
           </aside>
 
         </div>
 
         {/* Row 2: Supporting News Carousel */}
         {supportingPosts.length > 0 && (
-          <div className="space-y-2 sm:space-y-4 pt-3 sm:pt-6 lg:pt-8 border-t border-[#E5E2DC]">
+          <ScrollReveal animation="fade-up" delay={100}>
+            <div className="space-y-2 sm:space-y-4 pt-3 sm:pt-6 lg:pt-8 border-t border-[#E5E2DC]">
             <div className="text-center max-w-xl mx-auto space-y-1.5 px-4">
               <div className="inline-flex items-center justify-center gap-2 mx-auto">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3D2E]">
@@ -620,10 +628,12 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
               </div>
             )}
           </div>
+          </ScrollReveal>
         )}
 
         {/* MODE MOBILE ONLY: Agenda Terdekat 1 Baris Running di Bawah Warta */}
         {agendas.length > 0 && (
+          <ScrollReveal animation="fade-up" delay={120}>
           <div className="md:hidden pt-3 border-t border-[#E5E2DC] space-y-2">
             {/* Header Mini & Link Kalender */}
             <div className="flex items-center justify-between px-1">
@@ -684,6 +694,7 @@ export default function WartaAgenda({ posts, agendas, onNavigate }: WartaAgendaP
               </div>
             </div>
           </div>
+          </ScrollReveal>
         )}
 
       </div>

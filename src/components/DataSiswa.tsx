@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Users, Award, BookOpen, MapPin, Layers, GraduationCap, CheckCircle2, TrendingUp } from "lucide-react";
 import { StudentStats } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface DataSiswaProps {
   stats: StudentStats;
@@ -16,6 +17,7 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header Section */}
+        <ScrollReveal animation="fade-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
@@ -86,8 +88,10 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
             </button>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* 4 Kartu Metrik Utama */}
+        <ScrollReveal animation="fade-up" delay={70}>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-[#FAF9F6] p-5 rounded-lg border border-[#E5E2DC] shadow-xs space-y-2 card-lift">
             <span className="text-xs font-bold text-[#55606D] uppercase tracking-wider block">
@@ -152,8 +156,10 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
             </p>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Tab Content Display */}
+        <ScrollReveal animation="fade-up" delay={120}>
         <div className="bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
           {activeTab === "classes" && (
             <div className="space-y-6">
@@ -305,8 +311,10 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
           )}
 
         </div>
+        </ScrollReveal>
 
         {/* Note Callout */}
+        <ScrollReveal animation="fade-up" delay={100}>
         <div className="bg-[#0F3D2E] text-white p-6 rounded-lg border border-[#C5A059]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-sm font-bold font-editorial text-[#FAF9F6]">
@@ -324,6 +332,7 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
             <span>Daftar Seleksi PPDB TA 2026/2027</span>
           </a>
         </div>
+        </ScrollReveal>
 
       </div>
     </section>

@@ -20,6 +20,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { SiteSettings, PPDBApplication, PPDBFormField, PPDBFormDesign } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface PPDBSectionProps {
   settings: SiteSettings;
@@ -282,19 +283,22 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header Section */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase border border-[#E5E2DC]">
-            <span>Penerimaan Peserta Didik Baru (PPDB)</span>
+        <ScrollReveal animation="fade-up">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#F3F1EC] text-xs font-semibold text-[#0F3D2E] tracking-wider uppercase border border-[#E5E2DC]">
+              <span>Penerimaan Peserta Didik Baru (PPDB)</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
+              Penerimaan Santri Baru Tahun Ajaran {settings.ppdb.academicYear}
+            </h2>
+            <p className="text-sm sm:text-base text-[#55606D] leading-relaxed">
+              Bergabunglah bersama keluarga besar MA Ihya&apos; As-Sunnah Singkut. Pendaftaran dibuka untuk jalur Takhassus Tahfidz, Reguler IPA Sains, dan IPS Keagamaan.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold font-editorial text-[#0F3D2E]">
-            Penerimaan Santri Baru Tahun Ajaran {settings.ppdb.academicYear}
-          </h2>
-          <p className="text-sm sm:text-base text-[#55606D] leading-relaxed">
-            Bergabunglah bersama keluarga besar MA Ihya&apos; As-Sunnah Singkut. Pendaftaran dibuka untuk jalur Takhassus Tahfidz, Reguler IPA Sains, dan IPS Keagamaan.
-          </p>
-        </div>
+        </ScrollReveal>
 
         {/* Tab Switcher */}
+        <ScrollReveal animation="fade-up" delay={70}>
         <div className="flex justify-center" role="tablist" aria-label="Menu PPDB">
           <div className="flex flex-col sm:flex-row w-full sm:w-auto p-1.5 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] shadow-xs gap-1.5">
             <button
@@ -340,7 +344,9 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
             </button>
           </div>
         </div>
+        </ScrollReveal>
         {activeTab === "form" && (
+          <ScrollReveal animation="fade-up" delay={110}>
           <div
             className="max-w-3xl mx-auto border rounded-2xl p-6 sm:p-10 shadow-sm animate-fade-up transition-colors"
             style={{
@@ -853,6 +859,7 @@ export default function PPDBSection({ settings, initialQuery = "" }: PPDBSection
               </form>
             )}
           </div>
+          </ScrollReveal>
         )}
         {activeTab === "check" && (
           <div className="max-w-2xl mx-auto space-y-6 animate-fade-up">

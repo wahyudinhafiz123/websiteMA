@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { GraduationCap, Award, MapPin, BookOpen, Globe, CheckCircle2, TrendingUp, Building2 } from "lucide-react";
 import { AlumniRecord } from "@/lib/db";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface PrestasiAlumniProps {
   alumni: AlumniRecord[];
@@ -38,6 +39,7 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header Section */}
+        <ScrollReveal animation="fade-up">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-[#E5E2DC]">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-[#85641F] dark:text-[#C5A059] tracking-wider uppercase mb-1.5">
@@ -108,8 +110,10 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
             </button>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* 3 Keunggulan Capaian Utama */}
+        <ScrollReveal animation="fade-up" delay={70}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-white p-5 rounded-lg border border-[#E5E2DC] flex items-start gap-3.5 shadow-xs card-lift">
             <div className="w-10 h-10 rounded bg-[#0F3D2E]/10 flex items-center justify-center text-[#0F3D2E] shrink-0">
@@ -147,14 +151,15 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Dynamic Content: Alumni Cards or Demography Section */}
         {activeTab !== "demography" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayedAlumni.map((alum) => (
+            {displayedAlumni.map((alum, idx) => (
+              <ScrollReveal key={alum.id} animation="fade-up" delay={Math.min(idx * 55, 220)} className="h-full">
               <div
-                key={alum.id}
-                className="bg-white rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] transition-all p-5 flex flex-col justify-between shadow-xs group card-lift"
+                className="h-full bg-white rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] transition-all p-5 flex flex-col justify-between shadow-xs group card-lift"
               >
                 <div className="space-y-4">
                   {/* Photo & Identity Row */}
@@ -204,10 +209,12 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
                   <span className="text-[#55606D]">Jalur Penerimaan Resmi</span>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         ) : (
           /* Demografi Santri Breakdown */
+          <ScrollReveal animation="fade-up">
           <div className="bg-white rounded-lg border border-[#E5E2DC] p-6 sm:p-8 space-y-8 shadow-xs">
             <div className="max-w-2xl space-y-2">
               <h3 className="text-xl font-bold font-editorial text-[#0F3D2E]">
@@ -251,6 +258,7 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
               </a>
             </div>
           </div>
+          </ScrollReveal>
         )}
 
       </div>
