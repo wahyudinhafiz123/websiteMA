@@ -90,72 +90,52 @@ export default function DataSiswa({ stats }: DataSiswaProps) {
         </div>
         </ScrollReveal>
 
-        {/* 4 Kartu Metrik Utama */}
+        {/* 4 Ringkasan Metrik Utama (Simpel & Ringkas) */}
         <ScrollReveal animation="fade-up" delay={70}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-[#FAF9F6] p-5 rounded-lg border border-[#E5E2DC] shadow-xs space-y-2 card-lift">
-            <span className="text-xs font-bold text-[#55606D] uppercase tracking-wider block">
-              Total Santri Mukim
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold font-editorial text-[#0F3D2E] font-mono">
-                {stats.totalStudents}
-              </span>
-              <span className="text-xs text-[#55606D]">Santri Aktif</span>
-            </div>
-            <p className="text-[11px] text-[#55606D] border-t border-[#E5E2DC] pt-2">
-              100% tinggal di asrama pesantren (Boarding School).
-            </p>
-          </div>
+          <div className="bg-[#FAF9F6] rounded-xl border border-[#E5E2DC] overflow-hidden">
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              <div className="p-3.5 sm:p-5 border-b md:border-b-0 border-r border-[#E5E2DC]">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#55606D] block">
+                  Total Santri
+                </span>
+                <div className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] font-mono mt-1 leading-tight">
+                  {stats.totalStudents}{" "}
+                  <span className="text-xs font-sans font-normal text-[#55606D]">Santri</span>
+                </div>
+              </div>
 
-          <div className="bg-[#FAF9F6] p-5 rounded-lg border border-[#E5E2DC] shadow-xs space-y-2 card-lift">
-            <span className="text-xs font-bold text-[#55606D] uppercase tracking-wider block">
-              Komposisi Santri
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold font-editorial text-[#0F3D2E]">
-                {stats.maleStudents} Putra
-              </span>
-              <span className="text-xs text-[#55606D]">•</span>
-              <span className="text-xl font-bold font-editorial text-[#85641F] dark:text-[#C5A059]">
-                {stats.femaleStudents} Putri
-              </span>
-            </div>
-            <p className="text-[11px] text-[#55606D] border-t border-[#E5E2DC] pt-2">
-              Gedung asrama &amp; kelas terpisah secara syar&apos;i.
-            </p>
-          </div>
+              <div className="p-3.5 sm:p-5 border-b md:border-b-0 md:border-r border-[#E5E2DC]">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#55606D] block">
+                  Putra / Putri
+                </span>
+                <div className="text-lg sm:text-2xl font-bold font-editorial text-[#0F3D2E] font-mono mt-1 leading-tight">
+                  {stats.maleStudents}{" "}
+                  <span className="text-xs font-sans font-normal text-[#55606D]">/</span>{" "}
+                  <span className="text-[#85641F] dark:text-[#C5A059]">{stats.femaleStudents}</span>
+                </div>
+              </div>
 
-          <div className="bg-[#FAF9F6] p-5 rounded-lg border border-[#E5E2DC] shadow-xs space-y-2 card-lift">
-            <span className="text-xs font-bold text-[#55606D] uppercase tracking-wider block">
-              Rombongan Belajar
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold font-editorial text-[#0F3D2E] font-mono">
-                {stats.totalClasses}
-              </span>
-              <span className="text-xs text-[#55606D]">Kelas Representatif</span>
-            </div>
-            <p className="text-[11px] text-[#55606D] border-t border-[#E5E2DC] pt-2">
-              Rata-rata {stats.totalClasses > 0 ? Math.round(stats.totalStudents / stats.totalClasses) : 0} santri per kelas (kondusif &amp; fokus).
-            </p>
-          </div>
+              <div className="p-3.5 sm:p-5 border-r border-[#E5E2DC]">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#55606D] block">
+                  Rombongan Belajar
+                </span>
+                <div className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] font-mono mt-1 leading-tight">
+                  {stats.totalClasses}{" "}
+                  <span className="text-xs font-sans font-normal text-[#55606D]">Kelas</span>
+                </div>
+              </div>
 
-          <div className="bg-[#FAF9F6] p-5 rounded-lg border border-[#E5E2DC] shadow-xs space-y-2 card-lift">
-            <span className="text-xs font-bold text-[#55606D] uppercase tracking-wider block">
-              Mutqin 30 Juz Bersanad
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold font-editorial text-[#0F3D2E] font-mono">
-                {stats.tahfidzAchievements[0]?.count ?? 0}
-              </span>
-              <span className="text-xs text-[#85641F] dark:text-[#C5A059] font-bold">Santri Al-Hafizh</span>
+              <div className="p-3.5 sm:p-5">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#55606D] block">
+                  Mutqin 30 Juz
+                </span>
+                <div className="text-xl sm:text-2xl font-bold font-editorial text-[#0F3D2E] font-mono mt-1 leading-tight">
+                  {stats.tahfidzAchievements[0]?.count ?? 0}{" "}
+                  <span className="text-xs font-sans font-semibold text-[#85641F] dark:text-[#C5A059]">Al-Hafizh</span>
+                </div>
+              </div>
             </div>
-            <p className="text-[11px] text-[#55606D] border-t border-[#E5E2DC] pt-2">
-              Tuntas tasmi&apos; 30 juz sekali duduk dan lulus sanad.
-            </p>
           </div>
-        </div>
         </ScrollReveal>
 
         {/* Tab Content Display */}

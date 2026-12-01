@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { GraduationCap, Award, MapPin, BookOpen, Globe, CheckCircle2, TrendingUp, Building2 } from "lucide-react";
+import { GraduationCap, Award, BookOpen, Globe, TrendingUp, Building2 } from "lucide-react";
 import { AlumniRecord } from "@/lib/db";
 import ScrollReveal from "@/components/ScrollReveal";
 
@@ -153,65 +152,80 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
         </div>
         </ScrollReveal>
 
-        {/* Dynamic Content: Alumni Cards or Demography Section */}
+        {/* Dynamic Content: Alumni Table or Demography Section */}
         {activeTab !== "demography" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayedAlumni.map((alum, idx) => (
-              <ScrollReveal key={alum.id} animation="fade-up" delay={Math.min(idx * 55, 220)} className="h-full">
-              <div
-                className="h-full bg-white rounded-lg border border-[#E5E2DC] hover:border-[#C5A059] transition-all p-5 flex flex-col justify-between shadow-xs group card-lift"
-              >
-                <div className="space-y-4">
-                  {/* Photo & Identity Row */}
-                  <div className="flex items-center gap-3.5">
-                    <div className="relative w-16 h-16 rounded-full overflow-hidden bg-[#0A291E] shrink-0 border-2 border-[#C5A059]/40">
-                      <Image
-                        src={alum.photoUrl}
-                        alt={`Potret alumni ${alum.name}`}
-                        fill
-                        sizes="64px"
-                        className="object-cover group-hover:scale-105 transition-transform"
-                      />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-bold tracking-wider text-[#85641F] dark:text-[#C5A059] uppercase block font-mono">
-                        {alum.graduationYear}
-                      </span>
-                      <h4 className="text-base font-bold text-[#0F3D2E] font-editorial leading-tight">
-                        {alum.name}
-                      </h4>
-                      <div className="flex items-center gap-1 text-[11px] text-[#55606D] mt-0.5">
-                        <MapPin className="w-3 h-3 text-[#85641F] dark:text-[#C5A059]" aria-hidden="true" />
-                        <span>{alum.originCity}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* University & Program Badge */}
-                  <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DC] space-y-1">
-                    <div className="text-xs font-bold text-[#0F3D2E]">
-                      {alum.destination}
-                    </div>
-                    <div className="text-[11px] text-[#55606D]">
-                      {alum.faculty}
-                    </div>
-                  </div>
-
-                  {/* Memorization Badge */}
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#0F3D2E]/5 border border-[#0F3D2E]/20 text-[11px] font-semibold text-[#0F3D2E]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0F3D2E]" />
-                    <span>Hafalan: {alum.memorization}</span>
-                  </div>
+          <ScrollReveal animation="fade-up" delay={100}>
+            <div className="bg-white rounded-xl border border-[#E5E2DC] p-4 sm:p-6 shadow-xs space-y-4">
+              {displayedAlumni.length === 0 ? (
+                <div className="p-8 text-center text-xs sm:text-sm text-[#55606D]">
+                  Belum ada data alumni pada kategori ini.
                 </div>
-
-                <div className="mt-4 pt-3 border-t border-[#E5E2DC] flex items-center justify-between text-[11px] text-[#55606D]">
-                  <span className="font-semibold text-[#85641F] dark:text-[#C5A059]">{alum.category}</span>
-                  <span className="text-[#55606D]">Jalur Penerimaan Resmi</span>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-[#FAF9F6] border-b border-[#E5E2DC] text-[#0F3D2E] uppercase font-bold text-[10px] sm:text-[11px]">
+                        <th className="py-3 px-3 sm:px-4 w-10 text-center">No</th>
+                        <th className="py-3 px-3 sm:px-4">Nama Alumni</th>
+                        <th className="py-3 px-3 sm:px-4">Angkatan</th>
+                        <th className="py-3 px-3 sm:px-4">Perguruan Tinggi &amp; Jurusan</th>
+                        <th className="py-3 px-3 sm:px-4">Hafalan</th>
+                        <th className="py-3 px-3 sm:px-4 text-right">Kategori</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E5E2DC]">
+                      {displayedAlumni.map((alum, idx) => (
+                        <tr key={alum.id} className="hover:bg-[#FAF9F6]/80 transition-colors">
+                          <td className="py-3 px-3 sm:px-4 text-center font-mono text-[#55606D]">
+                            {idx + 1}
+                          </td>
+                          <td className="py-3 px-3 sm:px-4">
+                            <span className="font-bold text-[#0F3D2E] block leading-snug">
+                              {alum.name}
+                            </span>
+                            {alum.originCity && (
+                              <span className="text-[11px] text-[#55606D] block mt-0.5">
+                                {alum.originCity}
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3 px-3 sm:px-4 font-mono text-[#55606D] whitespace-nowrap">
+                            {alum.graduationYear}
+                          </td>
+                          <td className="py-3 px-3 sm:px-4">
+                            <span className="font-semibold text-[#0F3D2E] block leading-snug">
+                              {alum.destination}
+                            </span>
+                            {alum.faculty && (
+                              <span className="text-[11px] text-[#55606D] block mt-0.5">
+                                {alum.faculty}
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3 px-3 sm:px-4 font-mono text-[#0F3D2E] whitespace-nowrap">
+                            {alum.memorization}
+                          </td>
+                          <td className="py-3 px-3 sm:px-4 text-right whitespace-nowrap">
+                            <span className="font-semibold text-[#85641F] dark:text-[#C5A059] text-xs">
+                              {alum.category}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                      <tr className="bg-[#FAF9F6] font-bold text-[#0F3D2E] border-t-2 border-[#0F3D2E]">
+                        <td colSpan={4} className="py-3 px-3 sm:px-4">
+                          Total Alumni Terdata
+                        </td>
+                        <td colSpan={2} className="py-3 px-3 sm:px-4 text-right font-mono text-sm sm:text-base">
+                          {displayedAlumni.length} Alumni
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
-              </div>
-              </ScrollReveal>
-            ))}
-          </div>
+              )}
+            </div>
+          </ScrollReveal>
         ) : (
           /* Demografi Santri Breakdown */
           <ScrollReveal animation="fade-up">
