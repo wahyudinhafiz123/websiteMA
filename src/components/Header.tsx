@@ -80,7 +80,8 @@ export default function Header({
 
   const siswaGuruItems = [
     { id: "gtk", href: "/siswa-guru#gtk", label: "Data Guru", desc: "Dewan asatidz & pendidik", icon: Users },
-    { id: "prestasi", href: "/siswa-guru#prestasi", label: "Prestasi", desc: "Kelulusan alumni & beasiswa", icon: Award },
+    { id: "alumni", href: "/alumni", label: "Alumni", desc: "Jejak studi lanjut & beasiswa alumni", icon: GraduationCap },
+    { id: "prestasi", href: "/alumni#prestasi", label: "Prestasi", desc: "Kelulusan alumni & beasiswa", icon: Award },
     { id: "data-siswa", href: "/siswa-guru#data-siswa", label: "Data Siswa", desc: "Statistik & demografi santri", icon: GraduationCap },
     { id: "jadwal-santri", href: "/siswa-guru#jadwal-santri", label: "Kegiatan 24 Jam", desc: "Rutinitas ibadah & asrama", icon: Clock },
     { id: "ekstrakurikuler", href: "/siswa-guru#ekstrakurikuler", label: "Ekstrakurikuler", desc: "Panahan, sains, thifan, dll", icon: Trophy },
@@ -89,6 +90,7 @@ export default function Header({
   const isProfilActive = ["profil", "akademik"].includes(activeSection || "");
 
   const isSiswaGuruActive = [
+    "alumni",
     "prestasi",
     "gtk",
     "data-siswa",

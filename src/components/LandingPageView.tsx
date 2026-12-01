@@ -168,7 +168,8 @@ export default function LandingPageView({ db }: LandingPageViewProps) {
   const routeMap: Record<string, string> = {
     profil: "/profil",
     akademik: "/profil#akademik",
-    prestasi: "/siswa-guru#prestasi",
+    alumni: "/alumni",
+    prestasi: "/alumni#prestasi",
     gtk: "/siswa-guru#gtk",
     "data-siswa": "/siswa-guru#data-siswa",
     "jadwal-santri": "/siswa-guru#jadwal-santri",

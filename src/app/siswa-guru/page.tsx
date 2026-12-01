@@ -2,7 +2,6 @@ import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
 import DirektoriGTK from "@/components/DirektoriGTK";
-import PrestasiAlumni from "@/components/PrestasiAlumni";
 import DataSiswa from "@/components/DataSiswa";
 import JadwalSantri from "@/components/JadwalSantri";
 import EkstrakurikulerSection from "@/components/EkstrakurikulerSection";
@@ -10,7 +9,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { Users, Award, GraduationCap, Clock, Trophy } from "lucide-react";
+import { Users, GraduationCap, Clock, Trophy } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -49,13 +48,6 @@ export default function SiswaGuruPage() {
             <span>Dewan Guru (GTK)</span>
           </a>
           <a
-            href="#prestasi"
-            className="px-3 py-1.5 rounded-full bg-[#FAF9F6] hover:bg-[#0F3D2E] text-[#0F3D2E] hover:text-[#C5A059] border border-[#E5E2DC] transition-all shrink-0 flex items-center gap-1.5 min-h-[32px]"
-          >
-            <Award className="w-3.5 h-3.5" />
-            <span>Prestasi & Alumni</span>
-          </a>
-          <a
             href="#data-siswa"
             className="px-3 py-1.5 rounded-full bg-[#FAF9F6] hover:bg-[#0F3D2E] text-[#0F3D2E] hover:text-[#C5A059] border border-[#E5E2DC] transition-all shrink-0 flex items-center gap-1.5 min-h-[32px]"
           >
@@ -85,12 +77,7 @@ export default function SiswaGuruPage() {
           <DirektoriGTK staffList={db.staff} />
         </section>
 
-        {/* 2. Prestasi Santri & Alumni */}
-        <section id="prestasi" className="scroll-mt-36">
-          <PrestasiAlumni alumni={db.alumniRecords} />
-        </section>
-
-        {/* 3. Data & Demografi Santri */}
+        {/* 2. Data & Demografi Santri */}
         <section id="data-siswa" className="scroll-mt-36">
           <DataSiswa stats={db.studentStats} />
         </section>
