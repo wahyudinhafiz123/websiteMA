@@ -154,12 +154,12 @@ export default function HeroSection({ settings, onNavigate }: HeroSectionProps) 
             </p>
 
             <ul
-              className="pt-3 border-t border-[#E5E2DC] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-[#1E242B] max-w-2xl animate-fade-up"
+              className="pt-3 border-t border-[#E5E2DC] grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-2 text-[11px] sm:text-sm text-[#1E242B] max-w-2xl animate-fade-up"
               style={{ animationDelay: "210ms" }}
             >
               {keyHighlights.map((point) => (
-                <li key={point} className="flex items-center gap-2 font-medium">
-                  <Check className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] shrink-0" aria-hidden="true" />
+                <li key={point} className="flex items-start sm:items-center gap-1.5 sm:gap-2 font-medium leading-snug">
+                  <Check className="w-3.5 h-3.5 text-[#85641F] dark:text-[#C5A059] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
                   <span>{point}</span>
                 </li>
               ))}
