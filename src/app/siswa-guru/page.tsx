@@ -35,8 +35,8 @@ export default function SiswaGuruPage() {
         activeSection="siswa-guru"
       />
 
-      {/* Navigasi Cepat Antar Sub-Bagian */}
-      <div className="bg-white border-b border-[#E5E2DC] sticky top-20 z-20 shadow-2xs">
+      {/* Navigasi Cepat Antar Sub-Bagian (Desktop & Tablet saja) */}
+      <div className="hidden md:block bg-white border-b border-[#E5E2DC] sticky top-20 z-20 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 overflow-x-auto scrollbar-none text-xs font-semibold">
           <span className="text-[#55606D] shrink-0 mr-1 text-[11px] uppercase tracking-wider">
             Lompat ke:
@@ -79,7 +79,7 @@ export default function SiswaGuruPage() {
         </div>
       </div>
 
-      <main id="main-content" className="flex-1 space-y-12 py-6">
+      <main id="main-content" className="flex-1 space-y-6 md:space-y-12 py-0 md:py-6">
         {/* 1. Dewan Guru & Tenaga Kependidikan */}
         <section id="gtk" className="scroll-mt-36">
           <DirektoriGTK staffList={db.staff} />

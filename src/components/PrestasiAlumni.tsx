@@ -35,8 +35,8 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
   ];
 
   return (
-    <section id="prestasi" className="py-20 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section id="prestasi" className="py-10 sm:py-20 bg-[#FAF9F6] border-b border-[#E5E2DC] scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-12">
         
         {/* Header Section */}
         <ScrollReveal animation="fade-up">
@@ -54,8 +54,8 @@ export default function PrestasiAlumni({ alumni }: PrestasiAlumniProps) {
             </p>
           </div>
 
-          {/* Navigation Filter Buttons */}
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter prestasi dan alumni">
+          {/* Navigation Filter Buttons (Desktop & Tablet saja) */}
+          <div className="hidden md:flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter prestasi dan alumni">
             <button
               role="tab"
               aria-selected={activeTab === "all"}
