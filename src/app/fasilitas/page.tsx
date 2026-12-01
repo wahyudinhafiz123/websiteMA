@@ -1,13 +1,11 @@
 import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import FasilitasKampus from "@/components/FasilitasKampus";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { Building2 } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -30,13 +28,6 @@ export default function FasilitasPage() {
         tickerText={db.settings.ppdb.infoNotice}
         runningText={db.settings.runningText}
         activeSection="fasilitas"
-      />
-
-      <PageBanner
-        badge="Sarana & Prasarana"
-        title="Sarana & Fasilitas Kampus Pesantren"
-        subtitle="Mendukung kenyamanan ibadah, praktikum sains modern, dan intensitas hafalan Al-Qur'an dengan sarana terpadu dan lingkungan asri."
-        icon={Building2}
       />
 
       <main id="main-content" className="flex-1">

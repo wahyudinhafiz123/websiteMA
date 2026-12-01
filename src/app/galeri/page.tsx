@@ -1,13 +1,11 @@
 import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import GaleriSantri from "@/components/GaleriSantri";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { Image as ImageIcon } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -30,13 +28,6 @@ export default function GaleriPage() {
         tickerText={db.settings.ppdb.infoNotice}
         runningText={db.settings.runningText}
         activeSection="galeri"
-      />
-
-      <PageBanner
-        badge="Dokumentasi Kampus"
-        title="Galeri Potret Kehidupan Santri"
-        subtitle="Dokumentasi visual halaqah Al-Qur'an, kegiatan belajar mengajar, praktikum laboratorium, rihlah, dan dinamika asrama pesantren."
-        icon={ImageIcon}
       />
 
       <main id="main-content" className="flex-1">

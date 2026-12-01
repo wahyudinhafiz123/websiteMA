@@ -1,7 +1,6 @@
 import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import DirektoriGTK from "@/components/DirektoriGTK";
 import PrestasiAlumni from "@/components/PrestasiAlumni";
 import DataSiswa from "@/components/DataSiswa";
@@ -34,13 +33,6 @@ export default function SiswaGuruPage() {
         tickerText={db.settings.ppdb.infoNotice}
         runningText={db.settings.runningText}
         activeSection="siswa-guru"
-      />
-
-      <PageBanner
-        badge="Siswa & Pendidik"
-        title="Direktori Asatidz, Santri & Prestasi"
-        subtitle="Profil dewan guru lulusan Timur Tengah dan PTN ternama, sebaran data kependudukan santri, jejak prestasi kelulusan alumni, rutinitas 24 jam, dan ekstrakurikuler."
-        icon={Users}
       />
 
       {/* Navigasi Cepat Antar Sub-Bagian */}

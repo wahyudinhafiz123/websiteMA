@@ -1,13 +1,11 @@
 import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import WartaAgenda from "@/components/WartaAgenda";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { Newspaper } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -31,13 +29,6 @@ export default function BeritaPage() {
         tickerText={db.settings.ppdb.infoNotice}
         runningText={db.settings.runningText}
         activeSection="berita"
-      />
-
-      <PageBanner
-        badge="Warta & Agenda Resmi"
-        title="Warta, Artikel & Agenda Kegiatan"
-        subtitle="Liputan resmi seputar dinamika kepesantrenan, capaian prestasi santri, agenda dakwah, dan kajian keilmuan madrasah."
-        icon={Newspaper}
       />
 
       <main id="main-content" className="flex-1">

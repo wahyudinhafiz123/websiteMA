@@ -1,13 +1,11 @@
 import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import PPDBSection from "@/components/PPDBSection";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { FileText } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -30,13 +28,6 @@ export default function PPDBPage() {
         tickerText={db.settings.ppdb.infoNotice}
         runningText={db.settings.runningText}
         activeSection="ppdb"
-      />
-
-      <PageBanner
-        badge="Penerimaan Santri Baru"
-        title={`PPDB Online TA ${db.settings.ppdb.academicYear}`}
-        subtitle="Pendaftaran resmi santri baru berbasis asrama terpadu. Lengkapi formulir pendaftaran digital, pantau status verifikasi, dan periksa alur seleksi."
-        icon={FileText}
       />
 
       <main id="main-content" className="flex-1">

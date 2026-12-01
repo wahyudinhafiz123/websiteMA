@@ -1,7 +1,6 @@
 import React from "react";
 import { getDatabase } from "@/lib/db";
 import Header from "@/components/Header";
-import PageBanner from "@/components/PageBanner";
 import StatsAndMudir from "@/components/StatsAndMudir";
 import PilarPendidikan from "@/components/PilarPendidikan";
 import MitraKerjasama from "@/components/MitraKerjasama";
@@ -9,7 +8,6 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import BackToTop from "@/components/BackToTop";
 import ThemeStyle from "@/components/ThemeStyle";
-import { Award } from "lucide-react";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -32,13 +30,6 @@ export default function ProfilPage() {
         tickerText={db.settings.ppdb.infoNotice}
         runningText={db.settings.runningText}
         activeSection="profil"
-      />
-
-      <PageBanner
-        badge="Profil Kelembagaan"
-        title="Profil Madrasah & Pilar Pendidikan"
-        subtitle="Mengenal visi keislaman, akreditasi resmi, sambutan pimpinan, dan 4 pilar kurikulum pesantren."
-        icon={Award}
       />
 
       <main id="main-content" className="flex-1">
